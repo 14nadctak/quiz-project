@@ -2182,8 +2182,12 @@
                 ]
             }
         ],
-        "connected_players": [],
-        "results": {},
+        "connected_players": [
+            "das"
+        ],
+        "results": {
+            "das": 0
+        },
         "host": "avoma",
         "code": "6137"
     }
