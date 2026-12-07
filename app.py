@@ -6,6 +6,8 @@ import time
 import socket
 import random
 import threading
+import base64
+import requests
 from datetime import datetime
 from functools import wraps
 
@@ -32,57 +34,62 @@ NEON_RE = re.compile(r'^#[0-9a-fA-F]{6}$')
 
 file_lock = threading.Lock()
 
-TURSO_URL = os.environ.get("TURSO_DATABASE_URL", "").strip()
-TURSO_TOKEN = os.environ.get("TURSO_AUTH_TOKEN", "").strip()
-turso_client = None
-
-if TURSO_URL and TURSO_TOKEN:
-    import libsql_client
-    http_url = TURSO_URL.replace("libsql://", "https://")
-    turso_client = libsql_client.create_client_sync(url=http_url, auth_token=TURSO_TOKEN)
-    turso_client.execute("""
-        CREATE TABLE IF NOT EXISTS storage (
-            key TEXT PRIMARY KEY,
-            data TEXT
-        )
-    """)
+file_lock = threading.Lock()
+GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
+GITHUB_REPO = "14nadctak/quiz-project"
+_cache = {}
+_sha_map = {}
 
 def load_json(path, default):
     with file_lock:
-        if turso_client is not None:
-            try:
-                rs = turso_client.execute("SELECT data FROM storage WHERE key = ?", [path])
-                if rs.rows and rs.rows[0][0]:
-                    return json.loads(rs.rows[0][0])
-            except Exception as e:
-                print(f"[Turso load error] {path}: {e}")
-            return default
-
-        if not os.path.exists(path):
-            return default
-        with open(path, 'r', encoding='utf-8') as f:
-            try:
-                return json.load(f)
-            except json.JSONDecodeError:
+        if not GITHUB_TOKEN:
+            tmp_path = os.path.join('/tmp', path)
+            real_path = tmp_path if os.path.exists(tmp_path) else path
+            if not os.path.exists(real_path):
                 return default
+            with open(real_path, 'r', encoding='utf-8') as f:
+                return json.load(f)
+
+        now = time.time()
+        if path in _cache and now - _cache[path][0] < 2.0:
+            return json.loads(_cache[path][1])
+
+        url = f"https://github.com{GITHUB_REPO}/contents/{path}"
+        headers = {"Authorization": f"token {GITHUB_TOKEN}", "Accept": "application/vnd.github.v3+json"}
+        r = requests.get(url, headers=headers, timeout=5)
+        if r.status_code == 200:
+            info = r.json()
+            _sha_map[path] = info["sha"]
+            raw = base64.b64decode(info["content"]).decode("utf-8")
+            _cache[path] = (now, raw)
+            return json.loads(raw)
+        return default
 
 def save_json(path, data):
     with file_lock:
-        if turso_client is not None:
-            try:
-                json_str = json.dumps(data, ensure_ascii=False)
-                turso_client.execute(
-                    "INSERT OR REPLACE INTO storage (key, data) VALUES (?, ?)",
-                    [path, json_str]
-                )
-            except Exception as e:
-                print(f"[Turso save error] {path}: {e}")
+        raw = json.dumps(data, ensure_ascii=False, indent=4)
+        if not GITHUB_TOKEN:
+            with open(os.path.join('/tmp', path), 'w', encoding='utf-8') as f:
+                f.write(raw)
             return
 
-        temp_path = path + '.tmp'
-        with open(temp_path, 'w', encoding='utf-8') as f:
-            json.dump(data, f, ensure_ascii=False, indent=4)
-        os.replace(temp_path, path)
+        url = f"https://github.com{GITHUB_REPO}/contents/{path}"
+        headers = {"Authorization": f"token {GITHUB_TOKEN}", "Accept": "application/vnd.github.v3+json"}
+        encoded = base64.b64encode(raw.encode("utf-8")).decode("utf-8")
+
+        for _ in range(3):
+            payload = {"message": f"update {path}", "content": encoded}
+            if path in _sha_map:
+                payload["sha"] = _sha_map[path]
+            r = requests.put(url, headers=headers, json=payload, timeout=5)
+            if r.status_code in (200, 201):
+                _sha_map[path] = r.json()["content"]["sha"]
+                _cache[path] = (time.time(), raw)
+                return
+            info = requests.get(url, headers=headers, timeout=5).json()
+            if "sha" in info:
+                _sha_map[path] = info["sha"]
+
 
 
 def load_data():
