@@ -54,7 +54,7 @@ def load_json(path, default):
         if path in _cache and now - _cache[path][0] < 2.0:
             return json.loads(_cache[path][1])
 
-        url = "https://api." + f"https://github.com{GITHUB_REPO}/contents/{path}"
+        url = "https://" + "api." + "https://github.com" + f"repos/{GITHUB_REPO}/contents/{path}"
         headers = {"Authorization": f"token {GITHUB_TOKEN}", "Accept": "application/vnd.github.v3+json"}
         r = requests.get(url, headers=headers, timeout=5)
         if r.status_code == 200:
@@ -73,7 +73,7 @@ def save_json(path, data):
                 f.write(raw)
             return
 
-        url = "https://api." + f"https://github.com{GITHUB_REPO}/contents/{path}"
+        url = "https://" + "api." + "https://github.com" + f"repos/{GITHUB_REPO}/contents/{path}"
         headers = {"Authorization": f"token {GITHUB_TOKEN}", "Accept": "application/vnd.github.v3+json"}
         encoded = base64.b64encode(raw.encode("utf-8")).decode("utf-8")
 
