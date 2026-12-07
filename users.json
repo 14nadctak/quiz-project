@@ -34,5 +34,11 @@
         "role": "host",
         "created": "29.11.2026 22:20",
         "created_ts": 1795980006.6498618
+    },
+    "avoma": {
+        "password": "scrypt:32768:8:1$ZW4IebaWnqK5u5Z4$ae18f51ca4b37ae03a63396c81c6627d4174ea8b0596d0345ad33715a673f460109603ddc56d5438585534c2639a723000a841907054b7e490587927c5ac3c66",
+        "role": "host",
+        "created": "07.12.2026 14:38",
+        "created_ts": 1796654292.4557984
     }
 }
