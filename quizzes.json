@@ -1,0 +1,2097 @@
+{
+    "4475": {
+        "title": "Кал",
+        "question": "Кто негр?",
+        "options": [
+            "Я",
+            "Ты",
+            "Вы",
+            "Мы"
+        ],
+        "correct": 1
+    },
+    "7617": {
+        "title": "Кал",
+        "question": "Кто негр?",
+        "options": [
+            "Я",
+            "Ты",
+            "Вы",
+            "Мы"
+        ],
+        "correct": 1
+    },
+    "3536": {
+        "title": "1",
+        "question": "1",
+        "options": [
+            "1",
+            "1",
+            "1",
+            "1"
+        ],
+        "correct": 1
+    },
+    "4837": {
+        "title": "Ы",
+        "question": "Ы",
+        "options": [
+            "Я",
+            "Ты",
+            "Вы",
+            "Мы"
+        ],
+        "correct": 1
+    },
+    "7607": {
+        "title": "Ы",
+        "question": null,
+        "options": [
+            null,
+            null,
+            null,
+            null
+        ],
+        "correct": 1
+    },
+    "1930": {
+        "title": "Ы",
+        "question": null,
+        "options": [
+            null,
+            null,
+            null,
+            null
+        ],
+        "correct": 1
+    },
+    "4102": {
+        "title": "Ы",
+        "question": null,
+        "options": [
+            null,
+            null,
+            null,
+            null
+        ],
+        "correct": 1
+    },
+    "7656": {
+        "title": "Инкорректный вопрос",
+        "current_question_index": 0,
+        "questions": [
+            {
+                "id": 1,
+                "text": "Кто убил абобу?",
+                "image": null,
+                "options": [
+                    "Я",
+                    "Ты"
+                ],
+                "correct": 1,
+                "stats": [
+                    0,
+                    0
+                ]
+            }
+        ],
+        "results": {}
+    },
+    "8126": {
+        "title": "Инкорректный вопрос",
+        "current_question_index": 0,
+        "questions": [
+            {
+                "id": 1,
+                "text": "Кто убил абобу?",
+                "image": "img_223103_Снимок экрана (115).png",
+                "options": [
+                    "Я",
+                    "Ты"
+                ],
+                "correct": 1,
+                "stats": [
+                    3,
+                    2
+                ]
+            }
+        ],
+        "results": {}
+    },
+    "8018": {
+        "title": "Викториныч",
+        "current_question_index": 2,
+        "questions": [
+            {
+                "id": 1,
+                "text": "Кто убил абобу?",
+                "image": "img_790054_Снимок экрана (23).png",
+                "options": [
+                    "Я",
+                    "Ты+",
+                    "Мы"
+                ],
+                "correct": 1,
+                "stats": [
+                    1,
+                    1,
+                    0
+                ]
+            },
+            {
+                "id": 2,
+                "text": "Зачем?",
+                "image": "img_143427_Снимок экрана (99).png",
+                "options": [
+                    "Потомучто +",
+                    "Почемучто"
+                ],
+                "correct": 0,
+                "stats": [
+                    0,
+                    0
+                ]
+            },
+            {
+                "id": 3,
+                "text": "Как?",
+                "image": "img_646778_Снимок экрана (133).png",
+                "options": [
+                    "Топором",
+                    "Пилой",
+                    "Руками",
+                    "Верный ответ"
+                ],
+                "correct": 3,
+                "stats": [
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "results": {}
+    },
+    "7886": {
+        "title": "Викториныч",
+        "current_question_index": 3,
+        "questions": [
+            {
+                "id": 1,
+                "text": "Кто убил абобу?",
+                "image": null,
+                "options": [
+                    "Я",
+                    "Ты+",
+                    "Мы"
+                ],
+                "correct": 1,
+                "stats": [
+                    0,
+                    0,
+                    0
+                ]
+            },
+            {
+                "id": 2,
+                "text": "Зачем?",
+                "image": null,
+                "options": [
+                    "Потомучто +",
+                    "Почемучто"
+                ],
+                "correct": 0,
+                "stats": [
+                    1,
+                    1
+                ]
+            },
+            {
+                "id": 3,
+                "text": "Как?",
+                "image": null,
+                "options": [
+                    "Топором",
+                    "Пилой",
+                    "Руками",
+                    "Верный ответ"
+                ],
+                "correct": 3,
+                "stats": [
+                    1,
+                    0,
+                    0,
+                    1
+                ]
+            }
+        ],
+        "results": {
+            "Иван": 2
+        }
+    },
+    "1995": {
+        "title": "Викториныч",
+        "current_question_index": 3,
+        "questions": [
+            {
+                "id": 1,
+                "text": "Кто убил абобу?",
+                "image": "img_168089_Снимок экрана (23).png",
+                "options": [
+                    "Я",
+                    "Ты+",
+                    "Мы"
+                ],
+                "correct": 1,
+                "stats": [
+                    1,
+                    2,
+                    1
+                ]
+            },
+            {
+                "id": 2,
+                "text": "Зачем?",
+                "image": "img_396794_Снимок экрана (98).png",
+                "options": [
+                    "Потомучто +",
+                    "Почемучто"
+                ],
+                "correct": 0,
+                "stats": [
+                    3,
+                    1
+                ]
+            },
+            {
+                "id": 3,
+                "text": "Как?",
+                "image": "img_371755_Снимок экрана (133).png",
+                "options": [
+                    "Топором",
+                    "Пилой",
+                    "Руками",
+                    "Верный ответ"
+                ],
+                "correct": 3,
+                "stats": [
+                    1,
+                    1,
+                    1,
+                    1
+                ]
+            }
+        ],
+        "connected_players": [
+            "Иван золо",
+            "Никитосик",
+            "Гавнянский",
+            "Петигрю"
+        ],
+        "results": {
+            "Петигрю": 6
+        }
+    },
+    "9455": {
+        "title": "Викториныч",
+        "current_question_index": 2,
+        "questions": [
+            {
+                "id": 1,
+                "text": "Кто убил абобу?",
+                "image": "img_261227_Снимок экрана (48).png",
+                "options": [
+                    "Я",
+                    "Ты+",
+                    "Мы",
+                    "Вы"
+                ],
+                "correct": 0,
+                "stats": [
+                    13,
+                    6,
+                    2,
+                    0
+                ]
+            },
+            {
+                "id": 2,
+                "text": "Зачем?",
+                "image": "img_167501_Снимок экрана (20).png",
+                "options": [
+                    "Потомучто +",
+                    "Почемучто"
+                ],
+                "correct": 0,
+                "stats": [
+                    3,
+                    1
+                ]
+            }
+        ],
+        "connected_players": [
+            "Иван",
+            "Амогус",
+            "Победитель",
+            "Лох"
+        ],
+        "results": {
+            "Лох": 16
+        }
+    },
+    "7633": {
+        "title": "Викториныч",
+        "current_question_index": 1,
+        "questions": [
+            {
+                "id": 1,
+                "text": "Кто убил абобу?",
+                "image": null,
+                "options": [
+                    "Я",
+                    "Ты+"
+                ],
+                "correct": 1,
+                "stats": [
+                    1,
+                    1
+                ]
+            }
+        ],
+        "connected_players": [
+            "Амогус",
+            "Некит"
+        ],
+        "results": {
+            "Некит": 1,
+            "Амогус": 0
+        }
+    },
+    "5425": {
+        "title": "Викториныч",
+        "current_question_index": 2,
+        "questions": [
+            {
+                "id": 1,
+                "text": "Кто убил абобу?",
+                "image": "img_561980_Снимок экрана (23).png",
+                "options": [
+                    "Я",
+                    "Ты+"
+                ],
+                "correct": 1,
+                "stats": [
+                    1,
+                    1
+                ]
+            },
+            {
+                "id": 2,
+                "text": "Зачем?",
+                "image": "img_539553_Снимок экрана (49).png",
+                "options": [
+                    "Потомучто +",
+                    "Почемучто"
+                ],
+                "correct": 0,
+                "stats": [
+                    1,
+                    1
+                ]
+            }
+        ],
+        "connected_players": [
+            "Амогус",
+            "Лох",
+            "Победитель",
+            "Юнец",
+            "Иван Золо"
+        ],
+        "results": {
+            "Иван Золо": 1,
+            "Амогус": 1
+        }
+    },
+    "8506": {
+        "title": "Викториныч",
+        "current_question_index": 2,
+        "questions": [
+            {
+                "id": 1,
+                "text": "Кто убил абобу?",
+                "image": null,
+                "options": [
+                    "Я",
+                    "Ты+"
+                ],
+                "correct": 1,
+                "stats": [
+                    0,
+                    1
+                ]
+            },
+            {
+                "id": 2,
+                "text": "Зачем?",
+                "image": "img_592294_Снимок экрана (21).png",
+                "options": [
+                    "Потомучто +",
+                    "Почемучто",
+                    "А"
+                ],
+                "correct": 0,
+                "stats": [
+                    0,
+                    1,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [
+            "ГудБой",
+            "Стремныч"
+        ],
+        "results": {
+            "Стремныч": 0,
+            "ГудБой": 1
+        }
+    },
+    "1978": {
+        "title": "1",
+        "current_question_index": -1,
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": "img_677215_Снимок экрана (172).png",
+                "options": [
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "stats": [
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [
+            "Балбес"
+        ],
+        "results": {}
+    },
+    "1188": {
+        "title": "1",
+        "current_question_index": -1,
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1",
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "stats": [
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [],
+        "results": {}
+    },
+    "2066": {
+        "title": "1",
+        "current_question_index": -1,
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1",
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "stats": [
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [],
+        "results": {}
+    },
+    "4248": {
+        "title": "1",
+        "current_question_index": -1,
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1",
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "stats": [
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [],
+        "results": {}
+    },
+    "8709": {
+        "title": "1",
+        "current_question_index": -1,
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1",
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "stats": [
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [],
+        "results": {}
+    },
+    "5950": {
+        "title": "1",
+        "current_question_index": -1,
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1",
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "stats": [
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [],
+        "results": {}
+    },
+    "2765": {
+        "title": "1",
+        "current_question_index": -1,
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1",
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "stats": [
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [],
+        "results": {}
+    },
+    "2269": {
+        "title": "1",
+        "current_question_index": -1,
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1",
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "stats": [
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [],
+        "results": {}
+    },
+    "2060": {
+        "title": "1",
+        "current_question_index": -1,
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1",
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "stats": [
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [],
+        "results": {}
+    },
+    "3463": {
+        "title": "1",
+        "current_question_index": -1,
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1",
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "stats": [
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [],
+        "results": {}
+    },
+    "2088": {
+        "title": "1",
+        "current_question_index": -1,
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1",
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "stats": [
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [],
+        "results": {}
+    },
+    "1342": {
+        "title": "1",
+        "current_question_index": -1,
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1",
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "stats": [
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [],
+        "results": {}
+    },
+    "1892": {
+        "title": "1",
+        "current_question_index": -1,
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1",
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "stats": [
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [],
+        "results": {}
+    },
+    "8183": {
+        "title": "1",
+        "current_question_index": -1,
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1",
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "stats": [
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [],
+        "results": {}
+    },
+    "3674": {
+        "title": "1",
+        "current_question_index": -1,
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1",
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "stats": [
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [],
+        "results": {}
+    },
+    "2785": {
+        "title": "1",
+        "current_question_index": -1,
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1",
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "stats": [
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [],
+        "results": {}
+    },
+    "4721": {
+        "title": "1",
+        "current_question_index": -1,
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1",
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "stats": [
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [],
+        "results": {}
+    },
+    "7629": {
+        "title": "1",
+        "current_question_index": -1,
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1",
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "stats": [
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [],
+        "results": {}
+    },
+    "6465": {
+        "title": "1",
+        "current_question_index": -1,
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1",
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "stats": [
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [],
+        "results": {}
+    },
+    "1142": {
+        "title": "1",
+        "current_question_index": -1,
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1",
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "stats": [
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [],
+        "results": {}
+    },
+    "1468": {
+        "title": "1",
+        "current_question_index": -1,
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1",
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "stats": [
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [
+            "1"
+        ],
+        "results": {}
+    },
+    "2631": {
+        "title": "1",
+        "current_question_index": -1,
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1",
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "stats": [
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [],
+        "results": {}
+    },
+    "2888": {
+        "title": "1",
+        "current_question_index": -1,
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1",
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "stats": [
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [],
+        "results": {}
+    },
+    "6086": {
+        "title": "1",
+        "current_question_index": -1,
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1",
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "stats": [
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [],
+        "results": {}
+    },
+    "2825": {
+        "title": "1",
+        "current_question_index": -1,
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1",
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "stats": [
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [],
+        "results": {}
+    },
+    "4884": {
+        "title": "1",
+        "current_question_index": -1,
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1",
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "stats": [
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [],
+        "results": {}
+    },
+    "3995": {
+        "title": "1",
+        "current_question_index": -1,
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1",
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "stats": [
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [],
+        "results": {}
+    },
+    "6962": {
+        "title": "1",
+        "current_question_index": -1,
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1",
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "stats": [
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [],
+        "results": {}
+    },
+    "6676": {
+        "title": "1",
+        "current_question_index": -1,
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1",
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "stats": [
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [],
+        "results": {}
+    },
+    "9413": {
+        "title": "1",
+        "current_question_index": -1,
+        "theme": "neon",
+        "neon_color": "#ffaa00",
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1",
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "stats": [
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [],
+        "results": {}
+    },
+    "2145": {
+        "title": "1",
+        "current_question_index": -1,
+        "theme": "industrial",
+        "neon_color": "#00ffff",
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1",
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "stats": [
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [],
+        "results": {}
+    },
+    "3550": {
+        "title": "1",
+        "current_question_index": -1,
+        "theme": "industrial",
+        "neon_color": "#00ffff",
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1",
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "stats": [
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [],
+        "results": {}
+    },
+    "6069": {
+        "title": "1",
+        "current_question_index": -1,
+        "theme": "industrial",
+        "neon_color": "#00ffff",
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1",
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "stats": [
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [],
+        "results": {}
+    },
+    "9849": {
+        "title": "1",
+        "current_question_index": -1,
+        "theme": "industrial",
+        "neon_color": "#00ffff",
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1",
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "stats": [
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [],
+        "results": {}
+    },
+    "4542": {
+        "title": "1",
+        "current_question_index": 1,
+        "theme": "industrial",
+        "neon_color": "#00ffff",
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1",
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "stats": [
+                    1,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [
+            "1"
+        ],
+        "results": {
+            "1": 1
+        }
+    },
+    "6883": {
+        "title": "Викториныч",
+        "current_question_index": 2,
+        "theme": "dark-modern",
+        "neon_color": "#00ffff",
+        "mode": "classic",
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "2",
+                    "3",
+                    "4"
+                ],
+                "correct": 0,
+                "stats": [
+                    1,
+                    0,
+                    0,
+                    0
+                ],
+                "explanation": ""
+            },
+            {
+                "id": 2,
+                "text": "213",
+                "image": null,
+                "options": [
+                    "1",
+                    "2",
+                    "3",
+                    "4"
+                ],
+                "correct": 0,
+                "stats": [
+                    1,
+                    0,
+                    0,
+                    0
+                ],
+                "explanation": ""
+            }
+        ],
+        "connected_players": [
+            "23"
+        ],
+        "results": {}
+    },
+    "5714": {
+        "title": "1",
+        "current_question_index": 1,
+        "theme": "modern",
+        "neon_color": "#00ffff",
+        "mode": "classic",
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1",
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "stats": [
+                    2,
+                    0,
+                    0,
+                    0
+                ],
+                "explanation": ""
+            }
+        ],
+        "connected_players": [
+            "123"
+        ],
+        "results": {}
+    },
+    "8700": {
+        "title": "1",
+        "current_question_index": -1,
+        "theme": "modern",
+        "neon_color": "#00ffff",
+        "mode": "classic",
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "stats": [
+                    0,
+                    0
+                ],
+                "explanation": ""
+            }
+        ],
+        "connected_players": [],
+        "results": {}
+    },
+    "1151": {
+        "title": "1",
+        "current_question_index": 1,
+        "theme": "neon",
+        "neon_color": "#39ff14",
+        "mode": "classic",
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "stats": [
+                    1,
+                    0
+                ],
+                "explanation": ""
+            }
+        ],
+        "connected_players": [
+            "1"
+        ],
+        "results": {}
+    },
+    "6643": {
+        "title": "1",
+        "current_question_index": 1,
+        "theme": "neon",
+        "neon_color": "#5ad394",
+        "mode": "classic",
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "stats": [
+                    0,
+                    0
+                ],
+                "explanation": ""
+            }
+        ],
+        "connected_players": [
+            "23"
+        ],
+        "results": {}
+    },
+    "7693": {
+        "title": "131221",
+        "current_question_index": 0,
+        "theme": "modern",
+        "neon_color": "#00ffff",
+        "mode": "classic",
+        "questions": [
+            {
+                "id": 1,
+                "text": "11231",
+                "image": null,
+                "options": [
+                    "1",
+                    "2",
+                    "3",
+                    "4"
+                ],
+                "correct": 0,
+                "explanation": "",
+                "stats": [
+                    0,
+                    1,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [
+            "32132"
+        ],
+        "results": {
+            "32132": 0
+        },
+        "host": "123",
+        "code": "7693"
+    },
+    "1850": {
+        "title": "фыв",
+        "current_question_index": 3,
+        "theme": "neon",
+        "neon_color": "#39ff14",
+        "mode": "classic",
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "11",
+                    "1"
+                ],
+                "correct": 0,
+                "explanation": "",
+                "stats": [
+                    1,
+                    0
+                ]
+            },
+            {
+                "id": 2,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "2",
+                    "3"
+                ],
+                "correct": 0,
+                "explanation": "",
+                "stats": [
+                    0,
+                    0
+                ]
+            },
+            {
+                "id": 3,
+                "text": "ы",
+                "image": null,
+                "options": [
+                    "ф",
+                    "а"
+                ],
+                "correct": 0,
+                "explanation": "",
+                "stats": [
+                    0,
+                    1
+                ]
+            }
+        ],
+        "connected_players": [
+            "Аыы"
+        ],
+        "results": {
+            "Аыы": 1
+        },
+        "host": "Abobus",
+        "code": "1850"
+    },
+    "5190": {
+        "title": "1",
+        "current_question_index": 0,
+        "theme": "modern",
+        "neon_color": "#00ffff",
+        "mode": "classic",
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "explanation": "",
+                "stats": [
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [
+            "f"
+        ],
+        "results": {
+            "f": 0
+        },
+        "host": "admin",
+        "code": "5190"
+    },
+    "6756": {
+        "title": "test",
+        "current_question_index": 1,
+        "theme": "modern",
+        "neon_color": "#00ffff",
+        "mode": "timed",
+        "time_limit_seconds": 30,
+        "question_started_at": null,
+        "question_started_index": null,
+        "questions": [
+            {
+                "id": 1,
+                "text": "test",
+                "image": null,
+                "options": [
+                    "test",
+                    "test",
+                    "test",
+                    "test"
+                ],
+                "correct": 0,
+                "explanation": "",
+                "stats": [
+                    1,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [
+            "jopa"
+        ],
+        "results": {
+            "jopa": 1
+        },
+        "host": "test",
+        "code": "6756"
+    },
+    "2968": {
+        "title": "1",
+        "current_question_index": -1,
+        "theme": "modern",
+        "neon_color": "#00ffff",
+        "mode": "educational",
+        "time_limit_seconds": 30,
+        "question_started_at": null,
+        "question_started_index": null,
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1",
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "explanation": "ПАТМУЧТА!",
+                "stats": [
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [],
+        "results": {},
+        "host": "fasdfsa",
+        "code": "2968"
+    },
+    "4039": {
+        "title": "1",
+        "current_question_index": -1,
+        "theme": "modern",
+        "neon_color": "#00ffff",
+        "mode": "educational",
+        "time_limit_seconds": 30,
+        "question_started_at": null,
+        "question_started_index": null,
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1",
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "explanation": "ПАТМУЧТА!",
+                "stats": [
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [],
+        "results": {},
+        "host": "fasdfsa",
+        "code": "4039"
+    },
+    "9354": {
+        "title": "1",
+        "current_question_index": 1,
+        "theme": "modern",
+        "neon_color": "#00ffff",
+        "mode": "classic",
+        "time_limit_seconds": 30,
+        "question_started_at": null,
+        "question_started_index": null,
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "explanation": "",
+                "stats": [
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [],
+        "results": {},
+        "host": "admin",
+        "code": "9354"
+    },
+    "2911": {
+        "title": "Тестовоя викторына",
+        "current_question_index": -1,
+        "theme": "industrial",
+        "neon_color": "#ff5555",
+        "mode": "classic",
+        "time_limit_seconds": 30,
+        "question_started_at": null,
+        "question_started_index": null,
+        "questions": [
+            {
+                "id": 1,
+                "text": "На чем держется наш сайт",
+                "image": null,
+                "options": [
+                    "Local Storage",
+                    "Петина мудрость",
+                    "Злий Грибинюк"
+                ],
+                "correct": 1,
+                "explanation": "",
+                "explanation_image": null,
+                "stats": [
+                    0,
+                    0,
+                    0
+                ]
+            },
+            {
+                "id": 2,
+                "text": "Зачем мы его делаем?",
+                "image": null,
+                "options": [
+                    "Заработать",
+                    "Потратить время"
+                ],
+                "correct": 1,
+                "explanation": "",
+                "explanation_image": null,
+                "stats": [
+                    0,
+                    0
+                ]
+            },
+            {
+                "id": 3,
+                "text": "Как?",
+                "image": null,
+                "options": [
+                    "ИИ",
+                    "И",
+                    "не ИИ",
+                    "Лапками"
+                ],
+                "correct": 0,
+                "explanation": "",
+                "explanation_image": null,
+                "stats": [
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            {
+                "id": 4,
+                "text": "Inglish or Spanish",
+                "image": null,
+                "options": [
+                    "Inglish",
+                    "Spanish",
+                    "Baby you....",
+                    "Я натурал"
+                ],
+                "correct": 3,
+                "explanation": "",
+                "explanation_image": null,
+                "stats": [
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [],
+        "results": {},
+        "host": "asa",
+        "code": "2911"
+    },
+    "6085": {
+        "title": "1",
+        "current_question_index": 1,
+        "theme": "modern",
+        "neon_color": "#00ffff",
+        "mode": "classic",
+        "time_limit_seconds": 30,
+        "question_started_at": null,
+        "question_started_index": null,
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "explanation": "",
+                "stats": [
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [],
+        "results": {},
+        "host": "admin",
+        "code": "6085"
+    },
+    "3518": {
+        "title": "1",
+        "current_question_index": 1,
+        "theme": "modern",
+        "neon_color": "#00ffff",
+        "mode": "classic",
+        "time_limit_seconds": 30,
+        "question_started_at": null,
+        "question_started_index": null,
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "explanation": "",
+                "stats": [
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [],
+        "results": {},
+        "host": "admin",
+        "code": "3518"
+    },
+    "2039": {
+        "title": "1",
+        "current_question_index": 1,
+        "theme": "modern",
+        "neon_color": "#00ffff",
+        "mode": "classic",
+        "time_limit_seconds": 30,
+        "question_started_at": null,
+        "question_started_index": null,
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "explanation": "",
+                "stats": [
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [],
+        "results": {},
+        "host": "admin",
+        "code": "2039"
+    },
+    "8084": {
+        "title": "1",
+        "current_question_index": 0,
+        "theme": "modern",
+        "neon_color": "#00ffff",
+        "mode": "classic",
+        "time_limit_seconds": 30,
+        "question_started_at": null,
+        "question_started_index": null,
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "explanation": "",
+                "stats": [
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [],
+        "results": {},
+        "host": "admin",
+        "code": "8084"
+    },
+    "2154": {
+        "title": "1",
+        "current_question_index": -1,
+        "theme": "modern",
+        "neon_color": "#00ffff",
+        "mode": "classic",
+        "time_limit_seconds": 30,
+        "question_started_at": null,
+        "question_started_index": null,
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "explanation": "",
+                "stats": [
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [],
+        "results": {},
+        "host": "admin",
+        "code": "2154"
+    },
+    "7359": {
+        "title": "1",
+        "current_question_index": 1,
+        "theme": "modern",
+        "neon_color": "#00ffff",
+        "mode": "classic",
+        "time_limit_seconds": 30,
+        "question_started_at": null,
+        "question_started_index": null,
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "explanation": "",
+                "stats": [
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [],
+        "results": {},
+        "host": "admin",
+        "code": "7359"
+    }
+}

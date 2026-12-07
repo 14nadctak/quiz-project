@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вопрос №{{ q_num }} из {{ total_q }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script>
+        setInterval(function() {
+            fetch('/api/status/{{ quiz_id }}?t=' + Date.now())
+                .then(response => response.json())
+                .then(data => {
+                    if (data.current_question_index >= data.total_questions) {
+                        window.location.href = '/q/{{ quiz_id }}/final';
+                    }
+                    else if (data.current_question_index != {{ q_num - 1 }}) {
+                        window.location.href = '/q/{{ quiz_id }}/question';
+                    }
+                    else if (data.remaining_seconds !== null && data.remaining_seconds !== undefined) {
+                        const timer = document.getElementById('question-timer');
+                        if (timer) timer.textContent = 'Осталось: ' + data.remaining_seconds + ' сек.';
+                        if (data.remaining_seconds <= 0) {
+                            document.querySelectorAll('.btn-answer-option').forEach(button => button.disabled = true);
+                            window.location.href = '/q/{{ quiz_id }}/wait';
+                        }
+                    }
+                }).catch(e => console.log('Polling error:', e));
+        }, 1000);
+    </script>
+</head>
+<body class="theme-{{ quiz.theme }}" {% if quiz.theme == 'neon' %}style="--neon-accent: {{ quiz.neon_color }};"{% endif %}>
+    <div class="main-wrapper">
+        
+        <!-- Плашка игрока -->
+        <div class="player-stats-bar">
+            <span>{{ session.get('username') }}</span>
+            <span>⭐ Очки: {{ session.get('score', 0) }}</span>
+        </div>
+
+        {% if question.image %}
+        <div class="quiz-top-banner" style="margin-bottom: 20px;">
+            <img src="{{ url_for('static', filename='uploads/' + question.image) }}" alt="Иллюстрация" class="banner-img" style="width: 100%; border-radius: 12px;">
+        </div>
+        {% endif %}
+
+        <div class="block-orange" style="text-align: center;">
+            <span class="question-number-badge" style="background: #bee3f8; color: #2b6cb0; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: bold; display: inline-block; margin-bottom: 10px;">
+                ВОПРОС {{ q_num }} ИЗ {{ total_q }}
+            </span>
+            <h2 class="quiz-question-title" style="margin: 0; font-size: 24px;">{{ question.text }}</h2>
+            {% if quiz.mode == 'timed' %}
+            <div id="question-timer" style="display: inline-block; margin-top: 12px; padding: 7px 14px; border-radius: 20px; background: #fff3cd; color: #856404; font-weight: bold;">Осталось: {{ remaining_seconds }} сек.</div>
+            {% endif %}
+        </div>
+
+        <div class="block-green">
+            <form method="POST">
+                <input type="hidden" name="question_index" value="{{ q_num - 1 }}">
+                <div class="student-answers-grid">
+                    {% for option in question.options %}
+                    <button type="submit" name="answer" value="{{ loop.index0 }}" class="btn-answer-option">
+                        {{ option }}
+                    </button>
+                    {% endfor %}
+                </div>
+            </form>
+        </div>
+
+    </div>
+</body>
+</html>

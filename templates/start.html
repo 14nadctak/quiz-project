@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход в комнату</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="theme-{{ quiz.theme }}" {% if quiz.theme == 'neon' %}style="--neon-accent: {{ quiz.neon_color }};"{% endif %}>
+    <div class="main-wrapper" style="max-width: 500px;">
+        
+        <div class="block-orange">
+            <h1 class="quiz-title-display" style="margin-top: 0;">{{ quiz.title }}</h1>
+            <p class="subtitle" style="margin-bottom: 0;">Введите ваш игровой никнейм, чтобы присоединиться.</p>
+        </div>
+
+        <div class="block-green">
+            <form method="POST">
+                <div class="input-group">
+                    <label for="username">Ваш никнейм:</label>
+                    <input type="text" id="username" name="username" placeholder="Например: ProGamer_99" required autocomplete="off">
+                </div>
+                <button type="submit" class="btn-submit">ВОЙТИ В ЛОББИ</button>
+            </form>
+        </div>
+
+    </div>
+</body>
+</html>

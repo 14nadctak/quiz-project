@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ожидание...</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script>
+        setInterval(function() {
+            fetch('/api/status/{{ quiz_id }}?t=' + Date.now())
+                .then(response => response.json())
+                .then(data => {
+                    if (data.current_question_index >= data.total_questions) {
+                        window.location.href = '/q/{{ quiz_id }}/final';
+                    }
+                    else if (data.current_question_index != {{ current_q_idx }}) {
+                        window.location.href = '/q/{{ quiz_id }}/question';
+                    }
+                }).catch(e => console.log('Polling error:', e));
+        }, 1000);
+    </script>
+</head>
+<body class="theme-{{ quiz.theme }}" {% if quiz.theme == 'neon' %}style="--neon-accent: {{ quiz.neon_color }};"{% endif %}>
+    <div class="main-wrapper" style="max-width: 500px;">
+        
+        <div class="block-orange text-center-box" style="padding: 40px 20px;">
+            <div class="loader-spinner" style="font-size: 50px; margin-bottom: 20px; animation: spin 2s linear infinite;">⏳</div>
+            <h2 style="margin-top: 0;">Ответ принят!</h2>
+            <p class="subtitle" style="margin-bottom: 0;">Ожидайте следующего вопроса от ведущего...</p>
+        </div>
+
+    </div>
+    
+    <style>
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+    </style>
+</body>
+</html>

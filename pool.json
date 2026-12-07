@@ -1,0 +1,24 @@
+{
+    "p546272": {
+        "title": "1",
+        "theme": "modern",
+        "neon_color": "#00ffff",
+        "mode": "classic",
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "explanation": ""
+            }
+        ],
+        "added_by": "admin",
+        "added_at": "25.11.2026 15:48",
+        "added_ts": 1795610907.9872866
+    }
+}

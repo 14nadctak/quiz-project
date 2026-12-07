@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Права пользователей</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .flash-messages { max-width: 720px; margin: 0 auto 16px auto; }
+        .flash {
+            padding: 12px 16px; border-radius: 10px; font-size: 14px; margin-bottom: 10px;
+            border-left: 5px solid; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .flash.ok    { background: #f0fff4; border-color: #48bb78; color: #276749; }
+        .flash.error { background: #fff5f5; border-color: #e53e3e; color: #822727; }
+
+        .pool-nav { display: flex; gap: 8px; flex-wrap: wrap; }
+        .pool-nav a {
+            display: inline-block; padding: 8px 14px; border-radius: 8px; text-decoration: none;
+            font-size: 13px; font-weight: 600; background: #edf2f7; color: #4a5568; border: 1px solid #cbd5e0;
+        }
+        .pool-nav a:hover { border-color: #4299e1; color: #2b6cb0; }
+
+        .users-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; }
+        .users-table th, .users-table td {
+            padding: 12px 14px; text-align: left; font-size: 14px; color: #2d3748;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .users-table th { background: #edf2f7; font-size: 13px; color: #4a5568; }
+        .users-table tr:last-child td { border-bottom: none; }
+
+        .role-badge {
+            display: inline-block; padding: 3px 12px; border-radius: 20px;
+            font-weight: bold; font-size: 12.5px;
+        }
+        .role-badge.admin { background: #fefcbf; color: #744210; border: 1px solid #d69e2e; }
+        .role-badge.host  { background: #bee3f8; color: #2a4365; border: 1px solid #4299e1; }
+
+        .btn-small {
+            padding: 7px 14px; border-radius: 8px; border: 1px solid #cbd5e0; cursor: pointer;
+            font-size: 13px; font-weight: 600; background: #fff; color: #4a5568;
+        }
+        .btn-small.grant  { background: #fffbeb; border-color: #d69e2e; color: #744210; }
+        .btn-small.revoke { background: #fff5f5; border-color: #fc8181; color: #c53030; }
+
+        .table-scroll { overflow-x: auto; }
+        .main-wrapper { max-width: 720px; }
+
+        @media (max-width: 480px) {
+            .users-table th, .users-table td { padding: 9px 8px; font-size: 12.5px; }
+        }
+    </style>
+</head>
+<body class="theme-modern">
+    <div class="main-wrapper">
+
+        <!-- Всплывающие сообщения -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="flash-messages">
+              {% for category, message in messages %}
+                <div class="flash {{ category }}">{{ message }}</div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        <div class="block-orange">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap;">
+                <h1 style="margin: 0; font-size: 24px;">Права пользователей</h1>
+                <div class="pool-nav">
+                    <a href="{{ url_for('index') }}">Главная</a>
+                    <a href="{{ url_for('pool_page') }}">Пул</a>
+                    <a href="{{ url_for('logout') }}">⎋ Выйти</a>
+                </div>
+            </div>
+            <p class="subtitle" style="margin-bottom: 0;">
+                Каждый новый зарегистрированный аккаунт — ведущий. Выдайте права админки нужным аккаунтам:
+                администратор может добавлять викторины в общий пул и удалять оттуда, а также управлять правами.
+            </p>
+        </div>
+
+        <div class="block-blue">
+            <h2 style="margin-top: 0; font-size: 18px;">Аккаунты системы</h2>
+            <div class="table-scroll">
+                <table class="users-table">
+                    <tr>
+                        <th>Логин</th>
+                        <th>Роль</th>
+                        <th>Создан</th>
+                        <th>Действие</th>
+                    </tr>
+                    {% for login, rec in users_list %}
+                    <tr>
+                        <td><strong>{{ login }}</strong></td>
+                        <td>
+                            {% if rec.role == 'admin' %}
+                                <span class="role-badge admin">Админ</span>
+                            {% else %}
+                                <span class="role-badge host">Ведущий</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ rec.created or '—' }}</td>
+                        <td>
+                            {% if login == user_login %}
+                                <span style="color: #718096; font-size: 13px;">Это вы</span>
+                            {% elif rec.role == 'admin' %}
+                                <form method="POST" action="{{ url_for('admin_revoke', username=login) }}"
+                                      onsubmit="return confirm('Забрать админку у «{{ login }}»?');">
+                                    <button type="submit" class="btn-small revoke">Забрать админку</button>
+                                </form>
+                            {% else %}
+                                <form method="POST" action="{{ url_for('admin_grant', username=login) }}">
+                                    <button type="submit" class="btn-small grant">Выдать админку</button>
+                                </form>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+    "admin": {
+        "password": "scrypt:32768:8:1$dYRJgmt8zbT3FiDd$ffd56e433526db077998b55c93820b461a4d01728f12a960627a869f8cd132e4224dc8fac8de453f044f671bea761853ea6f91fd3f52e018dee4e6ae61aa858d",
+        "role": "admin",
+        "created": "21.11.2026 21:19",
+        "created_ts": 1795285143.221264
+    },
+    "123": {
+        "password": "scrypt:32768:8:1$M1HCF05HX0olgBjl$d59ad7aef7dc08205ac460add0298057988da196361667764aff5b484a3e2ef50cbaf59c4b2d8fea942549afb6a626a7d03d45cdab1abe9758be6a9d16073383",
+        "role": "admin",
+        "created": "21.11.2026 21:19",
+        "created_ts": 1795285159.2447786
+    },
+    "Abobus": {
+        "password": "scrypt:32768:8:1$BeUJjpQ9qQMKcI2k$aec92aa09cdc079448282625da097c864c0d86327ba0acdf0c15f67b3a73969acec2068a481d235b2c9365894f0ed2080d0c5894e92044d826f7cdeb9dfc31b7",
+        "role": "host",
+        "created": "22.11.2026 10:46",
+        "created_ts": 1795333573.9098167
+    },
+    "test": {
+        "password": "scrypt:32768:8:1$Lcp4xQuizXlrq1jJ$a9d5c004fb9ef57addf0ff32ed69eb342f152263c45f4d1040a03a96e508be93f3092ee5a2333b09134f62468ca1849e9a469d10da31901da005a8bba72395d1",
+        "role": "host",
+        "created": "29.11.2026 17:50",
+        "created_ts": 1795963824.2020476
+    },
+    "fasdfsa": {
+        "password": "scrypt:32768:8:1$QJtMYmTVthva2kwe$179b53806dbdcedf64690102540f636f71c39a54262f82cda75f0f8ac8dffca487099ebf49a509e6e19015f1b667412b0767bcdfef883c49a7441774e4f84624",
+        "role": "host",
+        "created": "29.11.2026 21:21",
+        "created_ts": 1795976498.0118709
+    },
+    "asa": {
+        "password": "scrypt:32768:8:1$PBA5QlHnBTdqoxNJ$b2200694efb8ae8b47f0ab291b175de35912adf53618566706613531caee2e5eac69c16c650a13180d0093d65963e22387852b0021582fc8e83ab01e019dcf27",
+        "role": "host",
+        "created": "29.11.2026 22:20",
+        "created_ts": 1795980006.6498618
+    }
+}

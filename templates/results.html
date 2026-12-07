@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Итоговые результаты</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="theme-{{ quiz.theme }}" {% if quiz.theme == 'neon' %}style="--neon-accent: {{ quiz.neon_color }};"{% endif %}>
+    <div class="main-wrapper">
+        
+        <div class="block-orange" style="text-align: center;">
+            <div style="font-size: 50px; margin-bottom: 10px;"></div>
+            <h1 class="quiz-title-display" style="margin-top: 0;">{{ quiz.title }}</h1>
+            <p class="subtitle" style="margin-bottom: 0;">Итоговый протокол</p>
+        </div>
+
+        {% if student_view %}
+        <div class="block-blue" style="text-align: center; border-top-color: #4299e1;">
+            <h2 style="margin-top: 0; color: #2b6cb0;">Ваш результат, {{ session.get('username', 'Игрок') }}:</h2>
+            <h1 style="margin: 10px 0 0 0; color: #2b6cb0; font-size: 48px;">{{ my_score }} очков</h1>
+        </div>
+        {% endif %}
+
+        <div class="block-green">
+            <h2 style="text-align: center; margin-top: 0;">Таблица лидеров</h2>
+            <div class="leaderboard-list" style="margin-top: 20px;">
+                {% if not sorted_results %}
+                    <p style="text-align: center; color: #718096;">Игроки еще не набрали очков...</p>
+                {% endif %}
+                {% set ns = namespace(current_rank=1, last_score=-1, display_rank=1) %}
+                {% for username, score in sorted_results %}
+                    {% if not loop.first and score < ns.last_score %}
+                        {% set ns.display_rank = loop.index %}
+                    {% endif %}
+                    {% set ns.last_score = score %}
+                <div class="leader-row" style="display: flex; justify-content: space-between; padding: 10px; border-bottom: 1px solid #e2e8f0;">
+                    <span class="leader-name">
+                        {% if ns.display_rank == 1 %}1 Место: 
+                        {% elif ns.display_rank == 2 %}2 Место: 
+                        {% elif ns.display_rank == 3 %}3 Место: 
+                        {% else %}Место {{ ns.display_rank }}: {% endif %}
+                        <strong style="color: #2b6cb0;">{{ username }}</strong>
+                    </span>
+                    <span class="leader-score">{{ score }} очков</span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="block-blue">
+            <a href="/" class="btn-submit" style="display: block; text-align: center; text-decoration: none; background: #718096;">НА ГЛАВНУЮ</a>
+        </div>
+    </div>
+</body>
+</html>

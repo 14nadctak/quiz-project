@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if step == 'done' %}Викторина создана{% else %}Создание викторины{% endif %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .creator-wrapper { max-width: 720px; margin: 0 auto; padding: 20px 10px; }
+        .creator-top-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+        .question-block { background: #ffffff; border: 1px solid #e2e8f0; border-left: 6px solid #9ae6b4; border-radius: 12px; padding: 20px; margin-bottom: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
+        .question-block h3 { margin: 0 0 14px 0; font-size: 17px; color: #2d3748; }
+        .image-upload { display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; margin-bottom: 14px; border: 2px dashed #cbd5e0; border-radius: 8px; cursor: pointer; font-size: 14px; color: #4a5568; transition: border-color 0.2s, background 0.2s; }
+        .image-upload:hover { border-color: #4299e1; background: #f7fafc; }
+        .image-upload input[type="file"] { display: none; }
+        .image-preview { max-width: 100%; max-height: 140px; border-radius: 6px; margin: 8px 0 4px 0; display: none; }
+        .answer-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; margin-bottom: 6px; background: #f7fafc; border: 1px solid #e2e8f0; border-radius: 8px; }
+        .answer-item input[type="text"] { flex: 1; padding: 8px 10px; font-size: 15px; border: 1px solid #cbd5e0; border-radius: 6px; background: #fff; color: #2d3748; }
+        .answer-item input[type="radio"] { width: 20px; height: 20px; cursor: pointer; accent-color: #4299e1; }
+        .explanation-field { display: none; margin: 14px 0; }
+        form.mode-educational .explanation-field { display: block; }
+        .time-limit-field { display: none; margin: 14px 0; }
+        form.mode-timed .time-limit-field { display: block; }
+        .explanation-textarea { width: 100%; min-height: 80px; padding: 12px 14px; border: 1px solid #cbd5e0; border-radius: 8px; font-family: inherit; font-size: 15px; box-sizing: border-box; background: #fff; color: #2d3748; resize: vertical; }
+        .theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; margin-top: 15px; }
+        .theme-card { padding: 12px; border-radius: 10px; border: 2px solid #e2e8f0; cursor: pointer; text-align: center; font-weight: 600; font-size: 14px; background: #fff; color: #4a5568; transition: border-color 0.2s, box-shadow 0.2s; }
+        .theme-card:hover { border-color: #4299e1; }
+        .theme-card.selected { border-color: #4299e1; box-shadow: 0 0 10px rgba(66, 153, 225, 0.4); }
+        .theme-modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1000; }
+        .theme-modal-overlay.active { display: flex; align-items: center; justify-content: center; }
+        .theme-modal { background: #fff; padding: 24px; border-radius: 12px; max-width: 400px; width: 90%; }
+        .neon-color-btn { width: 44px; height: 44px; border-radius: 50%; border: 2px solid #fff; cursor: pointer; transition: transform 0.15s; }
+        .neon-color-btn:hover { transform: scale(1.15); }
+        .mode-badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; background: #edf2f7; color: #4a5568; }
+
+        body.theme-neon .question-block { background: rgba(10, 10, 10, 0.85); border-color: var(--neon-accent, #00ffff); box-shadow: 0 0 15px rgba(0, 255, 255, 0.2); }
+        body.theme-neon .question-block h3, body.theme-neon .question-block label { color: #fff; }
+        body.theme-neon .answer-item { background: rgba(255,255,255,0.05); border-color: #333; }
+        body.theme-neon .answer-item input[type="text"] { background: transparent; color: #fff; border-color: #555; }
+        body.theme-dark-modern .question-block { background: rgba(15, 23, 42, 0.8); border-color: rgba(139, 92, 246, 0.5); }
+        body.theme-dark-modern .question-block h3, body.theme-dark-modern .question-block label { color: #e2e8f0; }
+        body.theme-dark-modern .answer-item { background: rgba(0,0,0,0.3); border-color: #334; }
+        body.theme-dark-modern .answer-item input[type="text"] { background: #0a0f1a; color: #fff; border-color: #334; }
+    </style>
+</head>
+<body class="{% if step == 'done' and quiz %}theme-{{ quiz.theme }}{% else %}theme-modern{% endif %}" {% if step == 'done' and quiz and quiz.theme == 'neon' %}style="--neon-accent: {{ quiz.neon_color }};"{% endif %}>
+<div class="creator-wrapper">
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-messages" id="flash-container">
+          {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+{% if step != 'done' %}
+<form method="POST" enctype="multipart/form-data" id="createQuizForm" class="mode-classic">
+    <input type="hidden" id="hidden-theme-input" name="quiz_theme" value="modern">
+    <input type="hidden" id="hidden-neon-color-input" name="quiz_neon_color" value="#00ffff">
+
+    <div class="block-orange">
+        <div class="creator-top-bar">
+            <h1 style="margin: 0; font-size: 24px;">Конструктор</h1>
+            <button type="button" id="btn-open-design" class="btn-submit" style="width: auto; padding: 8px 16px; font-size: 13px; background: transparent; border: 2px solid #cbd5e0; color: #4a5568; box-shadow: none;">Дизайн</button>
+        </div>
+        <div class="input-group" style="margin-bottom: 14px;">
+            <label>Название викторины:</label>
+            <input type="text" name="quiz_title" placeholder="Например: Викторина по физике" required>
+        </div>
+
+        <div class="input-group" style="margin-bottom: 14px;">
+            <label>Режим викторины:</label>
+            <select name="quiz_mode" id="quizModeSelect">
+                <option value="classic">Обычный</option>
+                <option value="timed">С ограничением времени</option>
+                <option value="educational">С объяснением ответа</option>
+            </select>
+        </div>
+        <div class="input-group time-limit-field" style="margin-bottom: 14px;">
+            <label for="timeLimitSelect">Время на каждый вопрос:</label>
+            <select name="time_limit_seconds" id="timeLimitSelect">
+                <option value="10">10 секунд</option>
+                <option value="15">15 секунд</option>
+                <option value="20">20 секунд</option>
+                <option value="30" selected>30 секунд</option>
+                <option value="45">45 секунд</option>
+                <option value="60">1 минута</option>
+                <option value="90">1 минута 30 секунд</option>
+                <option value="120">2 минуты</option>
+            </select>
+        </div>
+
+        <div class="input-group" style="margin-bottom: 14px;">
+            <label>Количество вопросов:</label>
+            <input type="number" id="quiz_questions_count" name="questions_count" value="1" min="1" max="20" required>
+        </div>
+        <button type="button" id="generateBlocksBtn" class="btn-submit">Создать блоки вопросов</button>
+    </div>
+
+    <div id="dynamic-questions-container"></div>
+    <div class="block-blue">
+        <button type="submit" class="btn-submit">Создать викторину</button>
+    </div>
+</form>
+{% endif %}
+
+{% if step == 'done' and quiz %}
+<div class="block-blue success-panel" style="text-align: center;">
+    <h2 style="margin-top: 0;">Викторина создана!</h2>
+    <p style="opacity: 0.7;">
+        Тема: <span class="mode-badge">{{ quiz.theme }}</span>
+        · Вопросов: <span class="mode-badge">{{ quiz.questions|length }}</span>
+        · Режим: <span class="mode-badge">{{ quiz.mode }}</span>
+    </p>
+
+    <div style="margin-top: 25px; display: flex; flex-direction: column; gap: 12px;">
+        <a href="{{ url_for('pool_download', pool_id=pool_id) }}" class="btn-submit" style="text-decoration: none; background: #4299e1;">
+            ⬇ Скачать в JSON
+        </a>
+
+        <form method="POST" action="{{ url_for('pool_launch', pool_id=pool_id) }}">
+            <button type="submit" class="btn-submit" style="width: 100%; background: #48bb78;">
+                Запустить сейчас
+            </button>
+        </form>
+
+        {% if user_role == 'admin' %}
+        <form method="POST" action="{{ url_for('pool_publish', pool_id=pool_id) }}">
+            <button type="submit" class="btn-submit" style="width: 100%; background: #9f7aea;">
+                Добавить в общий пул
+            </button>
+        </form>
+        {% endif %}
+
+        <a href="{{ url_for('create_quiz', draft=pool_id) }}" class="btn-submit" style="text-decoration: none; background: #718096;">
+            ← Назад к редактированию
+        </a>
+    </div>
+</div>
+{% endif %}
+
+{% if step != 'done' %}
+<div id="theme-modal" class="theme-modal-overlay">
+    <div class="theme-modal">
+        <h2 style="margin-top: 0;">Оформление</h2>
+        <div class="theme-grid">
+            <div class="theme-card" data-theme="modern">Современный</div>
+            <div class="theme-card" data-theme="industrial">Индустриал</div>
+            <div class="theme-card" data-theme="circus">Цирк</div>
+            <div class="theme-card" data-theme="neon">Неоновый</div>
+            <div class="theme-card" data-theme="retro">Ретро</div>
+            <div class="theme-card" data-theme="dark-modern">Тёмный</div>
+        </div>
+        <button type="button" id="theme-modal-close" class="btn-submit" style="margin-top: 18px; background: #edf2f7; color: #2d3748;">Закрыть</button>
+    </div>
+</div>
+<div id="neon-color-modal" class="theme-modal-overlay">
+    <div class="theme-modal" style="background: #0a0a0a; border-top-color: #00ffff; color: #fff;">
+        <h3 style="margin-top: 0; color: #00ffff;">Цвет неона</h3>
+        <div id="random-colors" style="display: flex; gap: 12px; justify-content: center; margin: 16px 0;"></div>
+        <input type="color" id="neon-color-picker" value="#00ffff" style="width: 100%; height: 50px; border-radius: 8px; border: 2px solid #00ffff; background: transparent; cursor: pointer;">
+        <button type="button" id="neon-apply" class="btn-submit" style="margin-top: 16px; background: #00ffff; color: #000;">Применить</button>
+        <button type="button" id="neon-cancel" class="btn-submit" style="margin-top: 8px; background: transparent; border: 1px solid #fff; color: #fff;">Отмена</button>
+    </div>
+</div>
+{% endif %}
+</div>
+
+{% if step != 'done' %}
+<script>
+(function() {
+    const form = document.getElementById('createQuizForm');
+    const container = document.getElementById('dynamic-questions-container');
+    const countInput = document.getElementById('quiz_questions_count');
+    const modeSelect = document.getElementById('quizModeSelect');
+
+    function escapeAttr(s) {
+        if (s == null) return '';
+        return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function createQuestionBlock(number, saved) {
+        saved = saved || {};
+        const block = document.createElement('div');
+        block.className = 'question-block';
+        block.dataset.qIndex = number;
+        const explPreviewSrc = saved.explanation_image
+            ? (saved.explanation_image.startsWith('/') ? saved.explanation_image : '/static/uploads/' + saved.explanation_image)
+            : '';
+        block.innerHTML = `
+            <h3>Вопрос №${number}</h3>
+            <div class="input-group" style="margin-bottom: 14px;">
+                <label>Текст вопроса:</label>
+                <input type="text" name="question_text_${number}" placeholder="Напишите ваш вопрос..." value="${escapeAttr(saved.text || '')}" required>
+            </div>
+            <label class="image-upload">
+                <span></span>
+                <span class="image-upload-label">${saved.image ? 'Фото загружено' : 'Загрузить изображение'}</span>
+                <input type="file" name="q_image_${number}" accept="image/*">
+            </label>
+            <img class="image-preview" src="${saved.image || ''}" style="${saved.image ? 'display:block;' : ''}">
+            <div class="explanation-field">
+                <label>Объяснение:</label>
+                <textarea class="explanation-textarea" name="q_explanation_${number}" placeholder="Почему этот ответ правильный?">${escapeAttr(saved.explanation || '')}</textarea>
+                <label class="image-upload" style="margin-top: 10px;">
+                    <span></span>
+                    <span class="image-upload-label">${saved.explanation_image ? 'Картинка к объяснению' : 'Картинка к объяснению (необязательно)'}</span>
+                    <input type="file" name="q_explanation_image_${number}" accept="image/*">
+                </label>
+                <img class="image-preview explanation-preview" src="${explPreviewSrc}" style="${saved.explanation_image ? 'display:block;' : ''}">
+            </div>
+            <div class="input-group" style="margin: 14px 0;">
+                <label>Количество вариантов (2-6):</label>
+                <input type="number" class="options-count" name="q_${number}_options_count" min="2" max="6" value="${saved.optionsCount || 4}" required>
+            </div>
+            <div class="input-group">
+                <label>Варианты (отметьте правильный):</label>
+                <div class="answers-list"></div>
+            </div>
+        `;
+
+        // Превью картинки вопроса
+        block.querySelector('input[name^="q_image_"]').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                const preview = block.querySelector('.image-preview:not(.explanation-preview)');
+                preview.src = ev.target.result;
+                preview.style.display = 'block';
+                block.querySelectorAll('.image-upload-label')[0].textContent = 'Фото загружено';
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // Превью картинки explanation
+        const explInput = block.querySelector('input[name^="q_explanation_image_"]');
+        if (explInput) {
+            explInput.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = ev => {
+                    const preview = block.querySelector('.explanation-preview');
+                    preview.src = ev.target.result;
+                    preview.style.display = 'block';
+                    block.querySelectorAll('.image-upload-label')[1].textContent = 'Картинка к объяснению';
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        const answersList = block.querySelector('.answers-list');
+        function renderAnswers(count, correctIdx, savedAnswers) {
+            answersList.innerHTML = '';
+            for (let i = 0; i < count; i++) {
+                const item = document.createElement('div');
+                item.className = 'answer-item';
+                const val = (savedAnswers && savedAnswers[i]) || '';
+                const checked = i === correctIdx ? 'checked' : '';
+                item.innerHTML = `
+                    <input type="radio" name="q_${number}_correct" value="${i}" ${checked}>
+                    <input type="text" name="q_${number}_option_${i+1}" placeholder="Вариант ${i+1}" value="${escapeAttr(val)}" required>
+                `;
+                answersList.appendChild(item);
+            }
+        }
+        renderAnswers(saved.optionsCount || 4, saved.correct || 0, saved.options || []);
+
+        block.querySelector('.options-count').addEventListener('change', function(e) {
+            let n = parseInt(e.target.value) || 4;
+            n = Math.max(2, Math.min(6, n));
+            e.target.value = n;
+            const currentAnswers = Array.from(block.querySelectorAll('.answer-item input[type="text"]')).map(i => i.value);
+            const currentRadio = block.querySelector('.answer-item input[type="radio"]:checked');
+            const currentCorrect = currentRadio ? parseInt(currentRadio.value) : 0;
+            renderAnswers(n, currentCorrect, currentAnswers);
+        });
+        return block;
+    }
+
+    document.getElementById('generateBlocksBtn').addEventListener('click', function() {
+        let target = parseInt(countInput.value) || 1;
+        target = Math.max(1, Math.min(20, target));
+        countInput.value = target;
+        const current = container.querySelectorAll('.question-block');
+        if (target > current.length) {
+            for (let i = current.length + 1; i <= target; i++) container.appendChild(createQuestionBlock(i, null));
+        } else if (target < current.length) {
+            for (let i = current.length; i > target; i--) current[i - 1].remove();
+        }
+    });
+
+    function applyModeClass() {
+        if(!modeSelect) return;
+        form.classList.remove('mode-classic', 'mode-educational', 'mode-timed');
+        form.classList.add('mode-' + modeSelect.value);
+    }
+    if (modeSelect) {
+        modeSelect.addEventListener('change', applyModeClass);
+        applyModeClass();
+    }
+
+    form.addEventListener('submit', function(e) {
+        countInput.value = container.querySelectorAll('.question-block').length;
+        if (countInput.value === 0) {
+            e.preventDefault();
+            alert('Сначала создайте блоки вопросов!');
+        }
+    });
+
+    // Модалки
+    const themeModal = document.getElementById('theme-modal');
+    const neonModal = document.getElementById('neon-color-modal');
+    const hiddenTheme = document.getElementById('hidden-theme-input');
+    const hiddenNeon = document.getElementById('hidden-neon-color-input');
+    let pendingNeon = '#00ffff';
+
+    function setTheme(theme) {
+        hiddenTheme.value = theme;
+        Array.from(document.body.classList).forEach(c => { if (c.startsWith('theme-')) document.body.classList.remove(c); });
+        document.body.classList.add('theme-' + theme);
+        document.querySelectorAll('.theme-card').forEach(c => { c.classList.toggle('selected', c.dataset.theme === theme); });
+    }
+
+    document.getElementById('btn-open-design').addEventListener('click', () => themeModal.classList.add('active'));
+    document.getElementById('theme-modal-close').addEventListener('click', () => themeModal.classList.remove('active'));
+    themeModal.addEventListener('click', e => { if (e.target === themeModal) themeModal.classList.remove('active'); });
+
+    document.querySelectorAll('.theme-card').forEach(card => {
+        card.addEventListener('click', () => {
+            const theme = card.dataset.theme;
+            if (theme === 'neon') openNeonModal();
+            else setTheme(theme);
+        });
+    });
+
+    function openNeonModal() {
+        const rc = document.getElementById('random-colors');
+        rc.innerHTML = '';
+        ['#00ffff','#ff00ff','#39ff14','#ff5555','#ffff00','#ff007f'].sort(() => Math.random() - 0.5).slice(0, 3).forEach(color => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'neon-color-btn';
+            btn.style.background = color;
+            btn.addEventListener('click', () => {
+                pendingNeon = color;
+                document.getElementById('neon-color-picker').value = color;
+            });
+            rc.appendChild(btn);
+        });
+        neonModal.classList.add('active');
+    }
+
+    document.getElementById('neon-color-picker').addEventListener('input', e => pendingNeon = e.target.value);
+    document.getElementById('neon-apply').addEventListener('click', () => {
+        hiddenNeon.value = pendingNeon;
+        document.documentElement.style.setProperty('--neon-accent', pendingNeon);
+        setTheme('neon');
+        neonModal.classList.remove('active');
+        themeModal.classList.remove('active');
+    });
+    document.getElementById('neon-cancel').addEventListener('click', () => neonModal.classList.remove('active'));
+    neonModal.addEventListener('click', e => { if (e.target === neonModal) neonModal.classList.remove('active'); });
+
+    // === Восстановление из черновика ===
+    const DRAFT = {{ draft_data|tojson|safe if draft_data else 'null' }};
+
+    if (DRAFT && DRAFT.questions && DRAFT.questions.length > 0) {
+        const titleInput = form.querySelector('input[name="quiz_title"]');
+        if (titleInput) titleInput.value = DRAFT.title || '';
+
+        if (DRAFT.mode && modeSelect) {
+            modeSelect.value = DRAFT.mode;
+            applyModeClass();
+        }
+
+        const timeLimitSelect = document.getElementById('timeLimitSelect');
+        if (timeLimitSelect && DRAFT.time_limit_seconds) {
+            timeLimitSelect.value = DRAFT.time_limit_seconds;
+        }
+
+        if (DRAFT.theme) setTheme(DRAFT.theme);
+        if (DRAFT.neon_color) {
+            hiddenNeon.value = DRAFT.neon_color;
+            document.documentElement.style.setProperty('--neon-accent', DRAFT.neon_color);
+        }
+
+        countInput.value = DRAFT.questions.length;
+
+        DRAFT.questions.forEach((q, idx) => {
+            const num = idx + 1;
+            const block = createQuestionBlock(num, {
+                text: q.text || '',
+                image: q.image ? '/static/uploads/' + q.image : '',
+                explanation: q.explanation || '',
+                explanation_image: q.explanation_image || '',
+                optionsCount: (q.options || []).length || 4,
+                correct: q.correct || 0,
+                options: q.options || []
+            });
+            container.appendChild(block);
+        });
+    } else {
+        setTheme('modern');
+    }
+})();
+</script>
+{% endif %}
+
+<script>
+    setTimeout(() => {
+        const flashes = document.querySelectorAll('.flash');
+        flashes.forEach(f => {
+            f.classList.add('hide');
+            setTimeout(() => f.remove(), 500);
+        });
+    }, 4000);
+</script>
+</body>
+</html>

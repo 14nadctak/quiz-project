@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Разбор ответа — {{ quiz.title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script>
+        setInterval(function() {
+            fetch('/api/status/{{ quiz_id }}?t=' + Date.now())
+                .then(response => response.json())
+                .then(data => {
+                    if (data.current_question_index >= data.total_questions) {
+                        window.location.href = '/q/{{ quiz_id }}/final';
+                    } else if (data.current_question_index != {{ q_num - 1 }}) {
+                        window.location.href = '/q/{{ quiz_id }}/question';
+                    }
+                }).catch(e => console.log('Polling error:', e));
+        }, 1000);
+    </script>
+</head>
+<body class="theme-{{ quiz.theme }}" {% if quiz.theme == 'neon' %}style="--neon-accent: {{ quiz.neon_color }};"{% endif %}>
+    <div class="main-wrapper" style="max-width: 760px;">
+        <div class="block-orange" style="text-align: center;">
+            <span class="question-number-badge" style="background: #bee3f8; color: #2b6cb0; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: bold; display: inline-block; margin-bottom: 10px;">
+                РАЗБОР ВОПРОСА {{ q_num }} ИЗ {{ total_q }}
+            </span>
+            <h2 class="quiz-question-title" style="margin: 0; font-size: 24px;">{{ question.text }}</h2>
+        </div>
+
+        <div class="block-green">
+            <h2 style="margin-top: 0; color: {{ '#276749' if is_correct else '#c53030' }};">
+                {% if is_correct %}Верно!{% else %}Неверно.{% endif %}
+            </h2>
+            {% if question.explanation_image %}
+            <div style="text-align: center; margin: 14px 0;">
+                <img src="{{ url_for('static', filename='uploads/' + question.explanation_image) }}"
+                     alt="Иллюстрация к объяснению"
+                     style="max-width: 100%; max-height: 240px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+            </div>
+            {% endif %}
+            <p><strong>Ваш ответ:</strong> {{ selected_answer }}</p>
+            <p><strong>Правильный ответ:</strong> {{ correct_answer }}</p>
+            <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 18px 0;">
+            <h3 style="margin-top: 0;">Пояснение</h3>
+            <p style="white-space: pre-wrap;">{{ question.explanation or 'Создатель не добавил пояснение к этому вопросу.' }}</p>
+        </div>
+
+        <div class="block-blue" style="text-align: center;">
+            <p class="subtitle">После перехода ведущего на следующий вопрос страница обновится автоматически.</p>
+            <a href="{{ url_for('student_wait_next', quiz_id=quiz_id) }}" class="btn-submit" style="display: inline-block; text-decoration: none;">Ожидать следующий вопрос</a>
+        </div>
+    </div>
+</body>
+</html>

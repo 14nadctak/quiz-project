@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход в систему</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="theme-modern">
+
+    <div id="auth-scene">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="flash-messages" id="flash-container">
+              {% for category, message in messages %}
+                <div class="flash {{ category }}">{{ message }}</div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        <div class="auth-container">
+            <div class="join-wrapper" id="joinWrapper">
+                <svg class="join-links" id="joinLinks" aria-hidden="true" preserveAspectRatio="none">
+                    <g>
+                        <path class="rope-contour" id="ropeTop_contour" />
+                        <path class="rope-base" id="ropeTop_base" />
+                        <path class="rope-texture" id="ropeTop_texture" />
+                    </g>
+                    <g>
+                        <path class="rope-contour" id="ropeBottom_contour" />
+                        <path class="rope-base" id="ropeBottom_base" />
+                        <path class="rope-texture" id="ropeBottom_texture" />
+                    </g>
+                </svg>
+
+                <!-- Заклёпки -->
+                <div class="rope-rivet" id="rivetTL"></div>
+                <div class="rope-rivet" id="rivetBL"></div>
+                <div class="rope-rivet" id="rivetTR"></div>
+                <div class="rope-rivet" id="rivetBR"></div>
+
+                <div class="join-card" id="cardLeft">
+                    <div class="inner-form">
+                        <h1>Викторина</h1>
+                        <p class="subtitle">Игрокам: введите код игры</p>
+                        <form method="POST" action="{{ url_for('join_by_code') }}">
+                            <input class="code-input" type="text" name="code" placeholder="0000" maxlength="4" inputmode="numeric" pattern="[0-9]{4}" oninput="this.value = this.value.replace(/[^0-9]/g, '')" required>
+                            <button type="submit" class="btn-submit">Присоединиться</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="join-card-second" id="cardRight">
+                    <div class="inner-form">
+                        {% if user_login %}
+                        <div style="text-align: center; margin-bottom: 16px;">
+                            {% if user_role == 'admin' %}
+                                <span class="role-badge admin">Администратор</span>
+                            {% else %}
+                                <span class="role-badge host">Ведущий</span>
+                            {% endif %}
+                            <p class="subtitle" style="margin-bottom: 0;">Вы вошли как <strong>{{ user_login }}</strong></p>
+                        </div>
+                        <div class="menu-buttons">
+                            <a class="btn-submit" href="{{ url_for('pool_page') }}">Общий пул викторин</a>
+                            <a class="btn-submit btn-light" href="{{ url_for('create_quiz') }}">Создать викторину</a>
+                            {% if user_role == 'admin' %}
+                            <a class="btn-submit btn-light" href="{{ url_for('admin_page') }}">Права пользователей</a>
+                            {% endif %}
+                            <a class="btn-submit btn-gray" href="{{ url_for('logout') }}">Выйти из аккаунта</a>
+                        </div>
+                        {% else %}
+                        <div class="role-switcher">
+                            <button type="button" class="role-btn active" data-tab="tab-login">Вход</button>
+                            <button type="button" class="role-btn" data-tab="tab-register">Регистрация</button>
+                        </div>
+                        <form id="tab-login" method="POST" action="{{ url_for('login') }}">
+                            <div class="input-group" style="margin-bottom: 15px;">
+                                <label>Логин</label>
+                                <input type="text" name="login" placeholder="Введите логин" required>
+                            </div>
+                            <div class="input-group" style="margin-bottom: 20px;">
+                                <label>Пароль</label>
+                                <input type="password" name="password" placeholder="Введите пароль" required>
+                            </div>
+                            <button type="submit" class="btn-submit">Войти</button>
+                        </form>
+                        <form id="tab-register" method="POST" action="{{ url_for('register') }}" style="display: none;">
+                            <div class="input-group" style="margin-bottom: 15px;">
+                                <label>Придумайте логин</label>
+                                <input type="text" name="login" placeholder="3–20 символов" required>
+                            </div>
+                            <div class="input-group" style="margin-bottom: 15px;">
+                                <label>Придумайте пароль</label>
+                                <input type="password" name="password" placeholder="Минимум 4 символа" required>
+                            </div>
+                            <div class="input-group" style="margin-bottom: 20px;">
+                                <label>Повторите пароль</label>
+                                <input type="password" name="password2" placeholder="Ещё раз пароль" required>
+                            </div>
+                            <button type="submit" class="btn-submit">Зарегистрироваться</button>
+                        </form>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // === ПЕРЕКЛЮЧАТЕЛЬ ВКЛАДОК Вход/Регистрация ===
+        document.querySelectorAll('.role-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById('tab-login').style.display = 'none';
+                document.getElementById('tab-register').style.display = 'none';
+                document.getElementById(btn.dataset.tab).style.display = 'block';
+            });
+        });
+
+        // === КАНАТЫ И ЗАКЛЁПКИ ===
+        (function () {
+            const wrapper = document.getElementById('joinWrapper');
+            const svg     = document.getElementById('joinLinks');
+            const cardL   = document.getElementById('cardLeft');
+            const cardR   = document.getElementById('cardRight');
+            if (!wrapper || !svg || !cardL || !cardR) return;
+
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            function updateViewbox() {
+                const wr = wrapper.getBoundingClientRect();
+                const rL = cardL.getBoundingClientRect();
+                const rR = cardR.getBoundingClientRect();
+                if (!wr.width || !wr.height) return null;
+
+                const isVertical = wr.width < 768;
+                svg.style.display = isVertical ? 'none' : 'block';
+                if (isVertical) return null;
+
+                svg.setAttribute('viewBox', `0 0 ${wr.width} ${wr.height}`);
+                svg.setAttribute('width', wr.width);
+                svg.setAttribute('height', wr.height);
+
+                const cy = wr.height / 2;
+                const leftX  = rL.right - wr.left;
+                const rightX = rR.left - wr.left;
+
+                // Позиционируем заклёпки только по горизонтали (Y зафиксирован в CSS через calc)
+                const rivets = {
+                    rivetTL: leftX,
+                    rivetBL: leftX,
+                    rivetTR: rightX,
+                    rivetBR: rightX
+                };
+                Object.entries(rivets).forEach(([id, x]) => {
+                    const el = document.getElementById(id);
+                    if (el) el.style.left = x + 'px';
+                });
+
+                // Продлеваем канаты на 15px внутрь карточек, чтобы они уходили под них
+                return {
+                    topA: { x: leftX - 15,  y: cy - 40 },
+                    topB: { x: rightX + 15, y: cy - 40 },
+                    botA: { x: leftX - 15,  y: cy + 40 },
+                    botB: { x: rightX + 15, y: cy + 40 }
+                };
+            }
+
+            function sagPath(a, b, sag) {
+                const mx = (a.x + b.x) / 2;
+                const my = (a.y + b.y) / 2 + sag;
+                return `M ${a.x} ${a.y} Q ${mx} ${my} ${b.x} ${b.y}`;
+            }
+
+            function animate(now) {
+                const anchors = updateViewbox();
+                if (!anchors) { requestAnimationFrame(animate); return; }
+
+                const wobble = reduced ? 0 : Math.sin(now * 0.0018) * 3;
+                const sag = 22 + wobble;
+
+                const dTop = sagPath(anchors.topA, anchors.topB, sag);
+                const dBot = sagPath(anchors.botA, anchors.botB, sag);
+
+                ['contour', 'base', 'texture'].forEach(type => {
+                    document.getElementById('ropeTop_' + type).setAttribute('d', dTop);
+                    document.getElementById('ropeBottom_' + type).setAttribute('d', dBot);
+                });
+
+                requestAnimationFrame(animate);
+            }
+
+            window.addEventListener('resize', updateViewbox);
+            window.addEventListener('orientationchange', () => setTimeout(updateViewbox, 100));
+            requestAnimationFrame(animate);
+        })();
+
+        // === Скрытие flash-уведомлений ===
+        setTimeout(() => {
+            document.querySelectorAll('.flash').forEach(f => {
+                f.classList.add('hide');
+                setTimeout(() => f.remove(), 500);
+            });
+        }, 4000);
+    </script>
+</body>
+</html>
