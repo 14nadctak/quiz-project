@@ -1,4 +1,3 @@
 flask
-gunicorn
-libsql-client
+requests
 werkzeug
