@@ -2224,7 +2224,7 @@
     },
     "3303": {
         "title": "1",
-        "current_question_index": -1,
+        "current_question_index": 0,
         "theme": "modern",
         "neon_color": "#00ffff",
         "mode": "classic",
