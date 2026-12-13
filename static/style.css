@@ -1230,3 +1230,87 @@ body.theme-neon .answer-item {
         width: 100% !important;
     }
 }
+/* ==========================================================================
+   POOL PAGE FIXES
+   ========================================================================== */
+
+.custom-file-upload {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    background: #FFFFFF;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    width: 100%;
+    box-sizing: border-box;
+    transition: border-color 0.15s, color 0.15s;
+}
+.custom-file-upload:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+.custom-file-upload input[type="file"] { display: none; }
+.custom-file-upload .file-name {
+    color: var(--text-muted);
+    font-weight: 400;
+    font-size: 13px;
+}
+.pool-nav a {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: var(--radius);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    background: #FFFFFF;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    transition: border-color 0.15s, color 0.15s;
+}
+.pool-nav a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    text-decoration: none;
+}
+.account-banner {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    background: #FFFFFF;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    padding: 9px 18px;
+    font-size: 13px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.10);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    white-space: nowrap;
+    max-width: calc(100% - 32px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.account-banner.hide {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-8px);
+    pointer-events: none;
+}
+@media (max-width: 600px) {
+    .account-banner {
+        top: 8px;
+        left: 8px;
+        right: 8px;
+        transform: none;
+        max-width: none;
+        text-align: center;
+    }
+    .account-banner.hide {
+        transform: translateY(-8px);
+    }
+}
