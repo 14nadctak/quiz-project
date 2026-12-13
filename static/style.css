@@ -927,17 +927,18 @@ body.theme-neon .answer-item {
 /* ==========================================================================
    16. AUTH SCENE — ЦЕНТРИРОВАНИЕ, БЕЗ ПРОКРУТКИ
    ========================================================================== */
-#auth-scene {
-    position: fixed;
-    inset: 0;
-    z-index: 999;
-    background: transparent !important;
-    color: var(--text);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 100vh;
-    overflow: hidden; /* Убираем скролл */
+@media (max-width: 768px) {
+    #auth-scene {
+        height: 100dvh;           /* динамическая высота под адресную строку */
+        overflow-y: auto;         /* разрешаем скролл, если не влезло */
+        align-items: flex-start;  /* прижимаем к верху */
+        padding: 24px 16px;       /* отступы, чтобы не липло к краям */
+    }
+    .auth-container {
+        align-items: flex-start;
+        min-height: auto;
+        padding-top: 8px;
+    }
 }
 
 .auth-container {
@@ -1167,22 +1168,11 @@ body.theme-neon .answer-item {
    17. АДАПТИВ
    ========================================================================== */
 @media (max-width: 768px) {
-    #auth-scene {
-        height: 100dvh;
-        overflow-y: auto;
-        align-items: flex-start;
-        padding: 24px 16px;
-    }
-    .auth-container {
-        align-items: flex-start;
-        min-height: auto;
-        padding-top: 8px;
-    }
     .join-wrapper {
         flex-direction: column;
-        align-items: stretch;
-        justify-content: flex-start;
-        gap: 16px;
+        align-items: stretch;   /* карточки по ширине, не центрируются по высоте */
+        justify-content: flex-start;  /* группа прижата к верху */
+        gap: 16px;              /* небольшой отступ между карточками */
         min-height: auto;
     }
     .join-links,
@@ -1192,6 +1182,6 @@ body.theme-neon .answer-item {
     .join-card, .join-card-second {
         width: 100%;
         max-width: 400px;
-        margin: 0 auto;
+        margin: 0 auto;         /* центрируем каждую карточку по горизонтали */
     }
 }
