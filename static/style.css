@@ -1167,6 +1167,25 @@ body.theme-neon .answer-item {
 /* ==========================================================================
    17. АДАПТИВ
    ========================================================================== */
+@media (max-width: 768px) {        
+    .join-wrapper {
+        flex-direction: column;
+        gap: 20px;
+        min-height: auto;
+    }
+    .join-links,
+    .rope-rivet {
+        display: none !important;
+    }
+    .join-card, .join-card-second {
+        width: 100%;
+        max-width: 400px;
+    }
+}                                   
+
+/* ==========================================================================
+   МОБИЛКА / ПЛАНШЕТ
+   ========================================================================== */
 @media (max-width: 900px) {
     #auth-scene {
         display: block !important;
