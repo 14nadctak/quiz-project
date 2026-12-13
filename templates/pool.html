@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Общий пул викторин</title>
+    <title>Библиотека викторин</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <style>
         .pool-top-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
@@ -34,10 +34,15 @@
             </div>
           {% endif %}
         {% endwith %}
+        
+        <div class="account-banner" id="account-banner">
+            Вы вошли как <strong>{{ user_login }}</strong>
+            {% if user_role == 'admin' %}(администратор){% else %}(ведущий){% endif %}
+        </div>
 
         <div class="block-orange">
             <div class="pool-top-bar">
-                <h1 style="margin: 0; font-size: 24px;">Общий пул</h1>
+                <h1 style="margin: 0; font-size: 24px;">Библиотека викторин</h1>
                 <div class="pool-nav">
                     <a href="{{ url_for('index') }}">Главная</a>
                     <a href="{{ url_for('create_quiz') }}">Создать</a>
@@ -47,10 +52,6 @@
                     <a href="{{ url_for('logout') }}">⎋ Выйти</a>
                 </div>
             </div>
-            <p class="subtitle" style="margin-bottom: 0;">
-                Вы вошли как <strong>{{ user_login }}</strong>
-                {% if user_role == 'admin' %}(администратор){% else %}(ведущий){% endif %}.
-            </p>
         </div>
 
         <div class="block-green">
@@ -59,7 +60,7 @@
 
             <form method="POST" enctype="multipart/form-data" id="uploadForm">
                 <label class="custom-file-upload">
-                    <span></span> Выберите JSON файл
+                    Выберите JSON файл
                     <span class="file-name" id="file-name-display"></span>
                     <input type="file" name="quiz_file" accept=".json,application/json" required
                            onchange="document.getElementById('file-name-display').textContent = this.files[0] ? '— ' + this.files[0].name : ''">
@@ -77,7 +78,7 @@
                     {% if user_role == 'admin' %}
                     <button type="submit" formaction="{{ url_for('pool_upload') }}"
                             class="btn-submit" style="flex: 1; min-width: 200px; background: #9f7aea;">
-                        ⬆ Загрузить в общий пул
+                        ⬆ Загрузить в общую библиотеку
                     </button>
                     {% endif %}
                 </div>
@@ -85,7 +86,7 @@
         </div>
 
         <div class="block-blue">
-            <h2 style="margin-top: 0; font-size: 18px;">Викторины в пуле</h2>
+            <h2 style="margin-top: 0; font-size: 18px;">Викторины в библиотеке</h2>
             {% if not quizzes %}
                 <div class="empty-state">Пул пуст.</div>
             {% endif %}
@@ -121,6 +122,13 @@
                 f.classList.add('hide');
                 setTimeout(() => f.remove(), 500);
             });
+        }, 4000);
+        setTimeout(() => {
+            const banner = document.getElementById('account-banner');
+            if (banner) {
+                banner.classList.add('hide');
+                setTimeout(() => banner.remove(), 400);
+            }
         }, 4000);
     </script>
 </body>
