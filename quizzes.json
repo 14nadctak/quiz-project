@@ -2310,8 +2310,12 @@
                 ]
             }
         ],
-        "connected_players": [],
-        "results": {},
+        "connected_players": [
+            "Привет"
+        ],
+        "results": {
+            "Привет": 0
+        },
         "host": "admin",
         "code": "3443"
     }
