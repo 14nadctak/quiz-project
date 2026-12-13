@@ -1168,50 +1168,46 @@ body.theme-neon .answer-item {
    17. АДАПТИВ
    ========================================================================== */
 @media (max-width: 900px) {
-
-    /* --- Главный экран (index.html) --- */
     #auth-scene {
-        position: fixed;
-        inset: 0;
-        height: 100dvh;
-        max-height: 100dvh;
-        overflow-y: auto;
-        overflow-x: hidden;
-        align-items: flex-start;
-        justify-content: flex-start;
-        padding: 16px;
+        display: block !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        height: 100dvh !important;
+        max-height: 100dvh !important;
+        padding: 16px !important;
     }
-
     .auth-container {
-        display: block;          /* убираем flex-центрирование */
-        width: 100%;
-        max-width: 420px;
-        margin: 0 auto;
-        padding: 0;
+        display: block !important;
+        width: 100% !important;
+        max-width: 420px !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+        min-height: 0 !important;
     }
-
     .join-wrapper {
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        justify-content: flex-start;
-        gap: 16px;
-        width: 100%;
-        min-height: auto;
-        position: relative;
+        display: block !important;
+        position: relative !important;
+        width: 100% !important;
+        min-height: 0 !important;
+        gap: 0 !important;
     }
-
-    /* Канаты и заклёпки на мобилке не нужны */
+    .join-card,
+    .join-card-second {
+        display: block !important;
+        position: relative !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 0 16px 0 !important;
+    }
+    .join-card-second {
+        margin-bottom: 0 !important;
+    }
     .join-links,
     .rope-rivet {
         display: none !important;
     }
-
-    .join-card,
-    .join-card-second {
-        width: 100%;
-        max-width: 100%;
-        margin: 0;
-        padding: 20px;
+    .inner-form,
+    #auth-scene form {
+        width: 100% !important;
     }
 }
