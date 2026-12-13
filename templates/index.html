@@ -127,6 +127,17 @@
             const cardL   = document.getElementById('cardLeft');
             const cardR   = document.getElementById('cardRight');
             if (!wrapper || !svg || !cardL || !cardR) return;
+            // Порог: всё, что уже 900px — считаем мобилкой/планшетом.
+            // На таких экранах канаты не нужны вообще — выходим сразу.
+            const MOBILE_MAX = 900;
+            if (window.innerWidth <= MOBILE_MAX) {
+                svg.style.display = 'none';
+                ['rivetTL','rivetBL','rivetTR','rivetBR'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.style.display = 'none';
+                });
+                return;  // ← анимация не запускается
+            }
 
             const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
