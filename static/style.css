@@ -1167,21 +1167,51 @@ body.theme-neon .answer-item {
 /* ==========================================================================
    17. АДАПТИВ
    ========================================================================== */
-@media (max-width: 768px) {
-    .join-wrapper {
-        flex-direction: column;
-        align-items: stretch;   /* карточки по ширине, не центрируются по высоте */
-        justify-content: flex-start;  /* группа прижата к верху */
-        gap: 16px;              /* небольшой отступ между карточками */
-        min-height: auto;
+@media (max-width: 900px) {
+
+    /* --- Главный экран (index.html) --- */
+    #auth-scene {
+        position: fixed;
+        inset: 0;
+        height: 100dvh;
+        max-height: 100dvh;
+        overflow-y: auto;
+        overflow-x: hidden;
+        align-items: flex-start;
+        justify-content: flex-start;
+        padding: 16px;
     }
+
+    .auth-container {
+        display: block;          /* убираем flex-центрирование */
+        width: 100%;
+        max-width: 420px;
+        margin: 0 auto;
+        padding: 0;
+    }
+
+    .join-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 16px;
+        width: 100%;
+        min-height: auto;
+        position: relative;
+    }
+
+    /* Канаты и заклёпки на мобилке не нужны */
     .join-links,
     .rope-rivet {
         display: none !important;
     }
-    .join-card, .join-card-second {
+
+    .join-card,
+    .join-card-second {
         width: 100%;
-        max-width: 400px;
-        margin: 0 auto;         /* центрируем каждую карточку по горизонтали */
+        max-width: 100%;
+        margin: 0;
+        padding: 20px;
     }
 }
