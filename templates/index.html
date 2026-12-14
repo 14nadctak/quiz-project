@@ -155,13 +155,16 @@
                     const topY   = topCard.bottom - wr.top - 30;
                     const botY   = botCard.top - wr.top + 30;
 
-                    // Заклёпки на вертикальной раскладке: 4 штуки —
-                    // две у верхней карточки, две у нижней, на концах канатов.
+                    // Заклёпки — на границах карточек (в промежутке, не внутри),
+                    // чтобы они были видны. Канаты при этом уходят внутрь карточек.
+                    const rivetTopY = topCard.bottom - wr.top;
+                    const rivetBotY = botCard.top - wr.top;
+
                     const rivetPos = {
-                        rivetTL: { left: leftX,  top: topY },
-                        rivetTR: { left: rightX, top: topY },
-                        rivetBL: { left: leftX,  top: botY },
-                        rivetBR: { left: rightX, top: botY }
+                        rivetTL: { left: leftX,  top: rivetTopY },
+                        rivetTR: { left: rightX, top: rivetTopY },
+                        rivetBL: { left: leftX,  top: rivetBotY },
+                        rivetBR: { left: rightX, top: rivetBotY }
                     };
                     Object.entries(rivetPos).forEach(([id, pos]) => {
                         const el = document.getElementById(id);
