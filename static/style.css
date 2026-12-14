@@ -1173,7 +1173,6 @@ body.theme-neon .answer-item {
         gap: 20px;
         min-height: auto;
     }
-    .join-links,
     .rope-rivet {
         display: none !important;
     }
@@ -1221,7 +1220,6 @@ body.theme-neon .answer-item {
     .join-card-second {
         margin-bottom: 0 !important;
     }
-    .join-links,
     .rope-rivet {
         display: none !important;
     }
@@ -1365,5 +1363,21 @@ body.theme-neon .answer-item {
     body.theme-industrial .creator-wrapper::after {
         display: none !important;
         animation: none !important;
+    }
+}
+/* ==========================================================================
+   AUTH ROPES — VERTICAL ON MOBILE / TABLET
+   ========================================================================== */
+@media (max-width: 900px) {
+    /* SVG-слой канатов должен лежать под карточками, но быть видимым */
+    .join-links {
+        display: block;
+        z-index: 1;
+        pointer-events: none;
+    }
+    /* Карточки выше канатов */
+    .join-card,
+    .join-card-second {
+        z-index: 3;
     }
 }
