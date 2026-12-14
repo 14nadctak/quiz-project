@@ -1314,3 +1314,56 @@ body.theme-neon .answer-item {
         transform: translateY(-8px);
     }
 }
+/* ==========================================================================
+   THEME MODERN — MOBILE / TABLET ICEBERGS
+   ========================================================================== */
+@media (max-width: 900px) {
+    /* Слой с айсбергами: не весь экран, а нижняя полоса.
+       Айсберги остаются под карточками (z-index: 0), карточки выше (z-index: 1). */
+    body.theme-modern::before {
+        inset: auto 0 0 0;
+        height: 38vh;
+        background-size:
+            auto, auto, auto, auto, auto,
+            220px 88px, 200px 80px,
+            90px 82px, 130px 116px, 160px 145px;
+        background-position:
+            8% 30%, 92% 40%, 60% 20%, 20% 70%, 45% 50%,
+            15% 65%, 75% 60%,
+            40% 85%, 85% 75%, 10% 80%;
+        opacity: 0.9;
+    }
+
+    /* Снег тоже прижимаем к нижней полосе, чтобы не сыпался поверх карточек */
+    body.theme-modern::after {
+        top: auto;
+        bottom: 0;
+        height: 38vh;
+        opacity: 0.4;
+    }
+}
+
+@media (max-width: 600px) {
+    body.theme-modern::before {
+        height: 32vh;
+        background-size:
+            auto, auto, auto, auto, auto,
+            180px 72px, 160px 64px,
+            70px 64px, 100px 90px, 120px 110px;
+    }
+    body.theme-modern::after {
+        height: 32vh;
+    }
+}
+/* ==========================================================================
+   THEME INDUSTRIAL — HIDE FACTORY WINDOW ON MOBILE / TABLET
+   ========================================================================== */
+@media (max-width: 900px) {
+    body.theme-industrial .main-wrapper::before,
+    body.theme-industrial .main-wrapper::after,
+    body.theme-industrial .creator-wrapper::before,
+    body.theme-industrial .creator-wrapper::after {
+        display: none !important;
+        animation: none !important;
+    }
+}
