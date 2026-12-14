@@ -120,16 +120,16 @@
             });
         });
 
-        // === КАНАТЫ И ЗАКЛЁПКИ ===
+                // === КАНАТЫ И ЗАКЛЁПКИ ===
         (function () {
             const wrapper = document.getElementById('joinWrapper');
             const svg     = document.getElementById('joinLinks');
             const cardL   = document.getElementById('cardLeft');
             const cardR   = document.getElementById('cardRight');
             if (!wrapper || !svg || !cardL || !cardR) return;
-            }
 
             const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const RIVET_IDS = ['rivetTL','rivetBL','rivetTR','rivetBR'];
 
             function updateViewbox() {
                 const wr = wrapper.getBoundingClientRect();
@@ -137,34 +137,28 @@
                 const rR = cardR.getBoundingClientRect();
                 if (!wr.width || !wr.height) return null;
 
-                // Мобилка/планшет: карточки идут вертикально (одна под другой).
-                // Рисуем два вертикальных каната между нижним краем верхней
-                // карточки и верхним краем нижней.
-                const isVertical = wr.width < 768;
                 svg.style.display = 'block';
                 svg.setAttribute('viewBox', `0 0 ${wr.width} ${wr.height}`);
                 svg.setAttribute('width', wr.width);
                 svg.setAttribute('height', wr.height);
 
-                // Заклёпки на вертикальной раскладке не нужны (они позиционируются
-                // по горизонтали). Скрываем их.
-                ['rivetTL','rivetBL','rivetTR','rivetBR'].forEach(id => {
+                const isVertical = wr.width < 768;
+
+                // Заклёпки — только для горизонтальной раскладки (десктоп)
+                RIVET_IDS.forEach(id => {
                     const el = document.getElementById(id);
                     if (el) el.style.display = isVertical ? 'none' : '';
                 });
 
                 if (isVertical) {
-                    // Определяем, какая карточка выше, какая ниже.
+                    // Вертикальные канаты между верхней и нижней карточками
                     const topCard = rL.top <= rR.top ? rL : rR;
                     const botCard = rL.top <= rR.top ? rR : rL;
                     const cx = wr.width / 2;
-
-                    // Канаты: два параллельных вертикальных «провиса»,
-                    // смещённых влево и вправо от центра.
                     const leftX  = cx - 18;
                     const rightX = cx + 18;
-                    const topY   = topCard.bottom - wr.top - 15; // чуть внутрь верхней карточки
-                    const botY   = botCard.top - wr.top + 15;    // чуть внутрь нижней
+                    const topY   = topCard.bottom - wr.top - 10;
+                    const botY   = botCard.top - wr.top + 10;
 
                     return {
                         topA: { x: leftX,  y: topY },
@@ -174,7 +168,7 @@
                     };
                 }
 
-                // Десктоп: горизонтальные канаты между левой и правой карточками.
+                // Горизонтальные канаты между левой и правой карточками (десктоп)
                 const cy = wr.height / 2;
                 const leftX  = rL.right - wr.left;
                 const rightX = rR.left - wr.left;
@@ -215,8 +209,10 @@
                 const dBot = sagPath(anchors.botA, anchors.botB, sag);
 
                 ['contour', 'base', 'texture'].forEach(type => {
-                    document.getElementById('ropeTop_' + type).setAttribute('d', dTop);
-                    document.getElementById('ropeBottom_' + type).setAttribute('d', dBot);
+                    const t1 = document.getElementById('ropeTop_' + type);
+                    const t2 = document.getElementById('ropeBottom_' + type);
+                    if (t1) t1.setAttribute('d', dTop);
+                    if (t2) t2.setAttribute('d', dBot);
                 });
 
                 requestAnimationFrame(animate);
