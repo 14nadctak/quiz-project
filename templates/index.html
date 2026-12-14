@@ -144,11 +144,6 @@
 
                 const isVertical = wr.width < 768;
 
-                // Заклёпки — только для горизонтальной раскладки (десктоп)
-                RIVET_IDS.forEach(id => {
-                    const el = document.getElementById(id);
-                    if (el) el.style.display = isVertical ? 'none' : '';
-                });
 
                 if (isVertical) {
                     // Вертикальные канаты между верхней и нижней карточками
@@ -159,6 +154,22 @@
                     const rightX = cx + 18;
                     const topY   = topCard.bottom - wr.top - 30;
                     const botY   = botCard.top - wr.top + 30;
+
+                    // Заклёпки на вертикальной раскладке: 4 штуки —
+                    // две у верхней карточки, две у нижней, на концах канатов.
+                    const rivetPos = {
+                        rivetTL: { left: leftX,  top: topY },
+                        rivetTR: { left: rightX, top: topY },
+                        rivetBL: { left: leftX,  top: botY },
+                        rivetBR: { left: rightX, top: botY }
+                    };
+                    Object.entries(rivetPos).forEach(([id, pos]) => {
+                        const el = document.getElementById(id);
+                        if (el) {
+                            el.style.left = pos.left + 'px';
+                            el.style.top  = pos.top  + 'px';
+                        }
+                    });
 
                     return {
                         topA: { x: leftX,  y: topY },
@@ -174,14 +185,17 @@
                 const rightX = rR.left - wr.left;
 
                 const rivets = {
-                    rivetTL: leftX,
-                    rivetBL: leftX,
-                    rivetTR: rightX,
-                    rivetBR: rightX
+                    rivetTL: { left: leftX,  top: cy - 40 },
+                    rivetTR: { left: rightX, top: cy - 40 },
+                    rivetBL: { left: leftX,  top: cy + 40 },
+                    rivetBR: { left: rightX, top: cy + 40 }
                 };
-                Object.entries(rivets).forEach(([id, x]) => {
+                Object.entries(rivets).forEach(([id, pos]) => {
                     const el = document.getElementById(id);
-                    if (el) el.style.left = x + 'px';
+                    if (el) {
+                        el.style.left = pos.left + 'px';
+                        el.style.top  = pos.top  + 'px';
+                    }
                 });
 
                 return {
