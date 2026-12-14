@@ -1008,15 +1008,6 @@ body.theme-neon .answer-item {
     transform: translate(-50%, -50%);
     pointer-events: none;
 }
-/* Жесткая фиксация по вертикали. Из-за того, что join-wrapper строго по центру, 
-   заклёпки больше не будут съезжать при смене высоты карточек */
-#rivetTL, #rivetTR {
-    top: calc(50% - 40px);
-}
-#rivetBL, #rivetBR {
-    top: calc(50% + 40px);
-}
-
 /* Карточки — верхний слой (z=3) */
 .join-card,
 .join-card-second {
@@ -1173,9 +1164,6 @@ body.theme-neon .answer-item {
         gap: 48px;
         min-height: auto;
     }
-    .rope-rivet {
-        display: none !important;
-    }
     .join-card, .join-card-second {
         width: 100%;
         max-width: 400px;
@@ -1219,9 +1207,6 @@ body.theme-neon .answer-item {
     }
     .join-card-second {
         margin-bottom: 0 !important;
-    }
-    .rope-rivet {
-        display: none !important;
     }
     .inner-form,
     #auth-scene form {
