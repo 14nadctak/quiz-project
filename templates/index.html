@@ -127,16 +127,6 @@
             const cardL   = document.getElementById('cardLeft');
             const cardR   = document.getElementById('cardRight');
             if (!wrapper || !svg || !cardL || !cardR) return;
-            // Порог: всё, что уже 900px — считаем мобилкой/планшетом.
-            // На таких экранах канаты не нужны вообще — выходим сразу.
-            const MOBILE_MAX = 900;
-            if (window.innerWidth <= MOBILE_MAX) {
-                svg.style.display = 'none';
-                ['rivetTL','rivetBL','rivetTR','rivetBR'].forEach(id => {
-                    const el = document.getElementById(id);
-                    if (el) el.style.display = 'none';
-                });
-                return;  // ← анимация не запускается
             }
 
             const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -147,19 +137,48 @@
                 const rR = cardR.getBoundingClientRect();
                 if (!wr.width || !wr.height) return null;
 
+                // Мобилка/планшет: карточки идут вертикально (одна под другой).
+                // Рисуем два вертикальных каната между нижним краем верхней
+                // карточки и верхним краем нижней.
                 const isVertical = wr.width < 768;
-                svg.style.display = isVertical ? 'none' : 'block';
-                if (isVertical) return null;
-
+                svg.style.display = 'block';
                 svg.setAttribute('viewBox', `0 0 ${wr.width} ${wr.height}`);
                 svg.setAttribute('width', wr.width);
                 svg.setAttribute('height', wr.height);
 
+                // Заклёпки на вертикальной раскладке не нужны (они позиционируются
+                // по горизонтали). Скрываем их.
+                ['rivetTL','rivetBL','rivetTR','rivetBR'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.style.display = isVertical ? 'none' : '';
+                });
+
+                if (isVertical) {
+                    // Определяем, какая карточка выше, какая ниже.
+                    const topCard = rL.top <= rR.top ? rL : rR;
+                    const botCard = rL.top <= rR.top ? rR : rL;
+                    const cx = wr.width / 2;
+
+                    // Канаты: два параллельных вертикальных «провиса»,
+                    // смещённых влево и вправо от центра.
+                    const leftX  = cx - 18;
+                    const rightX = cx + 18;
+                    const topY   = topCard.bottom - wr.top - 15; // чуть внутрь верхней карточки
+                    const botY   = botCard.top - wr.top + 15;    // чуть внутрь нижней
+
+                    return {
+                        topA: { x: leftX,  y: topY },
+                        topB: { x: leftX,  y: botY },
+                        botA: { x: rightX, y: topY },
+                        botB: { x: rightX, y: botY }
+                    };
+                }
+
+                // Десктоп: горизонтальные канаты между левой и правой карточками.
                 const cy = wr.height / 2;
                 const leftX  = rL.right - wr.left;
                 const rightX = rR.left - wr.left;
 
-                // Позиционируем заклёпки только по горизонтали (Y зафиксирован в CSS через calc)
                 const rivets = {
                     rivetTL: leftX,
                     rivetBL: leftX,
@@ -171,7 +190,6 @@
                     if (el) el.style.left = x + 'px';
                 });
 
-                // Продлеваем канаты на 15px внутрь карточек, чтобы они уходили под них
                 return {
                     topA: { x: leftX - 15,  y: cy - 40 },
                     topB: { x: rightX + 15, y: cy - 40 },
