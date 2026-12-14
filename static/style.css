@@ -1170,7 +1170,7 @@ body.theme-neon .answer-item {
 @media (max-width: 768px) {        
     .join-wrapper {
         flex-direction: column;
-        gap: 20px;
+        gap: 48px;
         min-height: auto;
     }
     .rope-rivet {
@@ -1215,7 +1215,7 @@ body.theme-neon .answer-item {
         position: relative !important;
         width: 100% !important;
         max-width: 100% !important;
-        margin: 0 0 16px 0 !important;
+        margin: 0 0 56px 0 !important;
     }
     .join-card-second {
         margin-bottom: 0 !important;
