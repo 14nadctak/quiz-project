@@ -375,8 +375,8 @@ body.theme-circus .block-green,
 body.theme-circus .block-blue,
 body.theme-circus .success-panel,
 body.theme-circus .question-block {
-    background: #FAF6F0 !important;
-    border: 1px solid #D6CCC2 !important;
+    background: #F9C6CB !important;
+    border: 1px solid #E89AA3 !important;
     border-radius: var(--radius-lg) !important;
     color: var(--text) !important;
 }
@@ -545,11 +545,32 @@ body.theme-industrial textarea {
     border-radius: 2px !important;
 }
 body.theme-industrial .btn-submit {
-    background: var(--accent) !important;
+    background:
+        repeating-linear-gradient(
+            45deg,
+            #FACC15 0 12px,
+            #111827 12px 24px
+        ) !important;
     color: #FFFFFF !important;
-    border: 1px solid var(--accent-hover) !important;
+    border: 2px solid #111827 !important;
     border-radius: 2px !important;
     text-transform: uppercase;
+    font-weight: 700;
+    -webkit-text-stroke: 1px #111827;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+body.theme-industrial .btn-submit:hover {
+    background:
+        repeating-linear-gradient(
+            45deg,
+            #FDE047 0 12px,
+            #1F2937 12px 24px
+        ) !important;
+    border-color: #FACC15 !important;
+}
+body.theme-industrial .btn-submit:disabled {
+    opacity: 0.55;
+    filter: grayscale(0.4);
 }
 body.theme-industrial h1, body.theme-industrial h2, body.theme-industrial h3 {
     text-transform: uppercase;
@@ -1365,4 +1386,12 @@ body.theme-neon .answer-item {
     .join-card-second {
         z-index: 3;
     }
+}
+/* ==========================================================================
+   AUTH ROPES — THICKER ON MOBILE / TABLET
+   ========================================================================== */
+@media (max-width: 900px) {
+    .rope-contour { stroke-width: 12px; }
+    .rope-base    { stroke-width: 9px; }
+    .rope-texture { stroke-width: 9px; }
 }
