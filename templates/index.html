@@ -229,10 +229,10 @@
                 // Вертикальные канаты (мобилка): только лёгкое боковое покачивание,
                 // без вертикального «сжатия» — иначе кажется, что канат выходит из заклёпки.
                 const sag     = isVerticalRope ? 0 : 22 + wobble;
-                const lateral = isVerticalRope ? wobble * 0.6 : 0;
+                const lateral = isVerticalRope ? wobble * 1 : 0;
 
                 const dTop = sagPath(anchors.topA, anchors.topB, sag, lateral);
-                const dBot = sagPath(anchors.botA, anchors.botB, sag, isVerticalRope ? -wobble * 0.6 : 0);
+                const dBot = sagPath(anchors.botA, anchors.botB, sag, isVerticalRope ? -wobble * 1 : 0);
 
                 ['contour', 'base', 'texture'].forEach(type => {
                     const t1 = document.getElementById('ropeTop_' + type);
