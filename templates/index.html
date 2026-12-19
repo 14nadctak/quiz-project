@@ -209,8 +209,8 @@
                 };
             }
 
-            function sagPath(a, b, sag) {
-                const mx = (a.x + b.x) / 2;
+            function sagPath(a, b, sag, lateral) {
+                const mx = (a.x + b.x) / 2 + (lateral || 0);
                 const my = (a.y + b.y) / 2 + sag;
                 return `M ${a.x} ${a.y} Q ${mx} ${my} ${b.x} ${b.y}`;
             }
@@ -222,8 +222,16 @@
                 const wobble = reduced ? 0 : Math.sin(now * 0.0018) * 3;
                 const sag = 22 + wobble;
 
-                const dTop = sagPath(anchors.topA, anchors.topB, sag);
-                const dBot = sagPath(anchors.botA, anchors.botB, sag);
+                // Определяем, вертикальная ли раскладка (по координатам:
+                // если канаты идут сверху вниз — topA.y < topB.y и |topA.x - topB.x| мало).
+                const isVerticalRope = Math.abs(anchors.topA.x - anchors.topB.x) < 1;
+
+                // Для вертикальных канатов добавляем боковое покачивание (lateral),
+                // для горизонтальных — провисание вниз (sag).
+                const lateral = isVerticalRope ? wobble * 2 : 0;
+
+                const dTop = sagPath(anchors.topA, anchors.topB, sag, lateral);
+                const dBot = sagPath(anchors.botA, anchors.botB, sag, isVerticalRope ? -wobble * 2 : 0);
 
                 ['contour', 'base', 'texture'].forEach(type => {
                     const t1 = document.getElementById('ropeTop_' + type);
