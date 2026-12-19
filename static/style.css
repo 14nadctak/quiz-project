@@ -1411,9 +1411,9 @@ body:has(#auth-scene) {
     height: 100dvh;
     overflow: hidden;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
-    padding: 16px;
+    padding: 40px 16px 16px;
     box-sizing: border-box;
 }
 
@@ -1429,22 +1429,40 @@ body:has(#auth-scene) {
         overflow: hidden !important;
         height: 100dvh !important;
         max-height: 100dvh !important;
-        padding: 16px !important;
-        align-items: center !important;
+        padding: 32px 16px 16px !important;
+        align-items: flex-start !important;
     }
     .auth-container {
         display: flex !important;
-        align-items: center !important;
+        align-items: flex-start !important;
         justify-content: center !important;
         width: 100% !important;
         max-width: 420px !important;
         margin: 0 auto !important;
         padding: 0 !important;
         min-height: 0 !important;
-        height: 100% !important;
+        height: auto !important;
     }
     .join-card,
     .join-card-second {
         padding: 20px !important;
+    }
+}
+/* ==========================================================================
+   JOIN CARD SECOND — FIXED HEIGHT (NO JUMP ON TAB SWITCH)
+   ========================================================================== */
+.join-card-second {
+    min-height: 420px;
+}
+
+@media (max-width: 900px) {
+    .join-card-second {
+        min-height: 400px;
+    }
+}
+
+@media (max-width: 600px) {
+    .join-card-second {
+        min-height: 380px;
     }
 }
