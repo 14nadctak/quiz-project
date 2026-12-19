@@ -219,19 +219,20 @@
                 const anchors = updateViewbox();
                 if (!anchors) { requestAnimationFrame(animate); return; }
 
-                const wobble = reduced ? 0 : Math.sin(now * 0.0018) * 3;
-                const sag = 22 + wobble;
-
-                // Определяем, вертикальная ли раскладка (по координатам:
-                // если канаты идут сверху вниз — topA.y < topB.y и |topA.x - topB.x| мало).
+                // Определяем, вертикальная ли раскладка.
                 const isVerticalRope = Math.abs(anchors.topA.x - anchors.topB.x) < 1;
 
-                // Для вертикальных канатов добавляем боковое покачивание (lateral),
-                // для горизонтальных — провисание вниз (sag).
-                const lateral = isVerticalRope ? wobble * 2 : 0;
+                const wobble = reduced ? 0 : Math.sin(now * 0.0018) * 3;
+
+                // Горизонтальные канаты (десктоп): провисание вниз + покачивание,
+                // как было раньше.
+                // Вертикальные канаты (мобилка): только лёгкое боковое покачивание,
+                // без вертикального «сжатия» — иначе кажется, что канат выходит из заклёпки.
+                const sag     = isVerticalRope ? 0 : 22 + wobble;
+                const lateral = isVerticalRope ? wobble * 0.6 : 0;
 
                 const dTop = sagPath(anchors.topA, anchors.topB, sag, lateral);
-                const dBot = sagPath(anchors.botA, anchors.botB, sag, isVerticalRope ? -wobble * 2 : 0);
+                const dBot = sagPath(anchors.botA, anchors.botB, sag, isVerticalRope ? -wobble * 0.6 : 0);
 
                 ['contour', 'base', 'texture'].forEach(type => {
                     const t1 = document.getElementById('ropeTop_' + type);
