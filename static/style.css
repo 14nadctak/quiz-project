@@ -375,7 +375,7 @@ body.theme-circus .block-green,
 body.theme-circus .block-blue,
 body.theme-circus .success-panel,
 body.theme-circus .question-block {
-    background: #F9C6CB !important;
+    background: #F0E4D0 !important;
     border: 1px solid #E89AA3 !important;
     border-radius: var(--radius-lg) !important;
     color: var(--text) !important;
@@ -545,32 +545,33 @@ body.theme-industrial textarea {
     border-radius: 2px !important;
 }
 body.theme-industrial .btn-submit {
-    background:
-        repeating-linear-gradient(
-            45deg,
-            #FACC15 0 12px,
-            #111827 12px 24px
-        ) !important;
+    background: #4B6A8A !important;
     color: #FFFFFF !important;
-    border: 2px solid #111827 !important;
+    border: 2px solid #2F4459 !important;
     border-radius: 2px !important;
     text-transform: uppercase;
     font-weight: 700;
-    -webkit-text-stroke: 1px #111827;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+    letter-spacing: 0.04em;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.25),
+        0 2px 0 #2F4459;
 }
 body.theme-industrial .btn-submit:hover {
-    background:
-        repeating-linear-gradient(
-            45deg,
-            #FDE047 0 12px,
-            #1F2937 12px 24px
-        ) !important;
-    border-color: #FACC15 !important;
+    background: #5C7FA3 !important;
+    border-color: #3A526B !important;
+}
+body.theme-industrial .btn-submit:active {
+    background: #3E5871 !important;
+    box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.35),
+        0 0 0 #2F4459;
+    transform: translateY(1px);
 }
 body.theme-industrial .btn-submit:disabled {
     opacity: 0.55;
     filter: grayscale(0.4);
+    cursor: not-allowed;
 }
 body.theme-industrial h1, body.theme-industrial h2, body.theme-industrial h3 {
     text-transform: uppercase;
