@@ -202,6 +202,7 @@ body.theme-modern::before {
     inset: 0;
     width: 100%;
     height: 100%;
+    height: 100lvh;
     background-image:
         radial-gradient(circle 360px at 14% 18%, rgba(186, 230, 253, 0.35) 0%, rgba(186, 230, 253, 0.10) 40%, transparent 70%),
         radial-gradient(circle 460px at 86% 26%, rgba(224, 242, 254, 0.40) 0%, rgba(224, 242, 254, 0.14) 40%, transparent 70%),
@@ -1400,7 +1401,7 @@ body.theme-neon .answer-item {
    ========================================================================== */
 body:has(#auth-scene) {
     overflow: hidden;
-    height: 100dvh;
+    height: 100lvh;
     min-height: 0;
     padding: 0;
     align-items: stretch;
@@ -1408,7 +1409,7 @@ body:has(#auth-scene) {
 
 #auth-scene {
     width: 100%;
-    height: 100dvh;
+    height: 100lvh;
     overflow: hidden;
     display: flex;
     align-items: center;
@@ -1420,15 +1421,15 @@ body:has(#auth-scene) {
 @media (max-width: 900px) {
     body:has(#auth-scene) {
         overflow: hidden;
-        height: 100dvh;
+        height: 100lvh;
         min-height: 0;
         padding: 0;
     }
     #auth-scene {
         display: flex !important;
         overflow: hidden !important;
-        height: 100dvh !important;
-        max-height: 100dvh !important;
+        height: 100lvh !important;
+        max-height: 100lvh !important;
         padding: 32px 16px 16px !important;
         align-items: flex-start !important;
     }
@@ -1604,6 +1605,7 @@ body.theme-industrial::before {
     z-index: 0;
     pointer-events: none;
     background-color: #7a6f63;
+    height: 100lvh;
     background-image:
         linear-gradient(180deg, rgba(12, 14, 16, 0.55) 0%, rgba(12, 14, 16, 0.68) 60%, rgba(12, 14, 16, 0.78) 100%),
         url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='80' viewBox='0 0 160 80'><rect width='160' height='80' fill='%237a6f63'/><g stroke='%237a6f63' stroke-width='0'><rect x='0' y='0' width='76' height='36' fill='%238c4632'/><rect x='80' y='0' width='76' height='36' fill='%239c4f37'/><rect x='40' y='40' width='76' height='36' fill='%237a3d2b'/><rect x='0' y='40' width='36' height='36' fill='%239c4f37'/><rect x='120' y='40' width='40' height='36' fill='%238c4632'/></g><g stroke='%236b4a3a' stroke-width='0.8' opacity='0.55'><path d='M18 8 L30 22 L26 34' fill='none'/><path d='M104 12 L120 20 L116 32' fill='none'/><path d='M58 46 L72 58 L68 70' fill='none'/><path d='M132 50 L144 60' fill='none'/></g><g fill='%23241c18' opacity='0.35'><polygon points='6,60 22,54 30,66 14,72'/><polygon points='96,6 110,2 114,12 100,14'/></g></svg>");
@@ -1619,12 +1621,18 @@ body.theme-industrial > * {
    QUIZ PAGES — NO UNNECESSARY SCROLL
    ========================================================================== */
 body.quiz-page {
-    min-height: 100dvh;
-    align-items: flex-start;
-    justify-content: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100lvh;
     overflow-y: auto;
     overflow-x: hidden;
     padding: 16px;
+}
+body.quiz-page .main-wrapper {
+    margin: auto 0;
+    width: 100%;
 }
 
 @media (max-width: 600px) {
