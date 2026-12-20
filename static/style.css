@@ -515,85 +515,16 @@ body.theme-industrial {
     --accent-soft: rgba(217, 119, 6, 0.10);
     color-scheme: dark;
     color: var(--text);
-    background-color: #6b625a; /* цвет раствора (цемент) */
+    background-color: #7a6f63; /* цементный раствор — тёплый серо-бежевый */
     background-image:
-        /* Затемняющий градиент сверху вниз — как сейчас, для читаемости */
-        linear-gradient(180deg, rgba(12, 14, 16, 0.72) 0%, rgba(12, 14, 16, 0.80) 60%, rgba(12, 14, 16, 0.88) 100%),
-
-        /* --- КИРПИЧИ (ряды со смещением) --- */
-        /* Ряд 1: кирпичи 80×36 с швом 4px, вертикальные швы каждые 80px */
-        linear-gradient(90deg,
-            transparent 0, transparent 76px,
-            #5c3a2e 76px, #5c3a2e 80px,
-            transparent 80px),
-        /* Ряд 2: смещение на 40px (полкирпича) */
-        linear-gradient(90deg,
-            transparent 0, transparent 36px,
-            #5c3a2e 36px, #5c3a2e 40px,
-            transparent 40px),
-        /* Горизонтальный шов между рядами (цемент) */
-        linear-gradient(180deg,
-            transparent 0, transparent 36px,
-            #8a8078 36px, #8a8078 40px,
-            transparent 40px),
-
-        /* --- ВАРИАЦИЯ ЦВЕТА КИРПИЧЕЙ (разные оттенки) --- */
-        repeating-linear-gradient(90deg,
-            rgba(92, 58, 46, 0.0) 0 80px,
-            rgba(120, 72, 52, 0.35) 80px 160px,
-            rgba(70, 44, 34, 0.35) 160px 240px,
-            rgba(100, 62, 48, 0.25) 240px 320px),
-
-        /* --- РАЗРУШЕНИЯ: сколы и трещины (поверх кладки) --- */
-        /* Трещина 1 — диагональная, в левом верхнем углу */
-        linear-gradient(115deg,
-            transparent 0, transparent 48%,
-            rgba(20, 23, 26, 0.85) 49%, rgba(20, 23, 26, 0.85) 50%,
-            transparent 51%),
-        /* Трещина 2 — в правой части */
-        linear-gradient(70deg,
-            transparent 0, transparent 62%,
-            rgba(20, 23, 26, 0.7) 63%, rgba(20, 23, 26, 0.7) 64%,
-            transparent 65%),
-        /* Скол — тёмное пятно (выбитый кирпич) */
-        radial-gradient(ellipse 40px 22px at 30% 70%,
-            rgba(20, 23, 26, 0.75) 0%, rgba(20, 23, 26, 0.4) 50%, transparent 75%),
-        /* Ещё один скол */
-        radial-gradient(ellipse 30px 18px at 75% 35%,
-            rgba(20, 23, 26, 0.65) 0%, rgba(20, 23, 26, 0.3) 55%, transparent 80%);
-
-    background-size:
-        100% 100%,          /* затемнение */
-        80px 80px,          /* ряд 1 */
-        80px 80px,          /* ряд 2 */
-        100% 40px,          /* горизонтальный шов */
-        320px 80px,         /* вариация цвета */
-        100% 100%,          /* трещина 1 */
-        100% 100%,          /* трещина 2 */
-        100% 100%,          /* скол 1 */
-        100% 100%;          /* скол 2 */
-
-    background-position:
-        0 0,
-        0 0,                /* ряд 1 — с 0 */
-        40px 40px,          /* ряд 2 — смещение на полкирпича */
-        0 0,                /* горизонтальный шов — с 0 */
-        0 0,
-        0 0,
-        0 0,
-        0 0,
-        0 0;
-
-    background-repeat:
-        no-repeat,          /* затемнение */
-        repeat,             /* ряд 1 */
-        repeat,             /* ряд 2 */
-        repeat,             /* горизонтальный шов */
-        repeat,             /* вариация */
-        no-repeat,          /* трещина 1 */
-        no-repeat,          /* трещина 2 */
-        no-repeat,          /* скол 1 */
-        no-repeat;          /* скол 2 */
+        /* Затемнение для читаемости текста (верхний слой) */
+        linear-gradient(180deg, rgba(12, 14, 16, 0.55) 0%, rgba(12, 14, 16, 0.68) 60%, rgba(12, 14, 16, 0.78) 100%),
+        /* SVG-паттерн кирпичной кладки */
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='80' viewBox='0 0 160 80'><rect width='160' height='80' fill='%237a6f63'/><g stroke='%237a6f63' stroke-width='0'><rect x='0' y='0' width='76' height='36' fill='%238c4632'/><rect x='80' y='0' width='76' height='36' fill='%239c4f37'/><rect x='40' y='40' width='76' height='36' fill='%237a3d2b'/><rect x='0' y='40' width='36' height='36' fill='%239c4f37'/><rect x='120' y='40' width='40' height='36' fill='%238c4632'/></g><g stroke='%236b4a3a' stroke-width='0.8' opacity='0.55'><path d='M18 8 L30 22 L26 34' fill='none'/><path d='M104 12 L120 20 L116 32' fill='none'/><path d='M58 46 L72 58 L68 70' fill='none'/><path d='M132 50 L144 60' fill='none'/></g><g fill='%23241c18' opacity='0.35'><polygon points='6,60 22,54 30,66 14,72'/><polygon points='96,6 110,2 114,12 100,14'/></g></svg>");
+    background-size: 100% 100%, 160px 80px;
+    background-repeat: no-repeat, repeat;
+    background-position: 0 0, 0 0;
+    background-attachment: fixed, fixed;
 }
 body.theme-industrial .block-orange,
 body.theme-industrial .block-green,
