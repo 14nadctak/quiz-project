@@ -1546,3 +1546,34 @@ body.theme-modern:not(.creator-scrollable):has(#createQuizForm) {
     min-height: 0;
     padding: 0;
 }
+/* ==========================================================================
+   ADMIN PAGE — NAV BUTTONS LAYOUT ON MOBILE / TABLET
+   ========================================================================== */
+@media (max-width: 900px) {
+    .pool-nav {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 8px !important;
+        width: 100% !important;
+    }
+    .pool-nav a {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+        padding: 10px 8px !important;
+        font-size: 13px !important;
+        white-space: normal !important;
+        word-break: break-word !important;
+        box-sizing: border-box !important;
+        min-width: 0 !important;
+    }
+    /* «Выйти» — на второй строке, по центру под первыми двумя */
+    .pool-nav a.nav-logout {
+        grid-column: 1 / -1 !important;
+        justify-self: center !important;
+        width: auto !important;
+        min-width: 140px !important;
+        max-width: 100% !important;
+    }
+}
