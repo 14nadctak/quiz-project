@@ -2613,8 +2613,12 @@
                 ]
             }
         ],
-        "connected_players": [],
-        "results": {},
+        "connected_players": [
+            "Крутой"
+        ],
+        "results": {
+            "Крутой": 0
+        },
         "host": "admin",
         "code": "6121"
     }
