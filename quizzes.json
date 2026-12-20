@@ -2779,7 +2779,7 @@
                 "correct": 0,
                 "explanation": "",
                 "stats": [
-                    0,
+                    1,
                     0
                 ]
             }
@@ -2788,7 +2788,7 @@
             "admin"
         ],
         "results": {
-            "admin": 0
+            "admin": 1
         },
         "host": "admin",
         "code": "2969"
