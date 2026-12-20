@@ -23,8 +23,8 @@
 <body class="theme-{{ quiz.theme }}" {% if quiz.theme == 'neon' %}style="--neon-accent: {{ quiz.neon_color }};"{% endif %}>
     <div class="main-wrapper" style="max-width: 500px;">
         
-        <div class="block-orange text-center-box" style="padding: 40px 20px;">
-            <div class="loader-spinner" style="font-size: 50px; margin-bottom: 20px; animation: spin 2s linear infinite;">⏳</div>
+        <div class="block-orange text-center-box wait-card" style="padding: 40px 20px; position: relative;">
+            <div class="wait-spinner" aria-hidden="true">⏳</div>
             <h2 style="margin-top: 0;">Ответ принят!</h2>
             <p class="subtitle" style="margin-bottom: 0;">Ожидайте следующего вопроса...</p>
         </div>
@@ -32,7 +32,24 @@
     </div>
     
     <style>
-        @keyframes spin { 100% { transform: rotate(360deg); } }
+        .wait-card {
+            position: relative;
+        }
+        .wait-spinner {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            font-size: 28px;
+            line-height: 1;
+            display: inline-block;
+            transform-origin: center center;
+            animation: spin 2s linear infinite;
+            pointer-events: none;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to   { transform: rotate(360deg); }
+        }
     </style>
 </body>
 </html>
