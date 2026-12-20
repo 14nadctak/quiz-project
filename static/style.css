@@ -1677,3 +1677,52 @@ body.quiz-page .main-wrapper {
     -webkit-overflow-scrolling: touch;
     touch-action: pan-y;
 }
+/* ==========================================================================
+   TEACHER PAGE — NO SCROLL, NO BOUNCE, NO FIXED-BODY BUG
+   ========================================================================== */
+html:has(body.teacher-page) {
+    height: 100vh;
+    height: 100lvh;
+    overflow: hidden;
+    overscroll-behavior: none;
+    margin: 0;
+    padding: 0;
+}
+
+body.teacher-page {
+    height: 100vh;
+    height: 100lvh;
+    min-height: 0;
+    max-height: 100vh;
+    max-height: 100lvh;
+    overflow: hidden;
+    overscroll-behavior: none;
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    /* НЕ position: fixed — чтобы не конфликтовать с fixed-фонами тем */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+body.teacher-page .main-wrapper {
+    width: 100%;
+    max-width: 720px;
+    max-height: 100vh;
+    max-height: 100lvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+    margin: 0 auto;
+    padding: 16px;
+    box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+    body.teacher-page .main-wrapper {
+        padding: 12px;
+    }
+}
