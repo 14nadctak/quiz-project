@@ -1663,3 +1663,17 @@ body.quiz-page .main-wrapper {
         padding: 12px;
     }
 }
+/* ==========================================================================
+   QUIZ PAGES — KILL IOS BOUNCE / OVERSCROLL
+   ========================================================================== */
+html:has(body.quiz-page),
+body.quiz-page {
+    overscroll-behavior: none;
+    -webkit-overflow-scrolling: auto;
+}
+
+body.quiz-page .main-wrapper {
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+}
