@@ -1537,3 +1537,12 @@ body:has(#auth-scene) {
         box-sizing: border-box !important;
     }
 }
+/* ==========================================================================
+   CREATOR PAGE — SCROLL LOCK WHEN EMPTY
+   ========================================================================== */
+body.theme-modern:not(.creator-scrollable):has(#createQuizForm) {
+    overflow: hidden;
+    height: 100dvh;
+    min-height: 0;
+    padding: 0;
+}
