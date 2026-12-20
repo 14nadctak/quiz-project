@@ -63,7 +63,7 @@
                             <p class="subtitle" style="margin-bottom: 0;">Вы вошли как <strong>{{ user_login }}</strong></p>
                         </div>
                         <div class="menu-buttons">
-                            <a class="btn-submit" href="{{ url_for('pool_page') }}">Общий пул викторин</a>
+                            <a class="btn-submit" href="{{ url_for('pool_page') }}">Все викторины</a>
                             <a class="btn-submit btn-light" href="{{ url_for('create_quiz') }}">Создать викторину</a>
                             {% if user_role == 'admin' %}
                             <a class="btn-submit btn-light" href="{{ url_for('admin_page') }}">Права пользователей</a>
