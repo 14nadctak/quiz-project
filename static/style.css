@@ -1598,8 +1598,9 @@ html:has(body.theme-industrial) {
 }
 body.theme-industrial::before {
     content: '';
-    position: fixed;
+    position: absolute;
     inset: 0;
+    min-height: 100%;
     z-index: 0;
     pointer-events: none;
     background-color: #7a6f63;
