@@ -293,7 +293,21 @@
             for (let i = current.length; i > target; i--) current[i - 1].remove();
         }
     });
+        // === Скролл только когда есть блоки вопросов ===
+    function updateScrollLock() {
+        const hasBlocks = container.querySelectorAll('.question-block').length > 0;
+        document.body.classList.toggle('creator-scrollable', hasBlocks);
+    }
+    updateScrollLock();
 
+    // Наблюдаем за изменениями в контейнере (добавление/удаление блоков)
+    const observer = new MutationObserver(updateScrollLock);
+    observer.observe(container, { childList: true });
+
+    // После восстановления из черновика тоже обновляем
+    // (DRAFT-блок ниже добавляет блоки — observer сам среагирует,
+    // но на всякий случай вызовем ещё раз после таймаута)
+    setTimeout(updateScrollLock, 100);
     function applyModeClass() {
         if(!modeSelect) return;
         form.classList.remove('mode-classic', 'mode-educational', 'mode-timed');
