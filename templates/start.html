@@ -6,7 +6,7 @@
     <title>Вход в комнату</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<body class="theme-{{ quiz.theme }}" {% if quiz.theme == 'neon' %}style="--neon-accent: {{ quiz.neon_color }};"{% endif %}>
+<body class="theme-{{ quiz.theme }} quiz-page" {% if quiz.theme == 'neon' %}style="--neon-accent: {{ quiz.neon_color }};"{% endif %}>
     <div class="main-wrapper" style="max-width: 500px;">
         
         <div class="block-orange">
