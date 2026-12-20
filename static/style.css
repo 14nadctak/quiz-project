@@ -1615,3 +1615,20 @@ body.theme-industrial > * {
     position: relative;
     z-index: 1;
 }
+/* ==========================================================================
+   QUIZ PAGES — NO UNNECESSARY SCROLL
+   ========================================================================== */
+body.quiz-page {
+    min-height: 100dvh;
+    align-items: flex-start;
+    justify-content: center;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 16px;
+}
+
+@media (max-width: 600px) {
+    body.quiz-page {
+        padding: 12px;
+    }
+}
