@@ -2551,5 +2551,36 @@
         "results": {},
         "host": "admin",
         "code": "9209"
+    },
+    "4963": {
+        "title": "1",
+        "current_question_index": -1,
+        "theme": "modern",
+        "neon_color": "#00ffff",
+        "mode": "classic",
+        "time_limit_seconds": 30,
+        "question_started_at": null,
+        "question_started_index": null,
+        "questions": [
+            {
+                "id": 1,
+                "text": "1",
+                "image": null,
+                "options": [
+                    "1",
+                    "1"
+                ],
+                "correct": 0,
+                "explanation": "",
+                "stats": [
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [],
+        "results": {},
+        "host": "admin",
+        "code": "4963"
     }
 }
