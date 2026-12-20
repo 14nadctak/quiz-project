@@ -19,7 +19,7 @@
         }, 1000);
     </script>
 </head>
-<body class="theme-{{ quiz.theme }}" {% if quiz.theme == 'neon' %}style="--neon-accent: {{ quiz.neon_color }};"{% endif %}>
+<body class="theme-{{ quiz.theme }} quiz-page" {% if quiz.theme == 'neon' %}style="--neon-accent: {{ quiz.neon_color }};"{% endif %}>
     <div class="main-wrapper" style="max-width: 760px;">
         <div class="block-orange" style="text-align: center;">
             <span class="question-number-badge" style="background: #bee3f8; color: #2b6cb0; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: bold; display: inline-block; margin-bottom: 10px;">
