@@ -28,7 +28,7 @@
         }, 1000);
     </script>
 </head>
-<body class="theme-{{ quiz.theme }}" {% if quiz.theme == 'neon' %}style="--neon-accent: {{ quiz.neon_color }};"{% endif %}>
+<body class="theme-{{ quiz.theme }} quiz-page" {% if quiz.theme == 'neon' %}style="--neon-accent: {{ quiz.neon_color }};"{% endif %}>
     <div class="main-wrapper">
         
         <!-- Плашка игрока -->
