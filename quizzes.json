@@ -2784,8 +2784,12 @@
                 ]
             }
         ],
-        "connected_players": [],
-        "results": {},
+        "connected_players": [
+            "admin"
+        ],
+        "results": {
+            "admin": 0
+        },
         "host": "admin",
         "code": "2969"
     }
