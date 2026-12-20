@@ -1411,9 +1411,9 @@ body:has(#auth-scene) {
     height: 100dvh;
     overflow: hidden;
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: center;
-    padding: 40px 16px 16px;
+    padding: 16px;
     box-sizing: border-box;
 }
 
