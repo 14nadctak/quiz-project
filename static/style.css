@@ -194,6 +194,7 @@ body.theme-modern {
     color: #1E3A5F;
     overflow-x: hidden;
     position: relative;
+    background-attachment: fixed, fixed;
 }
 body.theme-modern::before {
     content: '';
@@ -298,6 +299,7 @@ body.theme-dark-modern {
     background: linear-gradient(180deg, #050810 0%, #0A1020 40%, #0F1528 70%, #050810 100%);
     color: var(--text);
     overflow-x: hidden;
+    background-attachment: fixed;
 }
 body.theme-dark-modern::before {
     content: '';
@@ -1576,4 +1578,23 @@ body.theme-modern:not(.creator-scrollable):has(#createQuizForm) {
         min-width: 140px !important;
         max-width: 100% !important;
     }
+}
+/* ==========================================================================
+   INDUSTRIAL — FIX BACKGROUND ON SCROLL (MOBILE)
+   ========================================================================== */
+html:has(body.theme-industrial) {
+    background-color: #7a6f63;
+}
+body.theme-industrial {
+    min-height: 100dvh;
+}
+/* ==========================================================================
+   IMAGE UPLOAD — DARK THEME HOVER FIX
+   ========================================================================== */
+body.theme-dark-modern .image-upload:hover,
+body.theme-neon .image-upload:hover,
+body.theme-industrial .image-upload:hover {
+    background: var(--surface-alt) !important;
+    border-color: var(--accent) !important;
+    color: var(--text) !important;
 }
