@@ -554,11 +554,12 @@ def create_quiz():
             for i in range(1, q_count + 1):
                 q_text = request.form.get(f'question_text_{i}')
                 if q_text:
-                    image_file = request.files.get(f'q_image_{i}')
+                                        image_file = request.files.get(f'q_image_{i}')
                     image_name = None
                     if image_file and image_file.filename != '':
-                        image_name = f"img_{random.randint(100000, 999999)}_{image_file.filename}"
-                        image_file.save(os.path.join(UPLOAD_FOLDER, image_name))
+                        mime = image_file.mimetype or 'image/png'
+                        b64 = base64.b64encode(image_file.read()).decode('utf-8')
+                        image_name = f"data:{mime};base64,{b64}"
 
                     options = []
                     j = 1
@@ -578,8 +579,9 @@ def create_quiz():
                     expl_img_file = request.files.get(f'q_explanation_image_{i}')
                     expl_image_name = None
                     if expl_img_file and expl_img_file.filename != '':
-                        expl_image_name = f"expl_{random.randint(100000, 999999)}_{expl_img_file.filename}"
-                        expl_img_file.save(os.path.join(UPLOAD_FOLDER, expl_image_name))
+                        mime = expl_img_file.mimetype or 'image/png'
+                        b64 = base64.b64encode(expl_img_file.read()).decode('utf-8')
+                        expl_image_name = f"data:{mime};base64,{b64}"
 
                     questions_list.append({
                         "id": i, "text": q_text, "image": image_name,
