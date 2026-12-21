@@ -312,7 +312,6 @@ def normalize_quiz(data):
         except (TypeError, ValueError):
             correct = 0
         if not (0 <= correct < len(options)):
-        if not (0 <= correct < len(options)):
             return None, f'Вопрос №{i}: неверный номер ответа.'
         image = q.get('image')
         if not isinstance(image, str) or not image:
@@ -556,7 +555,7 @@ def create_quiz():
             for i in range(1, q_count + 1):
                 q_text = request.form.get(f'question_text_{i}')
                 if q_text:
-                                        image_file = request.files.get(f'q_image_{i}')
+                    image_file = request.files.get(f'q_image_{i}')
                     image_name = None
                     if image_file and image_file.filename != '':
                         mime = image_file.mimetype or 'image/png'
