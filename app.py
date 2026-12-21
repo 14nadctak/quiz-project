@@ -312,8 +312,9 @@ def normalize_quiz(data):
         except (TypeError, ValueError):
             correct = 0
         if not (0 <= correct < len(options)):
+        if not (0 <= correct < len(options)):
             return None, f'Вопрос №{i}: неверный номер ответа.'
-                image = q.get('image')
+        image = q.get('image')
         if not isinstance(image, str) or not image:
             image = None
         elif not image.startswith('data:') and not os.path.exists(os.path.join(UPLOAD_FOLDER, image)):
@@ -324,6 +325,7 @@ def normalize_quiz(data):
         elif not expl_img.startswith('data:') and not os.path.exists(os.path.join(UPLOAD_FOLDER, expl_img)):
             expl_img = None
         questions.append({
+
             "text": text, "image": image,
             "options": [str(o) for o in options],
             "correct": correct, "explanation": str(q.get('explanation') or ''),
