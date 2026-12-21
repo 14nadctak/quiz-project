@@ -2929,7 +2929,7 @@
                 "explanation": "",
                 "explanation_image": null,
                 "stats": [
-                    0,
+                    1,
                     0
                 ]
             },
@@ -2978,7 +2978,7 @@
         "results": {
             "Тупень": 0,
             "Амиго": 0,
-            "Дем": 0
+            "Дем": 1
         },
         "host": "admin",
         "code": "2702"
