@@ -3012,8 +3012,12 @@
                 ]
             }
         ],
-        "connected_players": [],
-        "results": {},
+        "connected_players": [
+            "А"
+        ],
+        "results": {
+            "А": 0
+        },
         "host": "admin",
         "code": "8853"
     }
