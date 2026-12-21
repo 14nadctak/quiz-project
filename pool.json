@@ -20,5 +20,66 @@
         "added_by": "admin",
         "added_at": "25.11.2026 15:48",
         "added_ts": 1795610907.9872866
+    },
+    "draft_admin": {
+        "title": "Тестовоя викторына",
+        "theme": "industrial",
+        "neon_color": "#ff5555",
+        "mode": "classic",
+        "time_limit_seconds": 30,
+        "questions": [
+            {
+                "text": "На чем держется наш сайт",
+                "image": null,
+                "options": [
+                    "Local Storage",
+                    "Петина мудрость",
+                    "Злий Грибинюк"
+                ],
+                "correct": 1,
+                "explanation": "",
+                "explanation_image": null
+            },
+            {
+                "text": "Зачем мы его делаем?",
+                "image": null,
+                "options": [
+                    "Заработать",
+                    "Потратить время"
+                ],
+                "correct": 1,
+                "explanation": "",
+                "explanation_image": null
+            },
+            {
+                "text": "Как?",
+                "image": null,
+                "options": [
+                    "ИИ",
+                    "И",
+                    "не ИИ",
+                    "Лапками"
+                ],
+                "correct": 0,
+                "explanation": "",
+                "explanation_image": null
+            },
+            {
+                "text": "Inglish or Spanish",
+                "image": null,
+                "options": [
+                    "Inglish",
+                    "Spanish",
+                    "Baby you....",
+                    "Я натурал"
+                ],
+                "correct": 3,
+                "explanation": "",
+                "explanation_image": null
+            }
+        ],
+        "added_by": "admin",
+        "added_at": "21.12.2026 12:55",
+        "added_ts": 1797857753.729891
     }
 }
