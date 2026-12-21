@@ -2894,8 +2894,12 @@
                 ]
             }
         ],
-        "connected_players": [],
-        "results": {},
+        "connected_players": [
+            "Потужник"
+        ],
+        "results": {
+            "Потужник": 0
+        },
         "host": "admin",
         "code": "9865"
     }
