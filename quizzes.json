@@ -2947,7 +2947,7 @@
                 "explanation": "",
                 "explanation_image": null,
                 "stats": [
-                    0,
+                    1,
                     0,
                     0,
                     0
@@ -2977,7 +2977,7 @@
         ],
         "results": {
             "Тупень": 0,
-            "Амиго": 0,
+            "Амиго": 1,
             "Дем": 1
         },
         "host": "admin",
