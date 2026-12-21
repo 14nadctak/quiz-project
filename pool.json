@@ -20,5 +20,55 @@
         "added_by": "admin",
         "added_at": "25.11.2026 15:48",
         "added_ts": 1795610907.9872866
+    },
+    "draft_admin": {
+        "title": "Ёд",
+        "theme": "neon",
+        "neon_color": "#ff00ff",
+        "mode": "timed",
+        "time_limit_seconds": 10,
+        "questions": [
+            {
+                "id": 1,
+                "text": "Дё",
+                "image": null,
+                "options": [
+                    "Д",
+                    "Ё"
+                ],
+                "correct": 0,
+                "explanation": "",
+                "explanation_image": null
+            },
+            {
+                "id": 2,
+                "text": "Z",
+                "image": null,
+                "options": [
+                    "Наших",
+                    "Ваших",
+                    "Ихний",
+                    "Ихних"
+                ],
+                "correct": 0,
+                "explanation": "",
+                "explanation_image": null
+            },
+            {
+                "id": 3,
+                "text": "Ё",
+                "image": null,
+                "options": [
+                    "Йо",
+                    "О"
+                ],
+                "correct": 0,
+                "explanation": "",
+                "explanation_image": null
+            }
+        ],
+        "added_by": "admin",
+        "added_at": "21.12.2026 13:42",
+        "added_ts": 1797860534.155937
     }
 }
