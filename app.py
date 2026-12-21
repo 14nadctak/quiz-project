@@ -33,8 +33,6 @@ LOGIN_RE = re.compile(r'^[A-Za-zА-Яа-яЁё0-9_.-]{3,20}$')
 NEON_RE = re.compile(r'^#[0-9a-fA-F]{6}$')
 
 file_lock = threading.Lock()
-
-file_lock = threading.Lock()
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
 GITHUB_REPO = "14nadctak/quiz-project"
 _cache = {}
@@ -48,7 +46,10 @@ def load_json(path, default):
             if not os.path.exists(real_path):
                 return default
             with open(real_path, 'r', encoding='utf-8') as f:
-                return json.load(f)
+                try:
+                    return json.load(f)
+                except json.JSONDecodeError:
+                    return default
 
         now = time.time()
         if path in _cache and now - _cache[path][0] < 2.0:
@@ -56,13 +57,18 @@ def load_json(path, default):
 
         url = "https://" + "api." + "github.com" + f"/repos/{GITHUB_REPO}/contents/{path}"
         headers = {"Authorization": f"token {GITHUB_TOKEN}", "Accept": "application/vnd.github.v3+json"}
-        r = requests.get(url, headers=headers, timeout=5)
+        r = requests.get(url, headers=headers, timeout=10)
         if r.status_code == 200:
             info = r.json()
             _sha_map[path] = info["sha"]
-            raw = base64.b64decode(info["content"]).decode("utf-8")
-            _cache[path] = (now, raw)
-            return json.loads(raw)
+            raw = base64.b64decode(info.get("content", "")).decode("utf-8").strip()
+            if not raw and info.get("download_url"):
+                raw_resp = requests.get(info["download_url"], headers={"Authorization": f"token {GITHUB_TOKEN}"}, timeout=10)
+                if raw_resp.status_code == 200:
+                    raw = raw_resp.text.strip()
+            if raw:
+                _cache[path] = (now, raw)
+                return json.loads(raw)
         return default
 
 def save_json(path, data):
@@ -77,19 +83,23 @@ def save_json(path, data):
         headers = {"Authorization": f"token {GITHUB_TOKEN}", "Accept": "application/vnd.github.v3+json"}
         encoded = base64.b64encode(raw.encode("utf-8")).decode("utf-8")
 
+        if path not in _sha_map:
+            info = requests.get(url, headers=headers, timeout=10).json()
+            if "sha" in info:
+                _sha_map[path] = info["sha"]
+
         for _ in range(3):
             payload = {"message": f"update {path}", "content": encoded}
             if path in _sha_map:
                 payload["sha"] = _sha_map[path]
-            r = requests.put(url, headers=headers, json=payload, timeout=5)
+            r = requests.put(url, headers=headers, json=payload, timeout=10)
             if r.status_code in (200, 201):
                 _sha_map[path] = r.json()["content"]["sha"]
                 _cache[path] = (time.time(), raw)
                 return
-            info = requests.get(url, headers=headers, timeout=5).json()
+            info = requests.get(url, headers=headers, timeout=10).json()
             if "sha" in info:
                 _sha_map[path] = info["sha"]
-
 
 
 def load_data():
