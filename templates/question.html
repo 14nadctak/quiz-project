@@ -39,7 +39,7 @@
 
         {% if question.image %}
         <div class="quiz-top-banner" style="margin-bottom: 20px;">
-            <img src="{{ url_for('static', filename='uploads/' + question.image) }}" alt="Иллюстрация" class="banner-img" style="width: 100%; border-radius: 12px;">
+            <img src="{{ question.image if question.image.startswith('data:') else url_for('static', filename='uploads/' + question.image) }}" alt="Иллюстрация" class="banner-img" style="width: 100%; border-radius: 12px;">
         </div>
         {% endif %}
 
