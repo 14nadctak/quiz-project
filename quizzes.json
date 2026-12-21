@@ -2909,13 +2909,13 @@
     },
     "2702": {
         "title": "Ёд",
-        "current_question_index": 2,
+        "current_question_index": 3,
         "theme": "neon",
         "neon_color": "#ff00ff",
         "mode": "timed",
         "time_limit_seconds": 10,
-        "question_started_at": 1797860675.8062353,
-        "question_started_index": 2,
+        "question_started_at": null,
+        "question_started_index": null,
         "questions": [
             {
                 "id": 1,
