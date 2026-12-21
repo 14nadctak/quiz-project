@@ -2970,8 +2970,12 @@
                 ]
             }
         ],
-        "connected_players": [],
-        "results": {},
+        "connected_players": [
+            "Тупень"
+        ],
+        "results": {
+            "Тупень": 0
+        },
         "host": "admin",
         "code": "2702"
     }
