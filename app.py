@@ -6,6 +6,7 @@ import time
 import socket
 import random
 import threading
+from PIL import Image
 import base64
 import requests
 from datetime import datetime
@@ -100,6 +101,22 @@ def save_json(path, data):
             info = requests.get(url, headers=headers, timeout=10).json()
             if "sha" in info:
                 _sha_map[path] = info["sha"]
+
+def compress_image_to_base64(file_storage):
+    try:
+        img = Image.open(file_storage.stream)
+        if img.mode in ("RGBA", "P"):
+            img = img.convert("RGB")
+        img.thumbnail((800, 800))
+        buf = io.BytesIO()
+        img.save(buf, format="WEBP", quality=75)
+        b64 = base64.b64encode(buf.getvalue()).decode("utf-8")
+        return f"data:image/webp;base64,{b64}"
+    except Exception:
+        file_storage.stream.seek(0)
+        mime = file_storage.mimetype or 'image/png'
+        b64 = base64.b64encode(file_storage.read()).decode('utf-8')
+        return f"data:{mime};base64,{b64}"
 
 
 def load_data():
@@ -568,9 +585,7 @@ def create_quiz():
                     image_file = request.files.get(f'q_image_{i}')
                     image_name = None
                     if image_file and image_file.filename != '':
-                        mime = image_file.mimetype or 'image/png'
-                        b64 = base64.b64encode(image_file.read()).decode('utf-8')
-                        image_name = f"data:{mime};base64,{b64}"
+                        image_name = compress_image_to_base64(image_file)
 
                     options = []
                     j = 1
@@ -590,9 +605,8 @@ def create_quiz():
                     expl_img_file = request.files.get(f'q_explanation_image_{i}')
                     expl_image_name = None
                     if expl_img_file and expl_img_file.filename != '':
-                        mime = expl_img_file.mimetype or 'image/png'
-                        b64 = base64.b64encode(expl_img_file.read()).decode('utf-8')
-                        expl_image_name = f"data:{mime};base64,{b64}"
+                        expl_image_name = compress_image_to_base64(expl_img_file)
+
 
                     questions_list.append({
                         "id": i, "text": q_text, "image": image_name,
