@@ -1844,3 +1844,37 @@ body.theme-retro .main-wrapper {
         transform: translateY(-8px);
     }
 }
+/* ==========================================================================
+   FLASH MESSAGES — THEME-AWARE
+   ========================================================================== */
+.flash {
+    padding: 12px 16px;
+    border-radius: var(--radius, 6px);
+    font-size: 14px;
+    margin-bottom: 10px;
+    border-left: 5px solid var(--accent, #2563EB);
+    background: var(--surface, #FFFFFF);
+    color: var(--text, #0F172A);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+.flash.ok    { border-left-color: var(--success, #16A34A); }
+.flash.error { border-left-color: var(--danger, #DC2626); }
+.flash-messages {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    width: calc(100% - 32px);
+    max-width: 420px;
+    pointer-events: none;
+}
+.flash-messages .flash {
+    pointer-events: auto;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.flash-messages .flash.hide {
+    opacity: 0;
+    transform: translateY(-8px);
+    pointer-events: none;
+}
