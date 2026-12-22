@@ -95,31 +95,5 @@
         "added_by": "admin",
         "added_at": "21.12.2026 19:48",
         "added_ts": 1797882503.8941853
-    },
-    "draft_admin": {
-        "title": "4",
-        "theme": "industrial",
-        "neon_color": "#00ffff",
-        "mode": "classic",
-        "time_limit_seconds": 30,
-        "questions": [
-            {
-                "id": 1,
-                "text": "4",
-                "image": null,
-                "options": [
-                    "4",
-                    "4",
-                    "4",
-                    "4"
-                ],
-                "correct": 0,
-                "explanation": "",
-                "explanation_image": null
-            }
-        ],
-        "added_by": "admin",
-        "added_at": "22.12.2026 23:40",
-        "added_ts": 1797982802.0637352
     }
 }
