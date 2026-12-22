@@ -806,35 +806,68 @@ def student_explanation(quiz_id):
     if quiz is None:
         return "<h1>Викторина не найдена!</h1>", 404
 
-    questions = quiz['questions']
-    teacher_q_idx = quiz['current_question_index']
+    questions = quiz.get('questions') or []
+    teacher_q_idx = quiz.get('current_question_index', -1)
 
-    if teacher_q_idx == -1:
+    # Границы: игра ещё не стартовала или уже завершена.
+    if teacher_q_idx < 0:
         return redirect(url_for('student_wait_next', quiz_id=quiz_id))
     if teacher_q_idx >= len(questions):
         return redirect(url_for('student_final', quiz_id=quiz_id))
 
-    if quiz.get('mode') == 'educational' and quiz.get('question_phase', 'answering') != 'explanation':
-        return redirect(url_for('student_wait_next', quiz_id=quiz_id))
+    mode = quiz.get('mode')
+    phase = quiz.get('question_phase', 'answering')
+
+    # Страница объяснения существует только в educational-режиме
+    # и только когда ведущий уже перевёл фазу в 'explanation'.
+    # В остальных случаях возвращаем игрока на текущий вопрос —
+    # оттуда он либо ответит заново (если ещё не отвечал),
+    # либо уедет на wait.html (если ответ уже отправлен).
+    if mode != 'educational' or phase != 'explanation':
+        return redirect(url_for('student_question', quiz_id=quiz_id))
 
     session['current_q_index'] = teacher_q_idx
     current_question = questions[teacher_q_idx]
 
-    selected_answer = session.get('last_selected_answer')
-    is_correct = session.get('last_is_correct', False)
-    if session.get('last_answered_q') != teacher_q_idx:
+    # Что именно игрок ответил на ЭТОТ вопрос.
+    #
+    # last_answered_q — 0-based индекс вопроса, на который игрок уже
+    # отправил ответ. Если он не совпадает с текущим — игрок этот вопрос
+    # пропустил, и last_selected_answer / last_is_correct остались
+    # с прошлого вопроса. Именно этот случай раньше протекал в шаблон.
+    answered_this_q = (session.get('last_answered_q') == teacher_q_idx)
+
+    if answered_this_q:
+        selected_answer = session.get('last_selected_answer')
+        is_correct = bool(session.get('last_is_correct', False))
+    else:
+        selected_answer = None
         is_correct = False
-    if selected_answer is None:
+
+    if not selected_answer:
         selected_answer = '—'
 
-    correct_answer = current_question['options'][current_question['correct']]
+    # Безопасно достаём правильный ответ (защита от битых данных).
+    options = current_question.get('options') or []
+    try:
+        correct_idx = int(current_question.get('correct', 0))
+    except (TypeError, ValueError):
+        correct_idx = 0
+    if 0 <= correct_idx < len(options):
+        correct_answer = options[correct_idx]
+    else:
+        correct_answer = '—'
 
     return render_template(
-        'explanation.html', quiz=quiz, question=current_question, quiz_id=quiz_id,
-        q_num=teacher_q_idx + 1, total_q=len(questions),
+        'explanation.html',
+        quiz=quiz,
+        question=current_question,
+        quiz_id=quiz_id,
+        q_num=teacher_q_idx + 1,
+        total_q=len(questions),
         selected_answer=selected_answer,
         is_correct=is_correct,
-        correct_answer=correct_answer
+        correct_answer=correct_answer,
     )
 
 
