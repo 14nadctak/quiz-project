@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ожидание...</title>
+    <title>{{ wait_title }}</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <script>
         setInterval(function() {
@@ -12,8 +12,17 @@
                 .then(data => {
                     if (data.current_question_index >= data.total_questions) {
                         window.location.href = '/q/{{ quiz_id }}/final';
+                        return;
                     }
-                    else if (data.current_question_index != {{ current_q_idx }}) {
+
+                    if (data.mode === 'educational'
+                        && data.question_phase === 'explanation'
+                        && data.current_question_index == {{ current_q_idx }}) {
+                        window.location.href = '/q/{{ quiz_id }}/explanation';
+                        return;
+                    }
+
+                    if (data.current_question_index != {{ current_q_idx }}) {
                         window.location.href = '/q/{{ quiz_id }}/question';
                     }
                 }).catch(e => console.log('Polling error:', e));
@@ -22,15 +31,15 @@
 </head>
 <body class="theme-{{ quiz.theme }} quiz-page" {% if quiz.theme == 'neon' %}style="--neon-accent: {{ quiz.neon_color }};"{% endif %}>
     <div class="main-wrapper" style="max-width: 500px;">
-        
+
         <div class="block-orange text-center-box wait-card" style="padding: 40px 20px; position: relative;">
             <div class="wait-spinner" aria-hidden="true">⏳</div>
-            <h2 style="margin-top: 0;">Ответ принят!</h2>
-            <p class="subtitle" style="margin-bottom: 0;">Ожидайте следующего вопроса...</p>
+            <h2 style="margin-top: 0;">{{ wait_title }}</h2>
+            <p class="subtitle" style="margin-bottom: 0;">{{ wait_subtitle }}</p>
         </div>
 
     </div>
-    
+
     <style>
         .wait-card {
             position: relative;
