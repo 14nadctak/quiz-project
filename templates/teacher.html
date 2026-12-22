@@ -48,11 +48,11 @@
         <!-- Верхний баннер -->
         <div class="block-orange">
             <h1 class="quiz-title-display" style="margin-top: 0;">{{ quiz.title }} — Панель управления</h1>
-            <div class="text-center-box" style="background: #fff; border: 2px dashed #cbd5e0; border-radius: 10px; padding: 12px 16px; margin: 12px auto 14px auto; max-width: 420px; text-align: center;">
-                <span style="font-size: 13px; color: #4a5568; font-weight: bold;">КОД ДЛЯ ИГРОКОВ</span>
-                <div style="font-size: 40px; font-weight: bold; letter-spacing: 10px; color: #2b6cb0; line-height: 1.2;">{{ quiz_id }}</div>
-                <span style="font-size: 12px; color: #718096;">Игроки вводят этот код на главной странице</span><br>
-                <span style="font-size: 12px; color: #718096;">или открывают её по адресу: <strong>http://{{ request.host }}</strong></span>
+            <div class="code-panel">
+                <span class="code-panel-label">КОД ДЛЯ ИГРОКОВ</span>
+                <div class="code-panel-code">{{ quiz_id }}</div>
+                <span class="code-panel-hint">Игроки вводят этот код на главной странице</span><br>
+                <span class="code-panel-hint">или открывают её по адресу: <strong>http://{{ request.host }}</strong></span>
             </div>
             <p class="subtitle" style="margin-bottom: 0; text-align: center;">
                 {% if current_q == -1 %}
