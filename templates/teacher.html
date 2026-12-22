@@ -44,7 +44,7 @@
             </div>
           {% endif %}
         {% endwith %}
-        
+
         <!-- Верхний баннер -->
         <div class="block-orange">
             <h1 class="quiz-title-display" style="margin-top: 0;">{{ quiz.title }} — Панель управления</h1>
@@ -72,7 +72,7 @@
                 <li class="empty-list">Ожидание первых игроков...</li>
             </ul>
         </div>
-        
+
         <!-- ЭКРАН 2: ИГРА -->
         {% else %}
         <div class="block-green">
@@ -97,13 +97,7 @@
         <div class="block-blue">
             <form method="POST">
                 <button type="submit" class="btn-submit">
-                    {% if current_q == -1 %}
-                        ЗАПУСТИТЬ ВИКТОРИНУ
-                    {% elif current_q < total_q - 1 %}
-                        ПЕРЕЙТИ НА СЛЕДУЮЩИЙ ВОПРОС
-                    {% else %}
-                        ЗАВЕРШИТЬ ВИКТОРИНУ И ПОКАЗАТЬ РЕЗУЛЬТАТЫ
-                    {% endif %}
+                    {{ primary_button_text }}
                 </button>
             </form>
         </div>
