@@ -3129,5 +3129,42 @@
         "results": {},
         "host": "admin",
         "code": "1943"
+    },
+    "3056": {
+        "title": "4",
+        "current_question_index": -1,
+        "theme": "industrial",
+        "neon_color": "#00ffff",
+        "mode": "classic",
+        "time_limit_seconds": 30,
+        "question_phase": "answering",
+        "question_started_at": null,
+        "question_started_index": null,
+        "questions": [
+            {
+                "id": 1,
+                "text": "4",
+                "image": null,
+                "options": [
+                    "4",
+                    "4",
+                    "4",
+                    "4"
+                ],
+                "correct": 0,
+                "explanation": "",
+                "explanation_image": null,
+                "stats": [
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [],
+        "results": {},
+        "host": "admin",
+        "code": "3056"
     }
 }
