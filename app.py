@@ -33,6 +33,14 @@ ALLOWED_MODES = ('classic', 'educational', 'speed', 'timed')
 LOGIN_RE = re.compile(r'^[A-Za-zА-Яа-яЁё0-9_.-]{3,20}$')
 NEON_RE = re.compile(r'^#[0-9a-fA-F]{6}$')
 
+WAIT_DEFAULT_TITLE = "Ожидание"
+WAIT_DEFAULT_SUBTITLE = "Ожидайте начала викторины."
+WAIT_ANSWER_TITLE = "Ответ принят"
+WAIT_ANSWER_SUBTITLE = "Ожидание остальных участников."
+WAIT_TIMEOUT_TITLE = "Время вышло"
+WAIT_TIMEOUT_NEXT_SUBTITLE = "Ответ не засчитан. Ожидайте следующий вопрос."
+WAIT_TIMEOUT_FINAL_SUBTITLE = "Ответ не засчитан. Ожидайте подведения итогов."
+
 file_lock = threading.Lock()
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
 GITHUB_REPO = "14nadctak/quiz-project"
@@ -132,6 +140,28 @@ def session_or_none(db, quiz_id):
     if quiz is None or 'questions' not in quiz:
         return None
     return quiz
+
+
+def set_wait_message(title, subtitle):
+    session['wait_title'] = title
+    session['wait_subtitle'] = subtitle
+
+
+def clear_wait_message():
+    session.pop('wait_title', None)
+    session.pop('wait_subtitle', None)
+
+
+def is_last_question(quiz, q_idx):
+    questions = quiz.get('questions') or []
+    return q_idx >= len(questions) - 1
+
+
+def set_timeout_wait_message(quiz, q_idx):
+    set_wait_message(
+        WAIT_TIMEOUT_TITLE,
+        WAIT_TIMEOUT_FINAL_SUBTITLE if is_last_question(quiz, q_idx) else WAIT_TIMEOUT_NEXT_SUBTITLE
+    )
 
 
 # ======================================================================
@@ -469,6 +499,7 @@ def play_custom():
         "title": quiz['title'], "current_question_index": -1,
         "theme": quiz['theme'], "neon_color": quiz['neon_color'], "mode": quiz['mode'],
         "time_limit_seconds": quiz.get('time_limit_seconds', 30),
+        "question_phase": "answering",
         "question_started_at": None, "question_started_index": None,
         "questions": [{**q, "id": i, "stats": [0] * len(q['options'])}
                        for i, q in enumerate(quiz['questions'], 1)],
@@ -514,6 +545,7 @@ def pool_launch(pool_id):
         "title": quiz['title'], "current_question_index": -1,
         "theme": quiz['theme'], "neon_color": quiz['neon_color'], "mode": quiz['mode'],
         "time_limit_seconds": quiz.get('time_limit_seconds', 30),
+        "question_phase": "answering",
         "question_started_at": None, "question_started_index": None,
         "questions": [{**q, "id": i, "stats": [0] * len(q['options'])}
                        for i, q in enumerate(quiz['questions'], 1)],
@@ -662,6 +694,9 @@ def student_join(quiz_id):
         session['score'] = 0
         session['current_q_index'] = -1
         session.pop('last_answered_q', None)
+        session.pop('last_selected_answer', None)
+        session.pop('last_is_correct', None)
+        set_wait_message(WAIT_DEFAULT_TITLE, WAIT_DEFAULT_SUBTITLE)
 
         if username not in db[quiz_id]['connected_players']:
             db[quiz_id]['connected_players'].append(username)
@@ -680,6 +715,8 @@ def student_question(quiz_id):
     quiz = session_or_none(db, quiz_id)
     if quiz is None:
         return "<h1>Викторина не найдена!</h1>", 404
+
+    clear_wait_message()
 
     questions = quiz['questions']
     teacher_q_idx = quiz['current_question_index']
@@ -705,17 +742,26 @@ def student_question(quiz_id):
         remaining_seconds = max(0, int((started_at + time_limit) - time.time() + 0.999))
         if remaining_seconds <= 0 and request.method == 'GET':
             session['last_answered_q'] = teacher_q_idx
+            set_timeout_wait_message(quiz, teacher_q_idx)
             return redirect(url_for('student_wait_next', quiz_id=quiz_id))
 
     if request.method == "POST":
         submitted_index = request.form.get('question_index')
         if submitted_index is not None and submitted_index != str(teacher_q_idx):
             return redirect(url_for('student_question', quiz_id=quiz_id))
+
+        if quiz.get('mode') == 'educational' and quiz.get('question_phase', 'answering') == 'explanation':
+            return redirect(url_for('student_explanation', quiz_id=quiz_id))
+
         if session.get('last_answered_q') == teacher_q_idx:
+            if quiz.get('mode') == 'educational' and quiz.get('question_phase', 'answering') == 'explanation':
+                return redirect(url_for('student_explanation', quiz_id=quiz_id))
+            set_wait_message(WAIT_ANSWER_TITLE, WAIT_ANSWER_SUBTITLE)
             return redirect(url_for('student_wait_next', quiz_id=quiz_id))
 
-        if quiz.get('mode') == 'timed' and time.time() >= quiz.get('question_started_at', 0) + int(quiz.get('time_limit_seconds', 30)):
+        if quiz.get('mode') == 'timed' and remaining_seconds is not None and remaining_seconds <= 0:
             session['last_answered_q'] = teacher_q_idx
+            set_timeout_wait_message(quiz, teacher_q_idx)
             return redirect(url_for('student_wait_next', quiz_id=quiz_id))
 
         user_choice = request.form.get('answer')
@@ -734,21 +780,62 @@ def student_question(quiz_id):
                     save_data(db)
             except (TypeError, ValueError):
                 pass
-        session['last_answered_q'] = teacher_q_idx
 
-        if quiz.get('mode') == 'educational' and selected_answer is not None:
-            return render_template(
-                'explanation.html', quiz=quiz, question=current_question, quiz_id=quiz_id,
-                q_num=teacher_q_idx + 1, total_q=len(questions),
-                selected_answer=selected_answer,
-                is_correct=is_correct,
-                correct_answer=current_question['options'][current_question['correct']]
-            )
+        session['last_answered_q'] = teacher_q_idx
+        session['last_selected_answer'] = selected_answer
+        session['last_is_correct'] = is_correct
+
+        if quiz.get('mode') == 'educational':
+            if quiz.get('question_phase', 'answering') == 'explanation':
+                return redirect(url_for('student_explanation', quiz_id=quiz_id))
+            set_wait_message(WAIT_ANSWER_TITLE, WAIT_ANSWER_SUBTITLE)
+            return redirect(url_for('student_wait_next', quiz_id=quiz_id))
+
+        set_wait_message(WAIT_ANSWER_TITLE, WAIT_ANSWER_SUBTITLE)
         return redirect(url_for('student_wait_next', quiz_id=quiz_id))
 
     return render_template("question.html", quiz=quiz, question=current_question,
                            q_num=teacher_q_idx + 1, total_q=len(questions),
                            quiz_id=quiz_id, remaining_seconds=remaining_seconds)
+
+
+@app.route("/q/<quiz_id>/explanation")
+def student_explanation(quiz_id):
+    db = load_data()
+    quiz = session_or_none(db, quiz_id)
+    if quiz is None:
+        return "<h1>Викторина не найдена!</h1>", 404
+
+    questions = quiz['questions']
+    teacher_q_idx = quiz['current_question_index']
+
+    if teacher_q_idx == -1:
+        return redirect(url_for('student_wait_next', quiz_id=quiz_id))
+    if teacher_q_idx >= len(questions):
+        return redirect(url_for('student_final', quiz_id=quiz_id))
+
+    if quiz.get('mode') == 'educational' and quiz.get('question_phase', 'answering') != 'explanation':
+        return redirect(url_for('student_wait_next', quiz_id=quiz_id))
+
+    session['current_q_index'] = teacher_q_idx
+    current_question = questions[teacher_q_idx]
+
+    selected_answer = session.get('last_selected_answer')
+    is_correct = session.get('last_is_correct', False)
+    if session.get('last_answered_q') != teacher_q_idx:
+        is_correct = False
+    if selected_answer is None:
+        selected_answer = '—'
+
+    correct_answer = current_question['options'][current_question['correct']]
+
+    return render_template(
+        'explanation.html', quiz=quiz, question=current_question, quiz_id=quiz_id,
+        q_num=teacher_q_idx + 1, total_q=len(questions),
+        selected_answer=selected_answer,
+        is_correct=is_correct,
+        correct_answer=correct_answer
+    )
 
 
 @app.route("/q/<quiz_id>/wait")
@@ -758,14 +845,42 @@ def student_wait_next(quiz_id):
     if quiz is None:
         return "<h1>Викторина не найдена!</h1>", 404
 
-    if quiz['current_question_index'] >= len(quiz['questions']):
+    questions = quiz.get('questions') or []
+    current_q = quiz.get('current_question_index', -1)
+
+    if current_q >= len(questions):
         return redirect(url_for('student_final', quiz_id=quiz_id))
 
-    if quiz['current_question_index'] != session.get('current_q_index', -1):
+    session_q_idx = session.get('current_q_index', -1)
+
+    if (quiz.get('mode') == 'timed' and 0 <= current_q < len(questions)
+            and session_q_idx == current_q
+            and session.get('last_answered_q') != current_q):
+        started_at = quiz.get('question_started_at')
+        if started_at is not None and quiz.get('question_started_index') == current_q:
+            try:
+                limit = int(quiz.get('time_limit_seconds', 30))
+            except (TypeError, ValueError):
+                limit = 30
+            remaining = max(0, int((started_at + limit) - time.time() + 0.999))
+            if remaining <= 0:
+                session['last_answered_q'] = current_q
+                set_timeout_wait_message(quiz, current_q)
+
+    if current_q != session_q_idx:
         return redirect(url_for('student_question', quiz_id=quiz_id))
 
+    if (quiz.get('mode') == 'educational'
+            and quiz.get('question_phase', 'answering') == 'explanation'
+            and current_q == session_q_idx):
+        return redirect(url_for('student_explanation', quiz_id=quiz_id))
+
+    wait_title = session.get('wait_title') or WAIT_DEFAULT_TITLE
+    wait_subtitle = session.get('wait_subtitle') or WAIT_DEFAULT_SUBTITLE
+
     return render_template("wait.html", quiz_id=quiz_id,
-                           current_q_idx=session.get('current_q_index', -1), quiz=quiz)
+                           current_q_idx=session_q_idx, quiz=quiz,
+                           wait_title=wait_title, wait_subtitle=wait_subtitle)
 
 
 @app.route("/api/status/<quiz_id>")
@@ -791,7 +906,9 @@ def get_quiz_status(quiz_id):
         "players": quiz['connected_players'],
         "stats": current_stats,
         "remaining_seconds": remaining_seconds,
-        "time_limit_seconds": quiz.get('time_limit_seconds', 30) if quiz.get('mode') == 'timed' else None
+        "time_limit_seconds": quiz.get('time_limit_seconds', 30) if quiz.get('mode') == 'timed' else None,
+        "mode": quiz.get('mode'),
+        "question_phase": quiz.get('question_phase', 'answering')
     })
 
 
@@ -831,10 +948,21 @@ def teacher_panel(quiz_id):
 
     current_q = quiz['current_question_index']
     total_q = len(quiz['questions'])
+    mode = quiz.get('mode')
+    phase = quiz.get('question_phase', 'answering')
 
     if request.method == "POST":
+        # В educational-режиме на фазе сбора ответов кнопка показывает объяснение,
+        # но не переводит на следующий вопрос.
+        if current_q >= 0 and mode == 'educational' and phase == 'answering':
+            db[quiz_id]['question_phase'] = 'explanation'
+            save_data(db)
+            return redirect(url_for('teacher_panel', quiz_id=quiz_id))
+
         if current_q < total_q - 1:
             db[quiz_id]['current_question_index'] += 1
+            if db[quiz_id].get('mode') == 'educational':
+                db[quiz_id]['question_phase'] = 'answering'
             if db[quiz_id].get('mode') == 'timed':
                 db[quiz_id]['question_started_at'] = time.time()
                 db[quiz_id]['question_started_index'] = db[quiz_id]['current_question_index']
@@ -854,8 +982,23 @@ def teacher_panel(quiz_id):
         return render_template("results.html", quiz=quiz, quiz_id=quiz_id,
                                sorted_results=sorted_results, student_view=False)
 
+    if current_q == -1:
+        primary_button_text = "ЗАПУСТИТЬ ВИКТОРИНУ"
+    elif mode == 'educational':
+        if quiz.get('question_phase', 'answering') == 'answering':
+            primary_button_text = "Показать объяснение"
+        else:
+            primary_button_text = "Следующий вопрос" if current_q < total_q - 1 else "Завершить викторину"
+    else:
+        primary_button_text = (
+            "ПЕРЕЙТИ НА СЛЕДУЮЩИЙ ВОПРОС"
+            if current_q < total_q - 1
+            else "ЗАВЕРШИТЬ ВИКТОРИНУ И ПОКАЗАТЬ РЕЗУЛЬТАТЫ"
+        )
+
     return render_template("teacher.html", quiz=quiz, current_q=current_q,
-                           total_q=total_q, quiz_id=quiz_id)
+                           total_q=total_q, quiz_id=quiz_id,
+                           primary_button_text=primary_button_text)
 
 
 def get_lan_ip():
