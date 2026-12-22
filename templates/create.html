@@ -197,7 +197,6 @@
                 <input type="text" name="question_text_${number}" placeholder="Напишите ваш вопрос..." value="${escapeAttr(saved.text || '')}" required>
             </div>
             <label class="image-upload">
-                <span></span>
                 <span class="image-upload-label">${saved.image ? 'Фото загружено' : 'Загрузить изображение'}</span>
                 <input type="file" name="q_image_${number}" accept="image/*">
             </label>
@@ -206,7 +205,6 @@
                 <label>Объяснение:</label>
                 <textarea class="explanation-textarea" name="q_explanation_${number}" placeholder="Почему этот ответ правильный?">${escapeAttr(saved.explanation || '')}</textarea>
                 <label class="image-upload" style="margin-top: 10px;">
-                    <span></span>
                     <span class="image-upload-label">${saved.explanation_image ? 'Картинка к объяснению' : 'Картинка к объяснению (необязательно)'}</span>
                     <input type="file" name="q_explanation_image_${number}" accept="image/*">
                 </label>
