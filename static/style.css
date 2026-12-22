@@ -1742,3 +1742,57 @@ body.teacher-page .main-wrapper {
     border-color: var(--accent, #2563EB) !important;
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent, #2563EB) 20%, transparent) !important;
 }
+/* ==========================================================================
+   TEACHER — CODE PANEL (THEME-AWARE)
+   ========================================================================== */
+.code-panel {
+    background: var(--surface, #FFFFFF);
+    border: 2px dashed var(--border-strong, #CBD5E1);
+    border-radius: var(--radius-lg, 10px);
+    padding: 12px 16px;
+    margin: 12px auto 14px auto;
+    max-width: 420px;
+    text-align: center;
+    color: var(--text, #0F172A);
+    transition: background 0.2s, color 0.2s;
+}
+.code-panel-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-secondary, #475569);
+    letter-spacing: 0.04em;
+}
+.code-panel-code {
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: 10px;
+    line-height: 1.2;
+    color: var(--accent, #2563EB);
+    margin: 2px 0 4px 0;
+}
+.code-panel-hint {
+    font-size: 12px;
+    color: var(--text-muted, #94A3B8);
+}
+.code-panel-hint strong {
+    color: var(--text-secondary, #475569);
+    font-weight: 600;
+}
+
+@media (max-width: 480px) {
+    .code-panel-code {
+        font-size: 32px;
+        letter-spacing: 8px;
+    }
+}
+/* ==========================================================================
+   START PAGE — THEME-AWARE TEXT
+   ========================================================================== */
+body.theme-industrial .main-wrapper,
+body.theme-dark-modern .main-wrapper,
+body.theme-neon .main-wrapper,
+body.theme-circus .main-wrapper,
+body.theme-retro .main-wrapper {
+    color: var(--text);
+}
