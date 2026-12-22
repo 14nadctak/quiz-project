@@ -12,11 +12,20 @@
                 .then(data => {
                     if (data.current_question_index >= data.total_questions) {
                         window.location.href = '/q/{{ quiz_id }}/final';
+                        return;
                     }
-                    else if (data.current_question_index != {{ q_num - 1 }}) {
+
+                    if (data.current_question_index != {{ q_num - 1 }}) {
                         window.location.href = '/q/{{ quiz_id }}/question';
+                        return;
                     }
-                    else if (data.remaining_seconds !== null && data.remaining_seconds !== undefined) {
+
+                    if (data.mode === 'educational' && data.question_phase === 'explanation') {
+                        window.location.href = '/q/{{ quiz_id }}/explanation';
+                        return;
+                    }
+
+                    if (data.remaining_seconds !== null && data.remaining_seconds !== undefined) {
                         const timer = document.getElementById('question-timer');
                         if (timer) timer.textContent = 'Осталось: ' + data.remaining_seconds + ' сек.';
                         if (data.remaining_seconds <= 0) {
@@ -30,7 +39,7 @@
 </head>
 <body class="theme-{{ quiz.theme }} quiz-page" {% if quiz.theme == 'neon' %}style="--neon-accent: {{ quiz.neon_color }};"{% endif %}>
     <div class="main-wrapper">
-        
+
         <!-- Плашка игрока -->
         <div class="player-stats-bar">
             <span>{{ session.get('username') }}</span>
