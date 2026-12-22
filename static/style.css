@@ -1796,3 +1796,51 @@ body.theme-circus .main-wrapper,
 body.theme-retro .main-wrapper {
     color: var(--text);
 }
+/* ==========================================================================
+   TEACHER — LAUNCH TOAST (THEME-AWARE, FIXED, AUTO-HIDE)
+   ========================================================================== */
+.launch-toast {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    background: var(--surface, #FFFFFF);
+    color: var(--text, #0F172A);
+    border: 1px solid var(--border-strong, #CBD5E1);
+    border-radius: var(--radius, 6px);
+    padding: 9px 18px;
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    white-space: nowrap;
+    max-width: calc(100% - 32px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.launch-toast strong {
+    color: var(--accent, #2563EB);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+.launch-toast.hide {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-8px);
+    pointer-events: none;
+}
+
+@media (max-width: 600px) {
+    .launch-toast {
+        top: 8px;
+        left: 8px;
+        right: 8px;
+        transform: none;
+        max-width: none;
+        text-align: center;
+        white-space: normal;
+    }
+    .launch-toast.hide {
+        transform: translateY(-8px);
+    }
+}
