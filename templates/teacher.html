@@ -42,7 +42,6 @@
             </div>
           {% endif %}
         {% endwith %}
-
         <!-- Верхний баннер -->
         <div class="block-orange">
             <h1 class="quiz-title-display" style="margin-top: 0;">{{ quiz.title }} — Панель управления</h1>
@@ -99,7 +98,14 @@
                 </button>
             </form>
         </div>
-
+        <script>
+            setTimeout(() => {
+                document.querySelectorAll('.flash').forEach(f => {
+                    f.classList.add('hide');
+                    setTimeout(() => f.remove(), 400);
+                });
+            }, 5000);
+        </script>
     </div>
 </body>
 </html>
