@@ -1726,3 +1726,19 @@ body.teacher-page .main-wrapper {
         padding: 12px;
     }
 }
+/* ==========================================================================
+   CODE INPUT — READABLE ON ALL THEMES
+   ========================================================================== */
+.code-input {
+    background: var(--surface, #FFFFFF) !important;
+    color: var(--text, #0F172A) !important;
+    border: 1px solid var(--border-strong, #CBD5E1) !important;
+    caret-color: var(--accent, #2563EB);
+}
+.code-input::placeholder {
+    color: var(--text-muted, #94A3B8) !important;
+}
+.code-input:focus {
+    border-color: var(--accent, #2563EB) !important;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent, #2563EB) 20%, transparent) !important;
+}
