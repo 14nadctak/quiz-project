@@ -3526,7 +3526,7 @@
     },
     "1398": {
         "title": "Индустриал",
-        "current_question_index": -1,
+        "current_question_index": 0,
         "theme": "industrial",
         "neon_color": "#00ffff",
         "mode": "educational",
