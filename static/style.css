@@ -518,7 +518,7 @@ body.theme-industrial {
     --accent-soft: rgba(217, 119, 6, 0.10);
     color-scheme: dark;
     color: var(--text);
-    background-color: #7a6f63; /* цементный раствор — тёплый серо-бежевый */
+    background-color: none; /* цементный раствор — тёплый серо-бежевый */
     background-image: none
 }
 body.theme-industrial .block-orange,
@@ -1605,13 +1605,11 @@ body.theme-industrial::before {
     z-index: 0;
     pointer-events: none;
     background-color: #7a6f63;
-    height: 100lvh;
     background-image:
-        linear-gradient(180deg, rgba(12, 14, 16, 0.55) 0%, rgba(12, 14, 16, 0.68) 60%, rgba(12, 14, 16, 0.78) 100%),
-        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='80' viewBox='0 0 160 80'><rect width='160' height='80' fill='%237a6f63'/><g stroke='%237a6f63' stroke-width='0'><rect x='0' y='0' width='76' height='36' fill='%238c4632'/><rect x='80' y='0' width='76' height='36' fill='%239c4f37'/><rect x='40' y='40' width='76' height='36' fill='%237a3d2b'/><rect x='0' y='40' width='36' height='36' fill='%239c4f37'/><rect x='120' y='40' width='40' height='36' fill='%238c4632'/></g><g stroke='%236b4a3a' stroke-width='0.8' opacity='0.55'><path d='M18 8 L30 22 L26 34' fill='none'/><path d='M104 12 L120 20 L116 32' fill='none'/><path d='M58 46 L72 58 L68 70' fill='none'/><path d='M132 50 L144 60' fill='none'/></g><g fill='%23241c18' opacity='0.35'><polygon points='6,60 22,54 30,66 14,72'/><polygon points='96,6 110,2 114,12 100,14'/></g></svg>");
-    background-size: 100% 100%, 160px 80px;
-    background-repeat: no-repeat, repeat;
-    background-position: 0 0, 0 0;
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='80' viewBox='0 0 160 80'><rect width='160' height='80' fill='%237a6f63'/><g stroke='%237a6f63' stroke-width='0'><rect x='0' y='0' width='76' height='36' fill='%238c4632'/><rect x='80' y='0' width='76' height='36' fill='%238c4632'/><rect x='40' y='40' width='76' height='36' fill='%238c4632'/><rect x='0' y='40' width='36' height='36' fill='%238c4632'/><rect x='120' y='40' width='40' height='36' fill='%238c4632'/></g><g stroke='%236b4a3a' stroke-width='0.8' opacity='0.55'><path d='M18 8 L30 22 L26 34' fill='none'/><path d='M104 12 L120 20 L116 32' fill='none'/><path d='M58 46 L72 58 L68 70' fill='none'/><path d='M132 50 L144 60' fill='none'/></g></svg>");
+    background-size: 160px 80px;
+    background-repeat: repeat;
+    background-position: 0 0;
 }
 body.theme-industrial > * {
     position: relative;
