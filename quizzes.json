@@ -3422,5 +3422,74 @@
         },
         "host": "admin",
         "code": "3701"
+    },
+    "4769": {
+        "title": "Ёд",
+        "current_question_index": -1,
+        "theme": "neon",
+        "neon_color": "#ff00ff",
+        "mode": "timed",
+        "time_limit_seconds": 10,
+        "question_phase": "answering",
+        "question_started_at": null,
+        "question_started_index": null,
+        "questions": [
+            {
+                "id": 1,
+                "text": "Дё",
+                "image": null,
+                "options": [
+                    "Д",
+                    "Ё"
+                ],
+                "correct": 0,
+                "explanation": "",
+                "explanation_image": null,
+                "stats": [
+                    0,
+                    0
+                ]
+            },
+            {
+                "id": 2,
+                "text": "Z",
+                "image": null,
+                "options": [
+                    "Наших",
+                    "Ваших",
+                    "Ихний",
+                    "Ихних"
+                ],
+                "correct": 0,
+                "explanation": "",
+                "explanation_image": null,
+                "stats": [
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            },
+            {
+                "id": 3,
+                "text": "Ё",
+                "image": null,
+                "options": [
+                    "Йо",
+                    "О"
+                ],
+                "correct": 0,
+                "explanation": "",
+                "explanation_image": null,
+                "stats": [
+                    0,
+                    0
+                ]
+            }
+        ],
+        "connected_players": [],
+        "results": {},
+        "host": "admin",
+        "code": "4769"
     }
 }
