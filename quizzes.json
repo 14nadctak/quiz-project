@@ -3556,8 +3556,12 @@
                 ]
             }
         ],
-        "connected_players": [],
-        "results": {},
+        "connected_players": [
+            "Амега"
+        ],
+        "results": {
+            "Амега": 0
+        },
         "host": "admin",
         "code": "1398"
     }
