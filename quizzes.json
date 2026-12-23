@@ -3391,7 +3391,7 @@
                 "explanation": "",
                 "explanation_image": null,
                 "stats": [
-                    0,
+                    1,
                     0,
                     0,
                     0
@@ -3418,7 +3418,7 @@
             "ads"
         ],
         "results": {
-            "ads": 0
+            "ads": 1
         },
         "host": "admin",
         "code": "3701"
