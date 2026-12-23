@@ -3352,14 +3352,14 @@
     },
     "3701": {
         "title": "Ёд",
-        "current_question_index": 0,
+        "current_question_index": 1,
         "theme": "neon",
         "neon_color": "#ff00ff",
         "mode": "timed",
         "time_limit_seconds": 10,
         "question_phase": "answering",
-        "question_started_at": 1798056343.7388673,
-        "question_started_index": 0,
+        "question_started_at": 1798056366.7141814,
+        "question_started_index": 1,
         "questions": [
             {
                 "id": 1,
