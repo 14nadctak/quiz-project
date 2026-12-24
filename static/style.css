@@ -1615,3 +1615,47 @@ body.theme-retro .main-wrapper {
     transform: translateY(-8px);
     pointer-events: none;
 }
+/* ==========================================================================
+   THEME NEON — NEON BORDERS ON CARDS & BUTTONS
+   ========================================================================== */
+body.theme-neon .block-orange,
+body.theme-neon .block-green,
+body.theme-neon .block-blue,
+body.theme-neon .success-panel,
+body.theme-neon .question-block {
+    border: 1px solid var(--neon-accent, #22D3EE) !important;
+    box-shadow:
+        0 0 0 1px color-mix(in srgb, var(--neon-accent, #22D3EE) 35%, transparent),
+        0 0 18px color-mix(in srgb, var(--neon-accent, #22D3EE) 28%, transparent),
+        inset 0 0 22px color-mix(in srgb, var(--neon-accent, #22D3EE) 8%, transparent) !important;
+}
+
+body.theme-neon .btn-submit {
+    border: 1px solid var(--neon-accent, #22D3EE) !important;
+    color: var(--neon-accent, #22D3EE) !important;
+    background: #111827 !important;
+    box-shadow:
+        0 0 0 1px color-mix(in srgb, var(--neon-accent, #22D3EE) 35%, transparent),
+        0 0 14px color-mix(in srgb, var(--neon-accent, #22D3EE) 30%, transparent) !important;
+    transition: box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+body.theme-neon .btn-submit:hover {
+    background: color-mix(in srgb, var(--neon-accent, #22D3EE) 14%, #111827) !important;
+    box-shadow:
+        0 0 0 1px var(--neon-accent, #22D3EE),
+        0 0 22px color-mix(in srgb, var(--neon-accent, #22D3EE) 45%, transparent) !important;
+}
+
+body.theme-neon .btn-answer-option {
+    border: 1px solid color-mix(in srgb, var(--neon-accent, #22D3EE) 55%, #374151) !important;
+    box-shadow:
+        0 0 10px color-mix(in srgb, var(--neon-accent, #22D3EE) 18%, transparent) !important;
+}
+body.theme-neon .btn-answer-option:hover {
+    border-color: var(--neon-accent, #22D3EE) !important;
+    background: color-mix(in srgb, var(--neon-accent, #22D3EE) 12%, #111827) !important;
+    color: var(--neon-accent, #22D3EE) !important;
+    box-shadow:
+        0 0 0 1px var(--neon-accent, #22D3EE),
+        0 0 18px color-mix(in srgb, var(--neon-accent, #22D3EE) 35%, transparent) !important;
+}
