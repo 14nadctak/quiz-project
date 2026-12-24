@@ -3280,7 +3280,7 @@
     },
     "6764": {
         "title": "4",
-        "current_question_index": -1,
+        "current_question_index": 0,
         "theme": "dark-modern",
         "neon_color": "#00ffff",
         "mode": "classic",
