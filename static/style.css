@@ -250,8 +250,6 @@ body.theme-modern::after {
     0%, 100% { transform: translate(0, 0) scale(1); }
     50%      { transform: translate(6px, -4px) scale(1.008); }
 }
-
-/* Глобальные стили для страниц create/pool */
 body.theme-modern .block-orange,
 body.theme-modern .block-green,
 body.theme-modern .block-blue,
@@ -502,7 +500,7 @@ body.theme-neon h1, body.theme-neon h2, body.theme-neon h3,
 body.theme-neon .quiz-title-display { color: #F8FAFC !important; }
 
 /* ==========================================================================
-   11. 🏭 THEME: INDUSTRIAL (завод восстановлен)
+   11. 🏭 THEME: INDUSTRIAL
    ========================================================================== */
 body.theme-industrial {
     --bg: #1E2429;
@@ -518,8 +516,10 @@ body.theme-industrial {
     --accent-soft: rgba(217, 119, 6, 0.10);
     color-scheme: dark;
     color: var(--text);
-    background-color: none; /* цементный раствор — тёплый серо-бежевый */
-    background-image: none
+    background-color: transparent;
+    background-image: none;
+    min-height: 100dvh;
+    position: relative;
 }
 body.theme-industrial .block-orange,
 body.theme-industrial .block-green,
@@ -578,7 +578,7 @@ body.theme-industrial h1, body.theme-industrial h2, body.theme-industrial h3 {
     color: #EEF2F5 !important;
 }
 
-/* Панорама завода — полный 17-слойный фон */
+/* Панорама завода — 17-слойный фон */
 body.theme-industrial .main-wrapper::before,
 body.theme-industrial .creator-wrapper::before {
     content: '';
@@ -947,41 +947,23 @@ body.theme-neon .answer-item {
 .lobby-status { color: var(--success); }
 
 /* ==========================================================================
-   16. AUTH SCENE — ЦЕНТРИРОВАНИЕ, БЕЗ ПРОКРУТКИ
+   16. AUTH SCENE
    ========================================================================== */
-@media (max-width: 768px) {
-    #auth-scene {
-        height: 100dvh;           /* динамическая высота под адресную строку */
-        overflow-y: auto;         /* разрешаем скролл, если не влезло */
-        align-items: flex-start;  /* прижимаем к верху */
-        padding: 24px 16px;       /* отступы, чтобы не липло к краям */
-    }
-    .auth-container {
-        align-items: flex-start;
-        min-height: auto;
-        padding-top: 8px;
-    }
-}
-
 .auth-container {
     display: flex;
     align-items: center;
     justify-content: center;
     width: 100%;
     max-width: 1100px;
-    /* Убрали min-height, чтобы контейнер четко вставал по центру экрана */
 }
-
 .join-wrapper {
     position: relative;
     width: 100%;
     display: flex;
-    align-items: center; /* Карточки центрируются по вертикали */
+    align-items: center;
     justify-content: center;
     gap: 280px;
 }
-
-/* Канаты — точно по размеру контейнера, нижний слой (z=1) */
 .join-links {
     position: absolute;
     inset: 0;
@@ -991,30 +973,9 @@ body.theme-neon .answer-item {
     pointer-events: none;
     overflow: visible;
 }
-
-/* Мягкие песочные канаты */
-.rope-contour {
-    stroke: #9A7B4F;
-    stroke-width: 8px;
-    fill: none;
-    stroke-linecap: round;
-}
-.rope-base {
-    stroke: #C9A87C;
-    stroke-width: 6px;
-    fill: none;
-    stroke-linecap: round;
-}
-.rope-texture {
-    stroke: #B08D5B;
-    stroke-width: 6px;
-    fill: none;
-    stroke-linecap: butt;
-    stroke-dasharray: 3 8;
-    opacity: 0.5;
-}
-
-/* Заклёпки — средний слой (z=2) */
+.rope-contour { stroke: #9A7B4F; stroke-width: 8px; fill: none; stroke-linecap: round; }
+.rope-base    { stroke: #C9A87C; stroke-width: 6px; fill: none; stroke-linecap: round; }
+.rope-texture { stroke: #B08D5B; stroke-width: 6px; fill: none; stroke-linecap: butt; stroke-dasharray: 3 8; opacity: 0.5; }
 .rope-rivet {
     position: absolute;
     width: 16px;
@@ -1030,7 +991,6 @@ body.theme-neon .answer-item {
     transform: translate(-50%, -50%);
     pointer-events: none;
 }
-/* Карточки — верхний слой (z=3) */
 .join-card,
 .join-card-second {
     position: relative;
@@ -1049,11 +1009,10 @@ body.theme-neon .answer-item {
     color: var(--text);
 }
 .join-card { width: 340px; }
-.join-card-second { width: 400px; }
+.join-card-second { width: 400px; min-height: 420px; }
 
 .inner-form { width: 100%; }
 #auth-scene form { width: 100%; display: block; }
-
 #auth-scene input[type="text"],
 #auth-scene input[type="password"] {
     width: 100% !important;
@@ -1078,7 +1037,6 @@ body.theme-neon .answer-item {
     font-weight: 600;
     padding: 10px !important;
 }
-
 #auth-scene .btn-submit {
     width: 100% !important;
     box-sizing: border-box !important;
@@ -1095,7 +1053,6 @@ body.theme-neon .answer-item {
     background: #1D4ED8 !important;
     border-color: #1D4ED8 !important;
 }
-
 #auth-scene .btn-light {
     background: transparent !important;
     color: #2563EB !important;
@@ -1105,10 +1062,7 @@ body.theme-neon .answer-item {
     font-size: 14px;
     font-weight: 500;
 }
-#auth-scene .btn-light:hover {
-    background: #EFF6FF !important;
-    border-color: #93C5FD !important;
-}
+#auth-scene .btn-light:hover { background: #EFF6FF !important; border-color: #93C5FD !important; }
 #auth-scene .btn-gray {
     background: transparent !important;
     color: #475569 !important;
@@ -1118,15 +1072,8 @@ body.theme-neon .answer-item {
     font-size: 14px;
     font-weight: 500;
 }
-#auth-scene .btn-gray:hover {
-    background: #F1F5F9 !important;
-    color: #0F172A !important;
-}
-
-#auth-scene .role-switcher {
-    background: #F1F5F9 !important;
-    border: 1px solid #E2E8F0 !important;
-}
+#auth-scene .btn-gray:hover { background: #F1F5F9 !important; color: #0F172A !important; }
+#auth-scene .role-switcher { background: #F1F5F9 !important; border: 1px solid #E2E8F0 !important; }
 #auth-scene .role-btn {
     color: #475569 !important;
     background: transparent !important;
@@ -1142,7 +1089,6 @@ body.theme-neon .answer-item {
     border-color: #E2E8F0 !important;
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05) !important;
 }
-
 #auth-scene .role-badge {
     padding: 2px 8px;
     border-radius: var(--radius-sm);
@@ -1159,7 +1105,6 @@ body.theme-neon .answer-item {
     color: #1E40AF !important;
     border: 1px solid #BFDBFE !important;
 }
-
 .inner-form .menu-buttons {
     display: flex;
     flex-direction: column;
@@ -1178,40 +1123,9 @@ body.theme-neon .answer-item {
 }
 
 /* ==========================================================================
-   17. АДАПТИВ
-   ========================================================================== */
-@media (max-width: 768px) {        
-    .join-wrapper {
-        flex-direction: column;
-        gap: 48px;
-        min-height: auto;
-    }
-    .join-card, .join-card-second {
-        width: 100%;
-        max-width: 400px;
-    }
-}                                   
-
-/* ==========================================================================
-   МОБИЛКА / ПЛАНШЕТ
+   17. АДАПТИВ (базовый)
    ========================================================================== */
 @media (max-width: 900px) {
-    #auth-scene {
-        display: block !important;
-        overflow-y: auto !important;
-        overflow-x: hidden !important;
-        height: 100dvh !important;
-        max-height: 100dvh !important;
-        padding: 16px !important;
-    }
-    .auth-container {
-        display: block !important;
-        width: 100% !important;
-        max-width: 420px !important;
-        margin: 0 auto !important;
-        padding: 0 !important;
-        min-height: 0 !important;
-    }
     .join-wrapper {
         display: block !important;
         position: relative !important;
@@ -1226,19 +1140,128 @@ body.theme-neon .answer-item {
         width: 100% !important;
         max-width: 100% !important;
         margin: 0 0 32px 0 !important;
+        padding: 20px !important;
     }
     .join-card-second {
         margin-bottom: 0 !important;
+        min-height: 400px;
     }
     .inner-form,
-    #auth-scene form {
-        width: 100% !important;
+    #auth-scene form { width: 100% !important; }
+    .join-links { display: block; z-index: 1; pointer-events: none; }
+    .join-card, .join-card-second { z-index: 3; }
+    .rope-contour { stroke-width: 12px; }
+    .rope-base    { stroke-width: 9px; }
+    .rope-texture { stroke-width: 9px; }
+    body.theme-modern::before {
+        inset: auto 0 0 0;
+        height: 38vh;
+        background-size:
+            auto, auto, auto, auto, auto,
+            220px 88px, 200px 80px,
+            90px 82px, 130px 116px, 160px 145px;
+        background-position:
+            8% 30%, 92% 40%, 60% 20%, 20% 70%, 45% 50%,
+            15% 65%, 75% 60%,
+            40% 85%, 85% 75%, 10% 80%;
+        opacity: 0.9;
+    }
+    body.theme-modern::after { top: auto; bottom: 0; height: 38vh; opacity: 0.4; }
+    body.theme-industrial .main-wrapper::before,
+    body.theme-industrial .main-wrapper::after,
+    body.theme-industrial .creator-wrapper::before,
+    body.theme-industrial .creator-wrapper::after {
+        display: none !important;
+        animation: none !important;
     }
 }
-/* ==========================================================================
-   POOL PAGE FIXES
-   ========================================================================== */
+@media (max-width: 600px) {
+    .join-card-second { min-height: 380px; }
+    body.theme-modern::before {
+        height: 32vh;
+        background-size:
+            auto, auto, auto, auto, auto,
+            180px 72px, 160px 64px,
+            70px 64px, 100px 90px, 120px 110px;
+    }
+    body.theme-modern::after { height: 32vh; }
+    .account-banner {
+        top: 8px;
+        left: 8px;
+        right: 8px;
+        transform: none;
+        max-width: none;
+        text-align: center;
+    }
+    .account-banner.hide { transform: translateY(-8px); }
+    .launch-toast {
+        top: 8px;
+        left: 8px;
+        right: 8px;
+        transform: none;
+        max-width: none;
+        text-align: center;
+        white-space: normal;
+    }
+    .launch-toast.hide { transform: translateY(-8px); }
+}
 
+/* ==========================================================================
+   18. AUTH SCENE — NO SCROLL ON MAIN PAGE
+   ========================================================================== */
+body:has(#auth-scene) {
+    overflow: hidden;
+    height: 100vh;
+    height: 100lvh;
+    min-height: 0;
+    padding: 0;
+    align-items: stretch;
+}
+#auth-scene {
+    width: 100%;
+    height: 100vh;
+    height: 100lvh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    box-sizing: border-box;
+}
+@media (max-width: 900px) {
+    body:has(#auth-scene) {
+        overflow: hidden;
+        height: 100vh;
+        height: 100lvh;
+        min-height: 0;
+        padding: 0;
+    }
+    #auth-scene {
+        display: flex !important;
+        overflow: hidden !important;
+        height: 100vh !important;
+        height: 100lvh !important;
+        max-height: 100vh !important;
+        max-height: 100lvh !important;
+        padding: 32px 16px 16px !important;
+        align-items: flex-start !important;
+    }
+    .auth-container {
+        display: flex !important;
+        align-items: flex-start !important;
+        justify-content: center !important;
+        width: 100% !important;
+        max-width: 420px !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+        min-height: 0 !important;
+        height: auto !important;
+    }
+}
+
+/* ==========================================================================
+   19. POOL PAGE
+   ========================================================================== */
 .custom-file-upload {
     display: inline-flex;
     align-items: center;
@@ -1255,16 +1278,10 @@ body.theme-neon .answer-item {
     box-sizing: border-box;
     transition: border-color 0.15s, color 0.15s;
 }
-.custom-file-upload:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-}
+.custom-file-upload:hover { border-color: var(--accent); color: var(--accent); }
 .custom-file-upload input[type="file"] { display: none; }
-.custom-file-upload .file-name {
-    color: var(--text-muted);
-    font-weight: 400;
-    font-size: 13px;
-}
+.custom-file-upload .file-name { color: var(--text-muted); font-weight: 400; font-size: 13px; }
+
 .pool-nav a {
     display: inline-block;
     padding: 8px 14px;
@@ -1277,11 +1294,8 @@ body.theme-neon .answer-item {
     border: 1px solid var(--border-strong);
     transition: border-color 0.15s, color 0.15s;
 }
-.pool-nav a:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-    text-decoration: none;
-}
+.pool-nav a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
 .account-banner {
     position: fixed;
     top: 16px;
@@ -1306,174 +1320,14 @@ body.theme-neon .answer-item {
     transform: translateX(-50%) translateY(-8px);
     pointer-events: none;
 }
-@media (max-width: 600px) {
-    .account-banner {
-        top: 8px;
-        left: 8px;
-        right: 8px;
-        transform: none;
-        max-width: none;
-        text-align: center;
-    }
-    .account-banner.hide {
-        transform: translateY(-8px);
-    }
-}
-/* ==========================================================================
-   THEME MODERN — MOBILE / TABLET ICEBERGS
-   ========================================================================== */
-@media (max-width: 900px) {
-    /* Слой с айсбергами: не весь экран, а нижняя полоса.
-       Айсберги остаются под карточками (z-index: 0), карточки выше (z-index: 1). */
-    body.theme-modern::before {
-        inset: auto 0 0 0;
-        height: 38vh;
-        background-size:
-            auto, auto, auto, auto, auto,
-            220px 88px, 200px 80px,
-            90px 82px, 130px 116px, 160px 145px;
-        background-position:
-            8% 30%, 92% 40%, 60% 20%, 20% 70%, 45% 50%,
-            15% 65%, 75% 60%,
-            40% 85%, 85% 75%, 10% 80%;
-        opacity: 0.9;
-    }
 
-    /* Снег тоже прижимаем к нижней полосе, чтобы не сыпался поверх карточек */
-    body.theme-modern::after {
-        top: auto;
-        bottom: 0;
-        height: 38vh;
-        opacity: 0.4;
-    }
-}
-
-@media (max-width: 600px) {
-    body.theme-modern::before {
-        height: 32vh;
-        background-size:
-            auto, auto, auto, auto, auto,
-            180px 72px, 160px 64px,
-            70px 64px, 100px 90px, 120px 110px;
-    }
-    body.theme-modern::after {
-        height: 32vh;
-    }
-}
 /* ==========================================================================
-   THEME INDUSTRIAL — HIDE FACTORY WINDOW ON MOBILE / TABLET
-   ========================================================================== */
-@media (max-width: 900px) {
-    body.theme-industrial .main-wrapper::before,
-    body.theme-industrial .main-wrapper::after,
-    body.theme-industrial .creator-wrapper::before,
-    body.theme-industrial .creator-wrapper::after {
-        display: none !important;
-        animation: none !important;
-    }
-}
-/* ==========================================================================
-   AUTH ROPES — VERTICAL ON MOBILE / TABLET
-   ========================================================================== */
-@media (max-width: 900px) {
-    /* SVG-слой канатов должен лежать под карточками, но быть видимым */
-    .join-links {
-        display: block;
-        z-index: 1;
-        pointer-events: none;
-    }
-    /* Карточки выше канатов */
-    .join-card,
-    .join-card-second {
-        z-index: 3;
-    }
-}
-/* ==========================================================================
-   AUTH ROPES — THICKER ON MOBILE / TABLET
-   ========================================================================== */
-@media (max-width: 900px) {
-    .rope-contour { stroke-width: 12px; }
-    .rope-base    { stroke-width: 9px; }
-    .rope-texture { stroke-width: 9px; }
-}
-/* ==========================================================================
-   AUTH SCENE — NO SCROLL ON MAIN PAGE
-   ========================================================================== */
-body:has(#auth-scene) {
-    overflow: hidden;
-    height: 100lvh;
-    min-height: 0;
-    padding: 0;
-    align-items: stretch;
-}
-
-#auth-scene {
-    width: 100%;
-    height: 100lvh;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-    box-sizing: border-box;
-}
-
-@media (max-width: 900px) {
-    body:has(#auth-scene) {
-        overflow: hidden;
-        height: 100lvh;
-        min-height: 0;
-        padding: 0;
-    }
-    #auth-scene {
-        display: flex !important;
-        overflow: hidden !important;
-        height: 100lvh !important;
-        max-height: 100lvh !important;
-        padding: 32px 16px 16px !important;
-        align-items: flex-start !important;
-    }
-    .auth-container {
-        display: flex !important;
-        align-items: flex-start !important;
-        justify-content: center !important;
-        width: 100% !important;
-        max-width: 420px !important;
-        margin: 0 auto !important;
-        padding: 0 !important;
-        min-height: 0 !important;
-        height: auto !important;
-    }
-    .join-card,
-    .join-card-second {
-        padding: 20px !important;
-    }
-}
-/* ==========================================================================
-   JOIN CARD SECOND — FIXED HEIGHT (NO JUMP ON TAB SWITCH)
-   ========================================================================== */
-.join-card-second {
-    min-height: 420px;
-}
-
-@media (max-width: 900px) {
-    .join-card-second {
-        min-height: 400px;
-    }
-}
-
-@media (max-width: 600px) {
-    .join-card-second {
-        min-height: 380px;
-    }
-}
-/* ==========================================================================
-   POOL PAGE — NAV BUTTONS 2x2 ON MOBILE / TABLET
+   20. NAV BUTTONS — 2x2 GRID ON MOBILE / TABLET (POOL + ADMIN)
    ========================================================================== */
 @media (max-width: 900px) {
     .pool-nav {
         display: grid !important;
-        grid-template-columns: repeat(2, 1fr) !important;
+        grid-template-columns: 1fr 1fr !important;
         gap: 8px !important;
         width: 100% !important;
     }
@@ -1490,21 +1344,20 @@ body:has(#auth-scene) {
         box-sizing: border-box !important;
         min-width: 0 !important;
     }
-}
-/* ==========================================================================
-   POOL PAGE — QUIZ ITEM ACTIONS IN ONE ROW ON MOBILE / TABLET
-   ========================================================================== */
-@media (max-width: 900px) {
+    .pool-nav a.nav-logout {
+        grid-column: 1 / -1 !important;
+        justify-self: center !important;
+        width: auto !important;
+        min-width: 140px !important;
+        max-width: 100% !important;
+    }
     .quiz-item {
         flex-direction: column !important;
         align-items: stretch !important;
         gap: 12px !important;
         padding: 14px 12px !important;
     }
-    .quiz-item-info {
-        min-width: 0 !important;
-        width: 100% !important;
-    }
+    .quiz-item-info { min-width: 0 !important; width: 100% !important; }
     .quiz-item-actions {
         display: flex !important;
         flex-direction: row !important;
@@ -1532,8 +1385,9 @@ body:has(#auth-scene) {
         box-sizing: border-box !important;
     }
 }
+
 /* ==========================================================================
-   CREATOR PAGE — SCROLL LOCK WHEN EMPTY
+   21. CREATOR PAGE — SCROLL LOCK WHEN EMPTY
    ========================================================================== */
 body.theme-modern:not(.creator-scrollable):has(#createQuizForm) {
     overflow: hidden;
@@ -1541,48 +1395,9 @@ body.theme-modern:not(.creator-scrollable):has(#createQuizForm) {
     min-height: 0;
     padding: 0;
 }
+
 /* ==========================================================================
-   ADMIN PAGE — NAV BUTTONS LAYOUT ON MOBILE / TABLET
-   ========================================================================== */
-@media (max-width: 900px) {
-    .pool-nav {
-        display: grid !important;
-        grid-template-columns: 1fr 1fr !important;
-        gap: 8px !important;
-        width: 100% !important;
-    }
-    .pool-nav a {
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        text-align: center !important;
-        padding: 10px 8px !important;
-        font-size: 13px !important;
-        white-space: normal !important;
-        word-break: break-word !important;
-        box-sizing: border-box !important;
-        min-width: 0 !important;
-    }
-    /* «Выйти» — на второй строке, по центру под первыми двумя */
-    .pool-nav a.nav-logout {
-        grid-column: 1 / -1 !important;
-        justify-self: center !important;
-        width: auto !important;
-        min-width: 140px !important;
-        max-width: 100% !important;
-    }
-}
-/* ==========================================================================
-   INDUSTRIAL — FIX BACKGROUND ON SCROLL (MOBILE)
-   ========================================================================== */
-html:has(body.theme-industrial) {
-    background-color: #7a6f63;
-}
-body.theme-industrial {
-    min-height: 100dvh;
-}
-/* ==========================================================================
-   IMAGE UPLOAD — DARK THEME HOVER FIX
+   22. IMAGE UPLOAD — DARK THEME HOVER FIX
    ========================================================================== */
 body.theme-dark-modern .image-upload:hover,
 body.theme-neon .image-upload:hover,
@@ -1591,13 +1406,13 @@ body.theme-industrial .image-upload:hover {
     border-color: var(--accent) !important;
     color: var(--text) !important;
 }
+
 /* ==========================================================================
-   INDUSTRIAL — FIXED BRICK BACKGROUND (WORKS ON MOBILE SCROLL)
+   23. INDUSTRIAL — FIXED BRICK BACKGROUND
    ========================================================================== */
 html:has(body.theme-industrial) {
     background-color: #7a6f63;
 }
-
 body.theme-industrial::before {
     content: '';
     position: absolute;
@@ -1612,74 +1427,15 @@ body.theme-industrial::before {
     background-repeat: repeat;
     background-position: 0 0;
 }
-
 body.theme-industrial > * {
     position: relative;
     z-index: 1;
 }
+
 /* ==========================================================================
-   QUIZ PAGES — NO UNNECESSARY SCROLL
-   ========================================================================== */
-html:has(body.quiz-page) {
-    height: 100vh;
-    height: 100lvh;
-    overflow: hidden;
-    margin: 0;
-    padding: 0;
-}
-
-body.quiz-page {
-    position: fixed;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 100vh;
-    height: 100lvh;
-    min-height: 0;
-    max-height: 100vh;
-    max-height: 100lvh;
-    overflow: hidden;
-    padding: 0;
-    margin: 0;
-    box-sizing: border-box;
-}
-
-body.quiz-page .main-wrapper {
-    width: 100%;
-    max-width: 720px;
-    max-height: 100vh;
-    max-height: 100lvh;
-    overflow-y: auto;
-    overflow-x: hidden;
-    margin: 0;
-    padding: 16px;
-    box-sizing: border-box;
-    -webkit-overflow-scrolling: touch;
-}
-
-@media (max-width: 600px) {
-    body.quiz-page .main-wrapper {
-        padding: 12px;
-    }
-}
-/* ==========================================================================
-   QUIZ PAGES — KILL IOS BOUNCE / OVERSCROLL
+   24. QUIZ / TEACHER PAGES — NO SCROLL, NO IOS BOUNCE
    ========================================================================== */
 html:has(body.quiz-page),
-body.quiz-page {
-    overscroll-behavior: none;
-    -webkit-overflow-scrolling: auto;
-}
-
-body.quiz-page .main-wrapper {
-    overscroll-behavior: contain;
-    -webkit-overflow-scrolling: touch;
-    touch-action: pan-y;
-}
-/* ==========================================================================
-   TEACHER PAGE — NO SCROLL, NO BOUNCE, NO FIXED-BODY BUG
-   ========================================================================== */
 html:has(body.teacher-page) {
     height: 100vh;
     height: 100lvh;
@@ -1688,8 +1444,11 @@ html:has(body.teacher-page) {
     margin: 0;
     padding: 0;
 }
-
+body.quiz-page,
 body.teacher-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     height: 100vh;
     height: 100lvh;
     min-height: 0;
@@ -1700,12 +1459,12 @@ body.teacher-page {
     padding: 0;
     margin: 0;
     box-sizing: border-box;
-    /* НЕ position: fixed — чтобы не конфликтовать с fixed-фонами тем */
-    display: flex;
-    align-items: center;
-    justify-content: center;
 }
-
+body.quiz-page {
+    position: fixed;
+    inset: 0;
+}
+body.quiz-page .main-wrapper,
 body.teacher-page .main-wrapper {
     width: 100%;
     max-width: 720px;
@@ -1720,14 +1479,15 @@ body.teacher-page .main-wrapper {
     padding: 16px;
     box-sizing: border-box;
 }
-
 @media (max-width: 600px) {
+    body.quiz-page .main-wrapper,
     body.teacher-page .main-wrapper {
         padding: 12px;
     }
 }
+
 /* ==========================================================================
-   CODE INPUT — READABLE ON ALL THEMES
+   25. CODE INPUT — READABLE ON ALL THEMES
    ========================================================================== */
 .code-input {
     background: var(--surface, #FFFFFF) !important;
@@ -1735,15 +1495,14 @@ body.teacher-page .main-wrapper {
     border: 1px solid var(--border-strong, #CBD5E1) !important;
     caret-color: var(--accent, #2563EB);
 }
-.code-input::placeholder {
-    color: var(--text-muted, #94A3B8) !important;
-}
+.code-input::placeholder { color: var(--text-muted, #94A3B8) !important; }
 .code-input:focus {
     border-color: var(--accent, #2563EB) !important;
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent, #2563EB) 20%, transparent) !important;
 }
+
 /* ==========================================================================
-   TEACHER — CODE PANEL (THEME-AWARE)
+   26. TEACHER — CODE PANEL
    ========================================================================== */
 .code-panel {
     background: var(--surface, #FFFFFF);
@@ -1771,23 +1530,14 @@ body.teacher-page .main-wrapper {
     color: var(--accent, #2563EB);
     margin: 2px 0 4px 0;
 }
-.code-panel-hint {
-    font-size: 12px;
-    color: var(--text-muted, #94A3B8);
-}
-.code-panel-hint strong {
-    color: var(--text-secondary, #475569);
-    font-weight: 600;
+.code-panel-hint { font-size: 12px; color: var(--text-muted, #94A3B8); }
+.code-panel-hint strong { color: var(--text-secondary, #475569); font-weight: 600; }
+@media (max-width: 480px) {
+    .code-panel-code { font-size: 32px; letter-spacing: 8px; }
 }
 
-@media (max-width: 480px) {
-    .code-panel-code {
-        font-size: 32px;
-        letter-spacing: 8px;
-    }
-}
 /* ==========================================================================
-   START PAGE — THEME-AWARE TEXT
+   27. START PAGE — THEME-AWARE TEXT
    ========================================================================== */
 body.theme-industrial .main-wrapper,
 body.theme-dark-modern .main-wrapper,
@@ -1796,8 +1546,9 @@ body.theme-circus .main-wrapper,
 body.theme-retro .main-wrapper {
     color: var(--text);
 }
+
 /* ==========================================================================
-   TEACHER — LAUNCH TOAST (THEME-AWARE, FIXED, AUTO-HIDE)
+   28. LAUNCH TOAST
    ========================================================================== */
 .launch-toast {
     position: fixed;
@@ -1830,22 +1581,8 @@ body.theme-retro .main-wrapper {
     pointer-events: none;
 }
 
-@media (max-width: 600px) {
-    .launch-toast {
-        top: 8px;
-        left: 8px;
-        right: 8px;
-        transform: none;
-        max-width: none;
-        text-align: center;
-        white-space: normal;
-    }
-    .launch-toast.hide {
-        transform: translateY(-8px);
-    }
-}
 /* ==========================================================================
-   FLASH MESSAGES — THEME-AWARE
+   29. FLASH MESSAGES — THEME-AWARE
    ========================================================================== */
 .flash {
     padding: 12px 16px;
