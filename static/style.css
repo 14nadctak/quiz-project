@@ -1659,3 +1659,29 @@ body.theme-neon .btn-answer-option:hover {
         0 0 0 1px var(--neon-accent, #22D3EE),
         0 0 18px color-mix(in srgb, var(--neon-accent, #22D3EE) 35%, transparent) !important;
 }
+/* ==========================================================================
+   GLOBAL — NO MICRO-SCROLL ON SHORT PAGES
+   ========================================================================== */
+html {
+    min-height: 100vh;
+    min-height: 100lvh;
+    overscroll-behavior: none;
+}
+body:not(.quiz-page):not(.teacher-page):not(:has(#auth-scene)) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    min-height: 100lvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: none;
+    box-sizing: border-box;
+}
+body:not(.quiz-page):not(.teacher-page):not(:has(#auth-scene)) .main-wrapper,
+body:not(.quiz-page):not(.teacher-page):not(:has(#auth-scene)) .creator-wrapper {
+    margin: auto 0;
+    width: 100%;
+    max-width: 720px;
+}
