@@ -1663,25 +1663,40 @@ body.theme-neon .btn-answer-option:hover {
    GLOBAL — NO MICRO-SCROLL ON SHORT PAGES
    ========================================================================== */
 html {
-    min-height: 100vh;
-    min-height: 100lvh;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
     overscroll-behavior: none;
 }
+
 body:not(.quiz-page):not(.teacher-page):not(:has(#auth-scene)) {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    justify-content: flex-start;
-    min-height: 100vh;
-    min-height: 100lvh;
-    overflow-y: auto;
-    overflow-x: hidden;
+    justify-content: center;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    max-height: 100vh;
+    max-height: 100dvh;
+    overflow: hidden;
     overscroll-behavior: none;
+    padding: 0;
+    margin: 0;
     box-sizing: border-box;
 }
+
 body:not(.quiz-page):not(.teacher-page):not(:has(#auth-scene)) .main-wrapper,
 body:not(.quiz-page):not(.teacher-page):not(:has(#auth-scene)) .creator-wrapper {
-    margin: auto 0;
     width: 100%;
     max-width: 720px;
+    max-height: 100vh;
+    max-height: 100dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+    margin: 0 auto;
+    padding: 24px 16px;
+    box-sizing: border-box;
 }
