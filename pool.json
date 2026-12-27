@@ -95,5 +95,16 @@
         "added_by": "admin",
         "added_at": "21.12.2026 19:48",
         "added_ts": 1797882503.8941853
+    },
+    "draft_admin": {
+        "title": "5",
+        "theme": "industrial",
+        "neon_color": "#00ffff",
+        "mode": "classic",
+        "time_limit_seconds": 30,
+        "questions": [],
+        "added_by": "admin",
+        "added_at": "27.12.2026 19:57",
+        "added_ts": 1798401443.6078963
     }
 }
