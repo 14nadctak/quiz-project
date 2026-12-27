@@ -23,11 +23,15 @@
 </head>
 <body class="theme-modern">
     <div class="main-wrapper">
-        
-        <div class="account-banner" id="account-banner">
-            Вы вошли как <strong>{{ user_login }}</strong>
-            {% if user_role == 'admin' %}(администратор){% else %}(ведущий){% endif %}
-        </div>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="flash-messages" id="flash-container">
+              {% for category, message in messages %}
+                <div class="flash {{ category }}">{{ message }}</div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
 
         <div class="block-orange">
             <div class="pool-top-bar">
@@ -106,11 +110,11 @@
 
     <script>
         setTimeout(() => {
-            const banner = document.getElementById('account-banner');
-            if (banner) {
-                banner.classList.add('hide');
-                setTimeout(() => banner.remove(), 400);
-            }
+            const flashes = document.querySelectorAll('.flash');
+            flashes.forEach(f => {
+                f.classList.add('hide');
+                setTimeout(() => f.remove(), 500);
+            });
         }, 4000);
     </script>
 </body>
