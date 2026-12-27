@@ -1325,15 +1325,6 @@ body:has(#auth-scene) {
    20. NAV BUTTONS — 2x2 GRID ON MOBILE / TABLET (POOL + ADMIN)
    ========================================================================== */
 @media (max-width: 900px) {
-    .pool-nav {
-    .quiz-item-actions > a.quiz-item-btn {
-        flex: 1 1 0 !important;
-        width: 0 !important;
-        min-width: 0 !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-    }
     .pool-nav a {
         display: flex !important;
         align-items: center !important;
@@ -1346,50 +1337,6 @@ body:has(#auth-scene) {
         word-break: break-word !important;
         box-sizing: border-box !important;
         min-width: 0 !important;
-    }
-    .pool-nav a.nav-logout {
-        grid-column: 1 / -1 !important;
-        justify-self: center !important;
-        width: auto !important;
-        min-width: 140px !important;
-        max-width: 100% !important;
-    }
-    .quiz-item {
-        flex-direction: column !important;
-        align-items: stretch !important;
-        gap: 12px !important;
-        padding: 14px 12px !important;
-    }
-    .quiz-item-info { min-width: 0 !important; width: 100% !important; }
-    .quiz-item-actions {
-        display: grid !important;
-        grid-auto-flow: column !important;
-        grid-auto-columns: 1fr !important;
-        gap: 6px !important;
-        width: 100% !important;
-        align-items: stretch !important;
-    }
-    .quiz-item-actions > form,
-    .quiz-item-actions > a {
-        display: flex !important;
-        min-width: 0 !important;
-        width: 100% !important;
-    }
-    .quiz-item-actions > form > .quiz-item-btn,
-    .quiz-item-actions > a.quiz-item-btn {
-        flex: 1 1 0 !important;
-        width: 100% !important;
-        min-width: 0 !important;
-        padding: 9px 6px !important;
-        font-size: 12px !important;
-        text-align: center !important;
-        white-space: nowrap !important;
-        overflow: hidden !important;
-        text-overflow: ellipsis !important;
-        box-sizing: border-box !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
     }
 }
 
@@ -1420,19 +1367,24 @@ body.theme-industrial .image-upload:hover {
 html:has(body.theme-industrial) {
     background-color: #7a6f63;
 }
+body.theme-industrial {
+    background-color: transparent !important;
+    background-image: none !important;
+    position: relative !important;
+}
 body.theme-industrial::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    min-height: 100%;
-    z-index: 0;
-    pointer-events: none;
-    background-color: #7a6f63;
+    content: '' !important;
+    position: absolute !important;
+    inset: 0 !important;
+    min-height: 100% !important;
+    z-index: 0 !important;
+    pointer-events: none !important;
+    background-color: #7a6f63 !important;
     background-image:
-       url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='80' viewBox='0 0 160 80'><rect width='160' height='80' fill='%237a6f63'/><g stroke='%237a6f63' stroke-width='0'><rect x='0' y='0' width='76' height='36' fill='%237a3d2b'/><rect x='80' y='0' width='76' height='36' fill='%235e2c1e'/><rect x='0' y='40' width='36' height='36' fill='%235e2c1e'/><rect x='40' y='40' width='76' height='36' fill='%237a3d2b'/><rect x='120' y='40' width='40' height='36' fill='%235e2c1e'/></g><g stroke='%235a4535' stroke-width='0.8' opacity='0.55'><path d='M18 8 L30 22 L26 34' fill='none'/><path d='M104 12 L120 20 L116 32' fill='none'/><path d='M58 46 L72 58 L68 70' fill='none'/><path d='M132 50 L144 60' fill='none'/></g></svg>");
-    background-size: 160px 80px;
-    background-repeat: repeat;
-    background-position: 0 0;
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='80' viewBox='0 0 160 80'><rect width='160' height='80' fill='%237a6f63'/><g stroke='%237a6f63' stroke-width='0'><rect x='0' y='0' width='76' height='36' fill='%237a3d2b'/><rect x='80' y='0' width='76' height='36' fill='%235e2c1e'/><rect x='0' y='40' width='36' height='36' fill='%235e2c1e'/><rect x='40' y='40' width='76' height='36' fill='%237a3d2b'/><rect x='120' y='40' width='40' height='36' fill='%235e2c1e'/></g><g stroke='%235a4535' stroke-width='0.8' opacity='0.55'><path d='M18 8 L30 22 L26 34' fill='none'/><path d='M104 12 L120 20 L116 32' fill='none'/><path d='M58 46 L72 58 L68 70' fill='none'/><path d='M132 50 L144 60' fill='none'/></g></svg>") !important;
+    background-size: 160px 80px !important;
+    background-repeat: repeat !important;
+    background-position: 0 0 !important;
 }
 body.theme-industrial > * {
     position: relative;
@@ -1633,38 +1585,17 @@ body.theme-neon .question-block {
     border: 1px solid var(--neon-accent, #22D3EE) !important;
     box-shadow:
         0 0 0 1px color-mix(in srgb, var(--neon-accent, #22D3EE) 35%, transparent),
-        0 0 18px color-mix(in srgb, var(--neon-accent, #22D3EE) 28%, transparent),
-        inset 0 0 22px color-mix(in srgb, var(--neon-accent, #22D3EE) 8%, transparent) !important;
+        0 0 18px color-mix(in srgb, var(--neon-accent, #22D3EE) 30%, transparent) !important;
 }
-
 body.theme-neon .btn-submit {
     border: 1px solid var(--neon-accent, #22D3EE) !important;
     color: var(--neon-accent, #22D3EE) !important;
     background: #111827 !important;
-    box-shadow:
-        0 0 0 1px color-mix(in srgb, var(--neon-accent, #22D3EE) 35%, transparent),
-        0 0 14px color-mix(in srgb, var(--neon-accent, #22D3EE) 30%, transparent) !important;
-    transition: box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+    box-shadow: 0 0 14px color-mix(in srgb, var(--neon-accent, #22D3EE) 30%, transparent) !important;
 }
-body.theme-neon .btn-submit:hover {
-    background: color-mix(in srgb, var(--neon-accent, #22D3EE) 14%, #111827) !important;
-    box-shadow:
-        0 0 0 1px var(--neon-accent, #22D3EE),
-        0 0 22px color-mix(in srgb, var(--neon-accent, #22D3EE) 45%, transparent) !important;
-}
-
 body.theme-neon .btn-answer-option {
     border: 1px solid color-mix(in srgb, var(--neon-accent, #22D3EE) 55%, #374151) !important;
-    box-shadow:
-        0 0 10px color-mix(in srgb, var(--neon-accent, #22D3EE) 18%, transparent) !important;
-}
-body.theme-neon .btn-answer-option:hover {
-    border-color: var(--neon-accent, #22D3EE) !important;
-    background: color-mix(in srgb, var(--neon-accent, #22D3EE) 12%, #111827) !important;
-    color: var(--neon-accent, #22D3EE) !important;
-    box-shadow:
-        0 0 0 1px var(--neon-accent, #22D3EE),
-        0 0 18px color-mix(in srgb, var(--neon-accent, #22D3EE) 35%, transparent) !important;
+    box-shadow: 0 0 10px color-mix(in srgb, var(--neon-accent, #22D3EE) 18%, transparent) !important;
 }
 /* ==========================================================================
    GLOBAL — NO MICRO-SCROLL ON SHORT PAGES
