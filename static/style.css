@@ -1588,13 +1588,13 @@ body.theme-retro .main-wrapper {
     border-radius: var(--radius, 6px);
     font-size: 14px;
     margin-bottom: 10px;
-    border-left: 5px solid var(--accent, #2563EB);
+    border: 1px solid var(--border-strong, #CBD5E1);
     background: var(--surface, #FFFFFF);
     color: var(--text, #0F172A);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
-.flash.ok    { border-left-color: var(--success, #16A34A); }
-.flash.error { border-left-color: var(--danger, #DC2626); }
+.flash.ok    { border-color: var(--success, #16A34A); }
+.flash.error { border-color: var(--danger, #DC2626); }
 .flash-messages {
     position: fixed;
     top: 16px;
