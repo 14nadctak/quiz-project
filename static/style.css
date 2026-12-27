@@ -1326,10 +1326,13 @@ body:has(#auth-scene) {
    ========================================================================== */
 @media (max-width: 900px) {
     .pool-nav {
-        display: grid !important;
-        grid-template-columns: 1fr 1fr !important;
-        gap: 8px !important;
-        width: 100% !important;
+    .quiz-item-actions > a.quiz-item-btn {
+        flex: 1 1 0 !important;
+        width: 0 !important;
+        min-width: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
     }
     .pool-nav a {
         display: flex !important;
