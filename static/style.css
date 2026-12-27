@@ -1365,13 +1365,17 @@ body:has(#auth-scene) {
         gap: 6px !important;
         width: 100% !important;
         justify-content: stretch !important;
+        align-items: stretch !important;
     }
     .quiz-item-actions > form,
     .quiz-item-actions > a {
         flex: 1 1 0 !important;
         min-width: 0 !important;
         display: flex !important;
+        align-items: stretch !important;
     }
+    .quiz-item-actions > form > .quiz-item-btn,
+    .quiz-item-actions > a.quiz-item-btn,
     .quiz-item-btn {
         flex: 1 1 0 !important;
         width: 100% !important;
