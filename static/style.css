@@ -1363,7 +1363,8 @@ body:has(#auth-scene) {
     .quiz-item-info { min-width: 0 !important; width: 100% !important; }
     .quiz-item-actions {
         display: grid !important;
-        grid-template-columns: repeat(3, 1fr) !important;
+        grid-auto-flow: column !important;
+        grid-auto-columns: 1fr !important;
         gap: 6px !important;
         width: 100% !important;
         align-items: stretch !important;
