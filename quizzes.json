@@ -4144,8 +4144,12 @@
                 ]
             }
         ],
-        "connected_players": [],
-        "results": {},
+        "connected_players": [
+            "Гриша"
+        ],
+        "results": {
+            "Гриша": 0
+        },
         "host": "admin",
         "code": "7744"
     }
