@@ -4091,8 +4091,12 @@
                 ]
             }
         ],
-        "connected_players": [],
-        "results": {},
+        "connected_players": [
+            "Никита"
+        ],
+        "results": {
+            "Никита": 0
+        },
         "host": "admin",
         "code": "1624"
     }
