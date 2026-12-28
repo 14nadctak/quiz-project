@@ -3843,8 +3843,12 @@
                 ]
             }
         ],
-        "connected_players": [],
-        "results": {},
+        "connected_players": [
+            "Иван"
+        ],
+        "results": {
+            "Иван": 0
+        },
         "host": "admin",
         "code": "5909"
     }
