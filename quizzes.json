@@ -3815,7 +3815,7 @@
     },
     "5909": {
         "title": "Природа",
-        "current_question_index": -1,
+        "current_question_index": 0,
         "theme": "industrial",
         "neon_color": "#ff00ff",
         "mode": "educational",
