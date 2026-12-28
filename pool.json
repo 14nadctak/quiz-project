@@ -95,45 +95,5 @@
         "added_by": "admin",
         "added_at": "28.12.2026 10:16",
         "added_ts": 1798452996.9052823
-    },
-    "draft_admin": {
-        "title": "Природа",
-        "theme": "retro",
-        "neon_color": "#00ffff",
-        "mode": "classic",
-        "time_limit_seconds": 30,
-        "questions": [
-            {
-                "id": 1,
-                "text": "негнк",
-                "image": null,
-                "options": [
-                    "Берег",
-                    "Камни",
-                    "Берег и камни",
-                    "паппа"
-                ],
-                "correct": 0,
-                "explanation": "",
-                "explanation_image": null
-            },
-            {
-                "id": 2,
-                "text": "папапапрпапапа",
-                "image": null,
-                "options": [
-                    "прн",
-                    "ыкпнр",
-                    "шщжнн",
-                    "ФУП"
-                ],
-                "correct": 3,
-                "explanation": "",
-                "explanation_image": null
-            }
-        ],
-        "added_by": "admin",
-        "added_at": "28.12.2026 10:44",
-        "added_ts": 1798454692.1414359
     }
 }
