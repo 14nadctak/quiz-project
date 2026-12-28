@@ -40,5 +40,11 @@
         "role": "host",
         "created": "07.12.2026 14:38",
         "created_ts": 1796654292.4557984
+    },
+    "1234": {
+        "password": "scrypt:32768:8:1$Kr6GlyJiZA7uwmwR$a45c11a9094186e87bc26ef117555fdb8102d21f6bd505ebce3414ccd38036a2e313b65b467f4ffd89b51754ac51d94e7f2dad9f1a31e13dcc12bfb764d0a8e0",
+        "role": "host",
+        "created": "28.12.2026 09:01",
+        "created_ts": 1798448495.53557
     }
 }
