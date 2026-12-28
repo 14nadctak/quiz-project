@@ -4112,7 +4112,7 @@
     },
     "7744": {
         "title": "Винтаж",
-        "current_question_index": -1,
+        "current_question_index": 0,
         "theme": "circus",
         "neon_color": "#00ffff",
         "mode": "classic",
