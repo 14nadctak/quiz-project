@@ -95,5 +95,77 @@
         "added_by": "admin",
         "added_at": "28.12.2026 10:16",
         "added_ts": 1798452996.9052823
+    },
+    "draft_admin": {
+        "title": "Природа",
+        "theme": "retro",
+        "neon_color": "#00ffff",
+        "mode": "classic",
+        "time_limit_seconds": 30,
+        "questions": [
+            {
+                "id": 1,
+                "text": "Ф",
+                "image": null,
+                "options": [
+                    "в",
+                    "Н"
+                ],
+                "correct": 0,
+                "explanation": "",
+                "explanation_image": null
+            },
+            {
+                "id": 2,
+                "text": "Ф",
+                "image": null,
+                "options": [
+                    "КУКУА",
+                    "ЦУА"
+                ],
+                "correct": 0,
+                "explanation": "",
+                "explanation_image": null
+            },
+            {
+                "id": 3,
+                "text": "ЦУМ",
+                "image": null,
+                "options": [
+                    "НЕНПРИ",
+                    "ШЖЗЩ"
+                ],
+                "correct": 0,
+                "explanation": "",
+                "explanation_image": null
+            },
+            {
+                "id": 4,
+                "text": "ВНЕ",
+                "image": null,
+                "options": [
+                    "НГО",
+                    "ШЩЖД"
+                ],
+                "correct": 0,
+                "explanation": "",
+                "explanation_image": null
+            },
+            {
+                "id": 5,
+                "text": "АПГПРОЛДЛДЖ",
+                "image": null,
+                "options": [
+                    "ЙЦУКЕН",
+                    "ЫВАПРОЛ"
+                ],
+                "correct": 0,
+                "explanation": "",
+                "explanation_image": null
+            }
+        ],
+        "added_by": "admin",
+        "added_at": "28.12.2026 10:46",
+        "added_ts": 1798454795.9777312
     }
 }
