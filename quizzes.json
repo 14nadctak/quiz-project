@@ -4196,7 +4196,7 @@
     },
     "2645": {
         "title": "Тестовая викторина",
-        "current_question_index": -1,
+        "current_question_index": 0,
         "theme": "dark-modern",
         "neon_color": "#00ffff",
         "mode": "educational",
