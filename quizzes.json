@@ -4155,7 +4155,7 @@
     },
     "5581": {
         "title": "gfg",
-        "current_question_index": -1,
+        "current_question_index": 0,
         "theme": "neon",
         "neon_color": "#93d67a",
         "mode": "educational",
