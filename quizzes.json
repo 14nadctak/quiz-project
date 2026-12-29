@@ -4185,8 +4185,12 @@
                 ]
             }
         ],
-        "connected_players": [],
-        "results": {},
+        "connected_players": [
+            "Oleg"
+        ],
+        "results": {
+            "Oleg": 0
+        },
         "host": "admin",
         "code": "5581"
     }
